@@ -1,7 +1,7 @@
-# Building Dependencies #
+LUMA requires the following dependencies.
 
-## MPI ##
+# MPI #
 
-## HDF ##
+# HDF #
 
-## VTK ##
+# VTK (Merge Tool Only) #
