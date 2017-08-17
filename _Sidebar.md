@@ -1,14 +1,14 @@
 # About LUMA #
 [[Home|Home]]    
-[[About|About]])    
+[[About|About]]    
 [[Key People|Key People]]
 
 # Getting Started #
-[Installation](Installing LUMA)    
-[Testing](Test Cases)
+[[Installation|Installing LUMA]]    
+[[Testing|Test Cases]]    
 
 # Validation #
-[Validation](Validation)
+[[Validation|Validation]]    
 
 # Support #
-[Release Notes](Release Notes)
+[[Release Notes|Release Notes]]    
