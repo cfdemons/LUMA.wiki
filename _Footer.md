@@ -1,1 +1,1 @@
-Lattice-Boltzmann @ The University of Manchester (LUMA) -- School of Mechanical, Aerospace & Civil Engineering
+Lattice-Boltzmann @ The University of Manchester (LUMA) -- School of Mech., Aero. & Civil Engineering
