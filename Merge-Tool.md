@@ -4,4 +4,4 @@ The merge tool requires VTK to be installed on your system. This must be the sam
 # Building the Merge Tool #
 
 
-# h5mgm Options and Syntax #
+# Options and Syntax #
