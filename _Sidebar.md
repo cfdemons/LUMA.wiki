@@ -1,7 +1,7 @@
 # About LUMA #
-[Home](Home)    
-[About](About)    
-[Key People](Key People)
+[[Home|Home]]    
+[[About|About]])    
+[[Key People|Key People]]
 
 # Getting Started #
 [Installation](Installing LUMA)    
