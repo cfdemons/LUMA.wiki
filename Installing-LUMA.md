@@ -13,6 +13,6 @@ Once you have the dependencies built, you will need to make a note of the locati
 
 ## Linux Users ##
 
-# Building the h5mgm Merge Tool #
+# Building the Merge Tool #
 The `h5mgm` merge tool is a post-processor that takes the multi-grid HDF output from LUMA and converts this data into a time-series of VTU mesh files readable into Paraview. A guide to building the merge tool is available [[here|Merge Tool]].
 
