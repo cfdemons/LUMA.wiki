@@ -49,3 +49,5 @@ to allow linking against HDF5 and MPI libraries.
 # Building the Merge Tool #
 The `h5mgm` merge tool is a post-processor that takes the multi-grid HDF output from LUMA and converts this data into a time-series of VTU mesh files readable into Paraview. A guide to building the merge tool is available [[here|Merge Tool]].
 
+# Verify Your Installation #
+In order to verify LUMA is installed correctly, download and run one of the [[test cases|Testing]].
