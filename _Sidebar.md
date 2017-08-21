@@ -7,7 +7,7 @@
 # Getting Started #
 [[Installation|Installing LUMA]]    
 [[Testing|Test Cases]]       
-[[`h5mgm` Post-Processor|Merge Tool]]    
+[['h5mgm' Post-Processor|Merge Tool]]    
 
 # Support #
 [[Licensing|License]]    
