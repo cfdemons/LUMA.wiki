@@ -11,4 +11,5 @@
 [[Validation|Validation]]    
 
 # Support #
+[[Licensing|License]]
 [[Release Notes|Release Notes]]    
