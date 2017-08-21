@@ -13,6 +13,38 @@ Before building LUMA you first need to build the dependencies following [[this g
 # Building LUMA #
 Once you have the dependencies built, you will need to make a note of the location of the relevant header files and library files. These paths will be required to allow LUMA to include and link to the dependencies you have just built.
 
+## Windows Users ##
+As with the dependencies, we recommend on Windows that you use Visual Studio 2015 to build and run LUMA. Add the files in the `inc` and `src` directories to a new C++ project in Visual Studio.    
+
+Under `Project->Properties`, add the following to the `Additional Include Directories` value on the `C/C++->General` tab:   
+
+```
+$(HDF5_INC);    
+$(MSMPI_INC);    
+```
+
+where `$(HDF5_INC)` and `$(MSMPI_INC)` are the paths to your HDF5 and MPI header files respectively.   
+
+Under `Linker->General` add the following to the `Additional Library Directories` value:
+
+```
+$(MSMPI_LIB);   
+$(HDF5_BIN);
+```
+
+where these are the paths to the built binaries for MPI and HDF5.   
+
+Finally, add the following to the `Additional Dependencies` value on the `Linker->Input` tab:
+
+```
+szip.lib;    
+zlib.lib;    
+libhdf5.lib;    
+msmpi.lib;
+```
+
+to allow linking against HDF5 and MPI libraries.    
+**Note: Debug builds for some dependencies append a `_D` to the end of the library name. You may need to set up Release and Debug build configurations separately in Visual Studio using the appropriately named library.**
 
 # Building the Merge Tool #
 The `h5mgm` merge tool is a post-processor that takes the multi-grid HDF output from LUMA and converts this data into a time-series of VTU mesh files readable into Paraview. A guide to building the merge tool is available [[here|Merge Tool]].
