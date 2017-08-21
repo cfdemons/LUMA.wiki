@@ -2,13 +2,11 @@
 [[Home|Home]]    
 [[About|About]]    
 [[Key People|Key People]]
+[[Validation|Validation]] 
 
 # Getting Started #
 [[Installation|Installing LUMA]]    
-[[Testing|Test Cases]]    
-
-# Validation #
-[[Validation|Validation]]    
+[[Testing|Test Cases]]       
 
 # Support #
 [[Licensing|License]]    
