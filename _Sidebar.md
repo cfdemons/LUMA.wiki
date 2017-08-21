@@ -1,7 +1,7 @@
 # About LUMA #
 [[Home|Home]]    
 [[About|About]]    
-[[Key People|Key People]]
+[[Key People|Key People]]    
 [[Validation|Validation]] 
 
 # Getting Started #
