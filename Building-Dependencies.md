@@ -29,4 +29,4 @@ As before, build VTK using CMake and Visual Studio. You will need to update your
 ## Mac and Linux ##
 
 # Build LUMA #
-Once you have built the dependencies, you can continue [[building LUMA|Installation]].
+Once you have built the dependencies, you can continue [[building LUMA|Installing LUMA]].
