@@ -1,5 +1,5 @@
 # Before You Start #
-As LUMA is written in C++, you need to make sure you have a C++ compiler installed capable of supporting the C++11 standard.    
+As LUMA is written in C++, you need to make sure you have a C++ compiler and implementation installed. The compiler must be capable of supporting the C++11 standard.    
 
 # Dependencies #
 Before building LUMA you first need to build the dependencies following [[this guide|Building Dependencies]].    
