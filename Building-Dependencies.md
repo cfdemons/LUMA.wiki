@@ -1,16 +1,29 @@
 LUMA uses the following third party libraries. In order to successfully build and run LUMA you will need to install / build the following:
 
 # MPI #
-For Windows users, LUMA has been successfully built and tested using MS-MPI v8.0.12438.0. For Linux and Mac users, LUMA has been tested with MPICH vXXXX.    
+For Windows users, LUMA has been successfully built and tested using MS-MPI v8.0.12438.0. For Linux and Mac users, LUMA has been tested with MPICH vXXXX and OpenMPI v1.6.    
 
+## Windows ##
 MS-MPI and the associated MS-MPI SDK (for the headers) may be installed using the installer available from the [MSDN website](https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx).    
 
-MPICH2 on Mac and Linux can be installed through your package manager.
+## Mac and Linux ##
+MPICH2 on Mac and Linux can be installed through your package manager.   
 
 # HDF #
 LUMA has been successfully built and tested using HDF5 1.8.17. The appropriate source code can be downloaded from the [HDF Group website](https://support.hdfgroup.org/HDF5/release/obtainsrc.html). You may also need to download the dependencies SZip and ZLib to build HDF5.   
+**Note: LUMA uses parallel HDF5 I/O which relies on MPI I/O. You must build MPI first to allow HDF5 to build correctly.**    
 
-To build from source on Windows using Visual Studio, we recommend that you use CMake to generate a VS solution from the source code. SZip and ZLib should be build first and the paths of the built libraries input during the 
+## Windows ##
+To build from source on Windows using Visual Studio, we recommend that you use CMake to generate a VS solution from the source code. SZip and ZLib should be build first and the paths of the built libraries input during the CMake configure step.    
+
+**Note 2: You must enable the `HDF5_ENABLE_PARALLEL` flag in the CMake configuration to build the parallel version of HDF5 otherwise LUMA will not build when compiling a parallel case.**    
+
+## Mac and Linux ##
 
 # VTK (Merge Tool Only) #
-Although the merge tool only requires a single source file 
+The merge tool requires VTK to be built and executed. The source code can be obtained from the [VTK website](http://www.vtk.org/download/).
+
+## Windows ##
+As before, build VTK using CMake and Visual Studio. You will need to update your system `PATH` variable with the path to the VTK `*.dlls` to avoid "*.dll is missing" errors when running the merge tool.
+
+## Mac and Linux ##
