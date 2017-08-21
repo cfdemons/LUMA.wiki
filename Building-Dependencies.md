@@ -27,3 +27,6 @@ The merge tool requires VTK to be built and executed. The source code can be obt
 As before, build VTK using CMake and Visual Studio. You will need to update your system `PATH` variable with the path to the VTK `*.dlls` to avoid "*.dll is missing" errors when running the merge tool.
 
 ## Mac and Linux ##
+
+# Build LUMA #
+Once you have built the dependencies, you can continue [[building LUMA|Installation]].
