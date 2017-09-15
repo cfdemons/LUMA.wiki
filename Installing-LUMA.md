@@ -51,21 +51,18 @@ The following steps will guide you through how to compile and run LUMA using the
 
 First find the path to where the HDF5 library is installed - for us this is at ```/usr/lib/x86_64-linux-gnu/hdf5/mpich``` and set the ```HDF5_HOME``` environment variable:
 ```
-#!c++
 export HDF5_HOME=/usr/lib/x86_64-linux-gnu/hdf5/mpich
 ```
 (this can be added to your bash *.profile* to save you having to do this every time you open a terminal).    
 
 When compiling use the MPICH wrapper script (with the C++11 option) and make sure the HDF5 libraries are included and linked:
 ```
-#!c++
 mpicxx -std=c++0x -O3 -I{HDF5_HOME} /include path_to_LUMA/src/* -o LUMA -L{HDF5_HOME}/lib -lhdf5
 ```
 (the optimisation flag is optional)    
 
 If everything has gone as planned there will be an executable in your working directory called **LUMA**. To run LUMA enter the command:
 ```
-#!c++
 mpirun -np NPROCS ./LUMA
 ```
 where *NPROCS* is the number of processes you want to run LUMA with (this value must match the number of processes set in the definition file before compiling LUMA). If building in serial, LUMA still needs to link to the HDF5 libraries to compile but LUMA can be run without the need for an MPI environment as ```./LUMA```.
