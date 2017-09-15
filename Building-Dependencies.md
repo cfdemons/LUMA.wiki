@@ -20,7 +20,7 @@ LUMA has been successfully built and tested using HDF5 1.8.17. The appropriate s
 ## Windows ##
 To build from source on Windows using Visual Studio, we recommend that you use CMake to generate a VS solution from the source code. SZip and ZLib should be build first and the paths of the built libraries input during the CMake configure step.    
 
-**Note 2: You must enable the `HDF5_ENABLE_PARALLEL` flag in the CMake configuration to build the parallel version of HDF5 otherwise LUMA will not build when compiling a parallel case.**    
+**Note: You must enable the `HDF5_ENABLE_PARALLEL` flag in the CMake configuration to build the parallel version of HDF5 otherwise LUMA will not build when compiling a parallel case.**    
 
 ## Mac and Linux ##
 You can install parallel HDF5, pre-built binaries using your package manager. For Apt on Ubuntu 14.04 use:    
@@ -39,10 +39,12 @@ As before, build VTK using CMake and Visual Studio. You will need to update your
 *TODO: Add instructions here*
 
 # LAPACK #
-The FEM solver utilises numerical recipes implemented in LAPACK.
+The FEM solver utilises numerical recipes implemented in LAPACK. LUMA has been tested successfully using LAPACK v3.6.0.
 
 ## Windows ##
-LUMA relies on a C interface to call the LAPACK methods which are implemented in FORTRAN. To download the interface see the [[netlib wesite|http://www.netlib.org/lapack/#_lapack_for_windows]].
+LUMA relies on a C interface to call the LAPACK methods which are implemented in Fortran. To build LAPACK and its C interface we recommend using MinGW which is a free Windows port of some of the GNU toolsets. This provides the GNU Fortran compiler for compiling LAPACK. Follow the steps below to build LAPACK using MinGW and CMake.    
+
+*TODO: Add instructions here*
 
 ## Mac and Linux ##
 *TODO: Add instructions here*
