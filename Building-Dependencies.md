@@ -42,7 +42,7 @@ As before, build VTK using CMake and Visual Studio. You will need to update your
 The FEM solver utilises numerical recipes implemented in LAPACK. LUMA has been tested successfully using LAPACK v3.6.0.
 
 ## Windows ##
-LUMA relies on a C interface to call the LAPACK methods which are implemented in Fortran. To build LAPACK and its C interface we recommend using MinGW which is a free Windows port of some of the GNU toolsets. This provides the GNU Fortran compiler for compiling LAPACK. Follow the steps below to build LAPACK using MinGW and CMake.    
+LAPACK methods are implemented in Fortran and hence must be built using a Fortran compiler. To build LAPACK without relying on a commercial compiler we recommend using MinGW which is a free Windows port of some of the GNU tools. This provides the GNU Fortran compiler for compiling LAPACK. Follow the steps below to build LAPACK using MinGW and CMake.    
 
 *TODO: Add instructions here*
 
