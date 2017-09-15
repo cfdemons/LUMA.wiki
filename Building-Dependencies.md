@@ -1,13 +1,17 @@
 LUMA uses the following third party libraries. In order to successfully build and run LUMA you will need to install / build the following:
 
 # MPI #
-For Windows users, LUMA has been successfully built and tested using MS-MPI v8.0.12438.0. For Linux and Mac users, LUMA has been tested with MPICH vXXXX and OpenMPI v1.6.    
+For Windows users, LUMA has been successfully built and tested using MS-MPI v8.0.12438.0. For Linux and Mac users, LUMA has been tested with MPICH v3.2 and OpenMPI v1.6.    
 
 ## Windows ##
 MS-MPI and the associated MS-MPI SDK (for the headers) may be installed using the installer available from the [MSDN website](https://msdn.microsoft.com/en-us/library/bb524831(v=vs.85).aspx).    
 
 ## Mac and Linux ##
-MPICH2 on Mac and Linux can be installed through your package manager.   
+MPICH on Mac and Linux can be installed through your package manager. On Ubuntu 14.04 we recommend Apt and to install MPICH 3.2 using the following command:    
+
+```
+sudo apt-get install mpich
+```
 
 # HDF #
 LUMA has been successfully built and tested using HDF5 1.8.17. The appropriate source code can be downloaded from the [HDF Group website](https://support.hdfgroup.org/HDF5/release/obtainsrc.html). You may also need to download the dependencies SZip and ZLib to build HDF5.   
@@ -19,6 +23,11 @@ To build from source on Windows using Visual Studio, we recommend that you use C
 **Note 2: You must enable the `HDF5_ENABLE_PARALLEL` flag in the CMake configuration to build the parallel version of HDF5 otherwise LUMA will not build when compiling a parallel case.**    
 
 ## Mac and Linux ##
+You can install parallel HDF5, pre-built binaries using your package manager. For Apt on Ubuntu 14.04 use:    
+
+```
+sudo apt-get install libhdf5-mpich-dev
+```
 
 # VTK (Merge Tool Only) #
 The merge tool requires VTK to be built and executed. The source code can be obtained from the [VTK website](http://www.vtk.org/download/).
@@ -27,6 +36,16 @@ The merge tool requires VTK to be built and executed. The source code can be obt
 As before, build VTK using CMake and Visual Studio. You will need to update your system `PATH` variable with the path to the VTK `*.dlls` to avoid "*.dll is missing" errors when running the merge tool.
 
 ## Mac and Linux ##
+*TODO: Add instructions here*
+
+# LAPACK #
+The FEM solver utilises numerical recipes implemented in LAPACK.
+
+## Windows ##
+*TODO: Add instructions here*
+
+## Mac and Linux ##
+*TODO: Add instructions here*
 
 # Build LUMA #
 Once you have built the dependencies, you can continue [[building LUMA|Installing LUMA#building-luma]].
