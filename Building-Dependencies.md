@@ -42,7 +42,7 @@ As before, build VTK using CMake and Visual Studio. You will need to update your
 The FEM solver utilises numerical recipes implemented in LAPACK.
 
 ## Windows ##
-*TODO: Add instructions here*
+LUMA relies on a C interface to call the LAPACK methods which are implemented in FORTRAN. To download the interface see the [[netlib wesite|http://www.netlib.org/lapack/#_lapack_for_windows]].
 
 ## Mac and Linux ##
 *TODO: Add instructions here*
