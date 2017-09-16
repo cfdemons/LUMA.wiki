@@ -44,7 +44,14 @@ The FEM solver utilises numerical recipes implemented in LAPACK. LUMA has been t
 ## Windows ##
 LAPACK methods are implemented in Fortran and hence must be built using a Fortran compiler. To build LAPACK without relying on a commercial compiler we recommend using MinGW which is a free Windows port of some of the GNU tools. This provides the GNU Fortran compiler for compiling LAPACK. Follow the steps below to build LAPACK using MinGW and CMake.    
 
-*TODO: Add instructions here*
+1. Install MinGW-w64 -- we have tested with v5.0.2 (GCC 7.0.1).    
+2. Downloaded LAPACK source.    
+3. Added environment variable pointing to MinGW-W64 binary folder and add to ```PATH``` variable in Windows -- this allows LUMA to link to runtime MinGW DLLs.    
+4. In CMake, select generator as ```MinGW Makefiles``` rather than VS 2015 and ```select specify native compilers``` radio button.    
+5. Select native compilers from the MinGW binary directory for C, C++ and Fortran (e.g. gcc, g++ and gfortran) and configure.    
+6. Check ```BUILD_SHARED_LIBS``` and ```CMAKE_GNUtoMS``` and reconfigure.    
+7. Generate build files with CMake.    
+8. Open a PowerShell/CMD window in the build directory and run ```mingw32-make.exe``` (equivalent of running ```make``` in Linux environment) to build LAPACK.    
 
 ## Mac and Linux ##
 *TODO: Add instructions here*
