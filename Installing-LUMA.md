@@ -29,10 +29,11 @@ Under `Linker->General` add the following to the `Additional Library Directories
 
 ```
 $(MSMPI_LIB);   
-$(HDF5_BIN);
+$(HDF5_LIB);
+$(LAPACK_LIB);
 ```
 
-where these are the paths to the built binaries for MPI and HDF5.   
+where these are the paths to the built binaries for MPI, HDF5 and LAPACK.   
 
 Finally, add the following to the `Additional Dependencies` value on the `Linker->Input` tab:
 
@@ -41,9 +42,10 @@ szip.lib;
 zlib.lib;    
 libhdf5.lib;    
 msmpi.lib;
+liblapack.lib;
 ```
 
-to allow linking against HDF5 and MPI libraries.    
+to allow linking against HDF5, MPI and LAPACK libraries.    
 **Note: Debug builds for some dependencies append a `_D` to the end of the library name. You may need to set up Release and Debug build configurations separately in Visual Studio using the appropriately named library.**
 
 ## Linux / Mac Users ##
