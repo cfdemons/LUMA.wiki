@@ -47,7 +47,7 @@ LAPACK methods are implemented in Fortran and hence must be built using a Fortra
 1. Install MinGW-w64 -- we have tested with v5.0.2 (GCC 7.0.1).    
 2. Downloaded LAPACK source.    
 3. Added environment variable pointing to MinGW-W64 binary folder and add to ```PATH``` variable in Windows -- this allows LUMA to link to runtime MinGW DLLs.    
-4. In CMake, select generator as ```MinGW Makefiles``` rather than VS 2015 and ```select specify native compilers``` radio button.    
+4. In CMake, select generator as ```MinGW Makefiles``` rather than VS 2015 and select ```specify native compilers``` radio button.    
 5. Select native compilers from the MinGW binary directory for C, C++ and Fortran (e.g. gcc, g++ and gfortran) and configure.    
 6. Check ```BUILD_SHARED_LIBS``` and ```CMAKE_GNUtoMS``` and reconfigure.    
 7. Generate build files with CMake.    
