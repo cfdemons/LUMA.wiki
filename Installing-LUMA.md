@@ -2,7 +2,7 @@
 As LUMA is written in C++, you need to make sure you have a C++ compiler and implementation installed. The compiler must be capable of supporting the C++11 standard.
 
 ## Windows Users ##
-For Windows users, we recommend you install Visual Studio and also CMake to help build LUMA's dependencies. At the time of writing, LUMA has been built and tested using Visual Studio 2015. Dependencies have been configured for VS2015 using CMake v3.9.1. [[Visual Studio|https://www.visualstudio.com/downloads/]] and [[CMake|https://cmake.org]] can be obtained from their respective webiste.    
+For Windows users, we recommend you install Visual Studio and also CMake to help build LUMA's dependencies. CMake must be run with administrator privileges. At the time of writing, LUMA has been built and tested using Visual Studio 2015. Dependencies have been configured for VS2015 using CMake v3.9.1. [[Visual Studio|https://www.visualstudio.com/downloads/]] and [[CMake|https://cmake.org]] can be obtained from their respective webiste.    
 
 ## Mac and Linux Users ##
 LUMA and its dependencies require the GNU C/C++ compiler to be installed. LUMA has been built successfully using GCC 4.9.0 on Ubuntu 14.04. Makefiles are supplied with LUMA to allow the use of the GNU Make utility for build management.    
