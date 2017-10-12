@@ -1,4 +1,4 @@
-LUMA uses the following third party libraries. In order to successfully build and run LUMA you will need to install / build the following:
+LUMA uses the following third party libraries. In order to successfully build and run LUMA you will need to install / build the following. If using Visual Studio on Windows you will need to ensure you build each dependency using the `Release x64` build configuration (assuming you are looking to build LUMA for a 64-bit machine).    
 
 # MPI #
 For Windows users, LUMA has been successfully built and tested using MS-MPI v8.0.12438.0. For Linux and Mac users, LUMA has been tested with MPICH v3.2 and OpenMPI v1.6.    
@@ -14,11 +14,12 @@ sudo apt-get install mpich
 ```
 
 # HDF #
-LUMA has been successfully built and tested using HDF5 1.8.17. The appropriate source code can be downloaded from the [HDF Group website](https://support.hdfgroup.org/HDF5/release/obtainsrc.html). You may also need to download the dependencies SZip and ZLib to build HDF5.   
+LUMA has been successfully built and tested using HDF5 1.8.17. The appropriate source code can be downloaded from the [HDF Group website](https://support.hdfgroup.org/HDF5/release/obtainsrc.html). Later releases of the installer build the SZip and ZLib dependencies along with the rest of the HDF5 libraries. However, if you do need to build these two dependencies separately you can download their sources files from the appropriate links on the HDF website.    
+  
 **Note: LUMA uses parallel HDF5 I/O which relies on MPI I/O. You must build MPI first to allow HDF5 to build correctly.**    
 
 ## Windows ##
-To build from source on Windows using Visual Studio, we recommend that you use CMake to generate a VS solution from the source code. SZip and ZLib should be build first and the paths of the built libraries input during the CMake configure step.    
+To build from source on Windows using Visual Studio, we recommend that you use CMake to generate a VS solution from the source code. If you need to build SZip and ZLib separately then build these first and add the paths of the built libraries to the appropriate fields during the CMake configure step. If you have the version of the HDF5 source that includes these dependencies then you can skip this and just configure and build the HDF source.    
 
 **Note: You must enable the `HDF5_ENABLE_PARALLEL` flag in the CMake configuration to build the parallel version of HDF5 otherwise LUMA will not build when compiling a parallel case.**    
 
