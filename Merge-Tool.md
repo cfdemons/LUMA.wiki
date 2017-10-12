@@ -23,14 +23,14 @@ $(VTK_INC)\IO\Core;
 $(VTK_INC)\Common\ExecutionModel;    
 $(VTK_INC)\Filters\Core;    
 ```
-where `$(HDF5_INC)`, `$(MSMPI_INC)` and `$(VTK_INC)` are the directory paths to your HDF5, MPI and VTK header files.    
+where `$(HDF5_INC)`, `$(MSMPI_INC)` and `$(VTK_INC)` are system variables containing the directory paths to your HDF5, MPI and VTK header files.    
 
 Under the `Linker->General` tab, add the following additional library directories:
 
 ```
-$(HDF5_BIN);    
-$(MSMPI_BIN);    
-$(VTK_BIN);    
+$(HDF5_LIB);    
+$(MSMPI_LIB);    
+$(VTK_LIB);    
 ```
 where these are the directory paths to the compiled libraries for the HDF5, MPI and VTK components respectively.    
 
@@ -38,8 +38,8 @@ Finally, under the `Linker->Input` tab add the following to additional dependenc
 
 ```
 msmpi.lib;    
-szip.lib;    
-zlib.lib;    
+libszip.lib;    
+libzlib.lib;    
 libhdf5.lib;    
 vtkIOXML-X.X.lib;    
 vtkFiltersCore-X.X.lib;    
@@ -56,7 +56,7 @@ where `X.X` is replaced with the version of VTK you are using. The corresponding
 Edit the `makefile` in the source directory to ensure the version number of the VTK libraries match the version installed on your system. Execute the makefile to build the merge tool.
 
 # Options and Syntax #
-The merge tool must be called from within the directory containing the `*.h5` file to be merged. Parameters are passed as space separated command line argument as follows:
+The merge tool must be called from **within the directory containing the `*.h5` file to be merged**. Parameters are passed as space separated command line argument as follows:
 ```
 h5mgm <arg1> <arg2> ...    
 ```
