@@ -1,8 +1,11 @@
 # Before You Start #
-As LUMA is written in C++, you need to make sure you have a C++ compiler and implementation installed. The compiler must be capable of supporting the C++11 standard.
+As LUMA is written in C++, you need to make sure you have a C++ compiler and implementation installed. The compiler must be capable of supporting the C++11 standard. We also assume you are building LUMA as a 64-bit application and hence have a 64-bit machine. *It is possible to target 32-bit architectures with LUMA but you must make sure that all the dependencies are also built in to target a 32-bit machine to avoid run time incompatibilities.*
 
 ## Windows Users ##
-For Windows users, we recommend you install Visual Studio and also CMake to help build LUMA's dependencies. CMake must be run with administrator privileges. At the time of writing, LUMA has been built and tested using Visual Studio 2015. Dependencies have been configured for VS2015 using CMake v3.9.1. [[Visual Studio|https://www.visualstudio.com/downloads/]] and [[CMake|https://cmake.org]] can be obtained from their respective webiste.    
+For Windows users, we recommend you install Visual Studio and also CMake to help build LUMA's dependencies. CMake must be run with administrator privileges. At the time of writing, LUMA has been built and tested using Visual Studio 2015. Dependencies have been configured for VS2015 using CMake v3.9.1. [[Visual Studio|https://www.visualstudio.com/downloads/]] and [[CMake|https://cmake.org]] can be obtained from their respective webistes.    
+
+### Visual Studio Setup ###
+To utilise the power of Visual Studio as an IDE you should create a new solution and project and then add the `inc` and `src` directories of the LUMA repository to the project. LUMA has only been built and tested in 64-bit so we suggest you go to the `Configuration Manager` and remove the Win32 (x86) build configurations to avoid later confusion. Finally, as LUMA uses some standard library functions that Microsoft consider "unsafe" you will need to add the `_CRT_SECURE_NO_WARNINGS` pre-processor definitions in `Properties->C/C++->Preprocessor->Preprocessor Definitions` to avoid receiving compile-time errors. 
 
 ## Mac and Linux Users ##
 LUMA and its dependencies require the GNU C/C++ compiler to be installed. LUMA has been built successfully using GCC 4.9.0 on Ubuntu 14.04. Makefiles are supplied with LUMA to allow the use of the GNU Make utility for build management.    
@@ -14,7 +17,7 @@ Before building LUMA you first need to build the dependencies following [[this g
 Once you have the dependencies built, you will need to make a note of the location of the relevant header files and library files. These paths will be required to allow LUMA to include relevant headers and link to the dependencies you have just built.
 
 ## Windows Users ##
-As with the dependencies, we recommend on Windows that you use Visual Studio 2015 to build and run LUMA. Add the files in the `inc` and `src` directories to a new C++ project in Visual Studio.    
+Assuming you have set up a suitable Visual Studio project for LUMA and added the header and source files as described above you now need to add the paths to the header files for the dependencies as well as the paths to the libraries and indicate which libraries VS needs to load.    
 
 Under `Project->Properties`, add the following to the `Additional Include Directories` value on the `C/C++->General` tab:   
 
@@ -23,23 +26,23 @@ $(HDF5_INC);
 $(MSMPI_INC);    
 ```
 
-where `$(HDF5_INC)` and `$(MSMPI_INC)` are the paths to your HDF5 and MPI header files respectively.   
+where `$(HDF5_INC)` and `$(MSMPI_INC)` here are system variables set through the Windows Control Panel which point to your HDF5 and MPI header files respectively.    
 
 Under `Linker->General` add the following to the `Additional Library Directories` value:
 
 ```
-$(MSMPI_LIB);   
+$(MSMPI_LIB64);   
 $(HDF5_LIB);
 $(LAPACK_LIB);
 ```
 
-where these are the paths to the built binaries for MPI, HDF5 and LAPACK.   
+where these are again system variables that point to the paths to the built binaries for MPI, HDF5 and LAPACK. **Note that for many of these, the name of the environment variable is set to something of your choosing and may be called something different to what is shown here. If in doubt, you can just replace these variable references with the full path.**    
 
 Finally, add the following to the `Additional Dependencies` value on the `Linker->Input` tab:
 
 ```
-szip.lib;    
-zlib.lib;    
+libszip.lib;    
+libzlib.lib;    
 libhdf5.lib;    
 msmpi.lib;
 liblapack.lib;
@@ -73,4 +76,4 @@ where *NPROCS* is the number of processes you want to run LUMA with (this value 
 The `h5mgm` merge tool is a post-processor that takes the multi-grid HDF output from LUMA and converts this data into a time-series of VTU mesh files readable into Paraview. A guide to building the merge tool is available [[here|Merge Tool]].
 
 # Verify Your Installation #
-In order to verify LUMA is installed correctly, download and run one of the [[test cases|Test Cases]].
+In order to verify LUMA is installed correctly, download, build and run one of the [[test cases|Test Cases]].
