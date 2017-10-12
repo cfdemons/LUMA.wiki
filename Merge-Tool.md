@@ -6,7 +6,7 @@ The merge tool requires VTK to be installed and build as a pre-requisite. The VT
 # Building the Merge Tool #
 
 ## Windows Users ##
-In Visual Studio, create a new C++ project and add the source files to the project. In the `Project->Properties` pages, specify the additional include directories on the `C/C++->General` tab as:    
+In Visual Studio, create a new C++ project and add the source files from `./LUMA/tools/post_processors/h5mgm/src` to the project. In the `Project->Properties` pages, specify the additional include directories on the `C/C++->General` tab as:    
 
 ```
 $(HDF5_INC);    
