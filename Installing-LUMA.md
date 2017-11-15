@@ -49,7 +49,10 @@ liblapack.lib;
 ```
 
 to allow linking against HDF5, MPI and LAPACK libraries.    
-**Note: Debug builds for some dependencies append a `_D` to the end of the library name. You may need to set up Release and Debug build configurations separately in Visual Studio using the appropriately named library.**
+
+**Note: Debug builds for some dependencies append a `_D` to the end of the library name. You may need to set up Release and Debug build configurations separately in Visual Studio using the appropriately named library.**    
+
+**Note2: If you did not build HDF5 with the `szip` and `zlib` modules set to build as static libraries then you may not have the `libszip.lib` and `libzlib.lib` to link to. In this case your build will complain that it cannot find them at link-time. Simply excluding these from the linking list should correct this.**
 
 ## Linux / Mac Users ##
 The following steps will guide you through how to compile and run LUMA using the GCC compiler assuming you have already built the dependencies using [[this guide|Building Dependencies]]. While it isn't essential to set the ```HDF5_HOME``` environment variable, it makes running LUMA more convenient:    
