@@ -1,10 +1,10 @@
 Validation of the LUMA solver, including its FSI capabilities has been performed for a number of cases and compared to available data in the literature. Available validation results are summarised below.
 
 # Flow past a circular cylinder #
-The flow past a circular cylinder at <iframe>(http://mathurl.com/y9fy99bh)</iframe> is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl](http://mathurl.com/y768hx2v) and ![Cd](http://mathurl.com/y85pfnk7) as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
-![f2]
+The flow past a circular cylinder at ![f1] is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl] and ![Cd] as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
+
 ## Problem Setup ##
-Consider a two dimensional cylinder of diameter ![L](http://mathurl.com/2efxoa6) located at the centre of a square (![50L*50L](http://mathurl.com/ydau23ol)) computational domain. Freestream velocity boundary conditions are used on all domain edges with a value set to ![U_LBinf=0.1](http://mathurl.com/y8f2veyx). The cylinder boundary uses the bounce-back boundary condition. The computational domain is shown in Figure 1.    
+Consider a two dimensional cylinder of diameter ![L]located at the centre of a square (![50Lx50L] computational domain. Freestream velocity boundary conditions are used on all domain edges with a value set to ![U_LBinf=0.1]. The cylinder boundary uses the bounce-back boundary condition. The computational domain is shown in Figure 1.    
 
 INSERT FIGURES 1    
 
@@ -25,8 +25,8 @@ The table below presents the primary setup configuration in non-dimensional unit
 | L_NUM_LEVELS        | 4       |    
 
 ## Results ##
-The validation of pressure coefficient around a cylinder is based on [1] who present pressure coefficient for ![2<Re<160](http://mathurl.com/y9fy99bh). We also compare to the results of Dennis and Chang [2] for ![5<Re<40](http://mathurl.com/yavdzhom) and Norberg [3] at ![Re=130](http://mathurl.com/y8k2qau7). Surface pressure coefficient is calculated at cylinder surface between 0 and 180 degrees as
-![Cp formula](http://mathurl.com/yagz5jjg)
+The validation of pressure coefficient around a cylinder is based on [1] who present pressure coefficient for ![2<Re<160]. We also compare to the results of Dennis and Chang [2] for ![5<Re<40] and Norberg [3] at ![Re=130]. Surface pressure coefficient is calculated at cylinder surface between 0 and 180 degrees as
+![Cp formula]
 Figure 2a and 2b present the surface pressure coefficient computed with LUMA compared with Park [1]. Figure 2a considers ![5<Re<40](http://mathurl.com/yavdzhom) while Figure 2b shows ![60<Re<160](http://mathurl.com/yaqqc82j).  At low ![Re](http://mathurl.com/y8fyf65l) it is possible to see good qualitative results, but as soon as ![Re](http://mathurl.com/y8fyf65l) increase  quantitative results improve considerably obtaining identical values to the reference.    
 
 INSERT FIGURES 2a and 2b   
@@ -90,7 +90,13 @@ INSERT FIGURE 2
 
 # Case 3 #
 
-[f1]: http://chart.apis.google.com/chart?cht=tx&chl=m=\frac{m_0}{\sqrt{1-{\frac{v^2}{c^2}}}}
-[f2]: http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2
-[f3]: http://chart.apis.google.com/chart?cht=tx&chl=E=mc^2
-[f4]: http://chart.apis.google.com/chart?cht=tx&chl=m_0c^2
+[2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160
+[Cl]: http://chart.apis.google.com/chart?cht=tx&chl=C_l
+[Cd]: http://chart.apis.google.com/chart?cht=tx&chl=C_d
+[L]: http://chart.apis.google.com/chart?cht=tx&chl=L
+[50Lx50L]: http://chart.apis.google.com/chart?cht=tx&chl=50L\times50L
+[U_LBinf=0.1]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.1
+[2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160
+[5<Re<40]: http://chart.apis.google.com/chart?cht=tx&chl=5<Re<40
+[Re=130]: http://chart.apis.google.com/chart?cht=tx&chl=Re=130
+[Cp formula]: http://chart.apis.google.com/chart?cht=tx&chl=\\frac{P-P_\infty}{\frac{1}{2}\rhou_\infty}
