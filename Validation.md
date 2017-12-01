@@ -62,6 +62,7 @@ _Figure 5b: Length of time averaged separation bubble vs Re_
 [3] WILLIAMSON AND ROSHKO, Vortex formation in the wake of an oscillating cylinder, Journal of Fluids and Structures, 2 (1988), pp. 355–381.    
 [4] C. NORBERG, An experimental investigation of the ﬂow around a circular cylinder: inﬂuence of aspect ratio, Journal of Fluid Mechanics, 258 (1994), pp. 287–316.    
 [5] R. D. HENDERSON, Details of the drag curve near the onset of vortex shedding, Physics of Fluids, 7 (1995), pp. 2102–2104.    
+[6] B. FORNBERG, A numerical study of steady viscous ﬂow past a circular cylinder, Journal of Fluid Mechanics, 98 (1980), p. 819
 
 ***
 
