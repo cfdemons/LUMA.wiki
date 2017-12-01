@@ -2,7 +2,7 @@ Validation of the LUMA solver, including its FSI capabilities has been performed
 
 # Flow past a circular cylinder #
 The flow past a circular cylinder at ![2<Re<160](http://mathurl.com/y9fy99bh) is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl](http://mathurl.com/y768hx2v) and ![Cd](http://mathurl.com/y85pfnk7) as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
-
+![f2]
 ## Problem Setup ##
 Consider a two dimensional cylinder of diameter ![L](http://mathurl.com/2efxoa6) located at the centre of a square (![50L*50L](http://mathurl.com/ydau23ol)) computational domain. Freestream velocity boundary conditions are used on all domain edges with a value set to ![U_LBinf=0.1](http://mathurl.com/y8f2veyx). The cylinder boundary uses the bounce-back boundary condition. The computational domain is shown in Figure 1.    
 
@@ -44,11 +44,11 @@ Figure 5 compares the length of time average separation bubble. Again, the resul
 INSERT FIGURE 5
 
 ## References ##
-[1] J. PARK, K. KWON, AND H. CHOI, Numerical solutions of ﬂow past a circular cylinder at Reynolds numbers up to 160, KSME International Journal, 12 (1998), pp. 1200–1205.
-[2] S. C. R. DENNIS AND G.-Z. CHANG, Numerical solutions for steady ﬂow past a circular Cylinder at Reynolds numbers up to 100, Journal of Fluid Mechanics, 42 (2006), p. 471.
-[3] WILLIAMSON AND ROSHKO, Vortex formation in the wake of an oscillating cylinder, Journal of Fluids and Structures, 2 (1988), pp. 355–381.
-[4] C. NORBERG, An experimental investigation of the ﬂow around a circular cylinder: inﬂuence of aspect ratio, Journal of Fluid Mechanics, 258 (1994), pp. 287–316.
-[5] R. D. HENDERSON, Details of the drag curve near the onset of vortex shedding, Physics of Fluids, 7 (1995), pp. 2102–2104.
+[1] J. PARK, K. KWON, AND H. CHOI, Numerical solutions of ﬂow past a circular cylinder at Reynolds numbers up to 160, KSME International Journal, 12 (1998), pp. 1200–1205.    
+[2] S. C. R. DENNIS AND G.-Z. CHANG, Numerical solutions for steady ﬂow past a circular Cylinder at Reynolds numbers up to 100, Journal of Fluid Mechanics, 42 (2006), p. 471.    
+[3] WILLIAMSON AND ROSHKO, Vortex formation in the wake of an oscillating cylinder, Journal of Fluids and Structures, 2 (1988), pp. 355–381.    
+[4] C. NORBERG, An experimental investigation of the ﬂow around a circular cylinder: inﬂuence of aspect ratio, Journal of Fluid Mechanics, 258 (1994), pp. 287–316.    
+[5] R. D. HENDERSON, Details of the drag curve near the onset of vortex shedding, Physics of Fluids, 7 (1995), pp. 2102–2104.    
 
 ***
 
@@ -89,3 +89,8 @@ INSERT FIGURE 2
 # Case 2 #
 
 # Case 3 #
+
+[f1]: http://chart.apis.google.com/chart?cht=tx&chl=m=\frac{m_0}{\sqrt{1-{\frac{v^2}{c^2}}}}
+[f2]: http://chart.apis.google.com/chart?cht=tx&chl=E_k=mc^2-m_0c^2
+[f3]: http://chart.apis.google.com/chart?cht=tx&chl=E=mc^2
+[f4]: http://chart.apis.google.com/chart?cht=tx&chl=m_0c^2
