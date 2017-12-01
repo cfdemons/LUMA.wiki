@@ -26,7 +26,7 @@ The table below presents the primary setup configuration in non-dimensional unit
 
 ## Results ##
 The validation of pressure coefficient around a cylinder is based on [1] who present pressure coefficient for ![2<Re<160]. We also compare to the results of Dennis and Chang [2] for ![5<Re<40] and Norberg [3] at ![Re=130]. Surface pressure coefficient is calculated at cylinder surface between 0 and 180 degrees as    
-![Cp formula]    
+![Cp]    
 Figure 2a and 2b present the surface pressure coefficient computed with LUMA compared with Park [1]. Figure 2a considers ![5<Re<40] while Figure 2b shows ![60<Re<160].  At low ![Re] it is possible to see good qualitative results, but as soon as ![Re] increase  quantitative results improve considerably obtaining identical values to the reference.    
 
 INSERT FIGURES 2a and 2b   
@@ -86,24 +86,88 @@ INSERT FIGURE 2
 
 ***
 
-# Case 2 #
+# Cylinder with Flexible Filament #
+This test case is a very popular benchmark for testing fluid-structure interaction solvers. The case, initially presented by Turek & Hron [1], consists of a rigid cylinder with an attached flexible plate embedded within a channel flow. A parabolic velocity profile is specified at the inlet which is ramped up over the first two seconds. No-slip conditions are used at the channel walls, and the outlet boundary condition is left up to the user. Figure 1 shows a schematic of the computational domain. Note that the cylinder is placed off-centre from the channel to allow the instabilities to develop naturally. The original benchmark provides data for three different Reynolds numbers (based on the diameter of the cylinder). Here we present tip displacements and forces for the intermediate Reynolds number (Re = 100) case, which exhibits steady periodic flapping of the plate, and compare against the benchmark data. As of v1.6.1 LUMA only supports fluid-structure interaction solutions in 2D, therefore only the 2D results are presented.
+The flow conditions for this case are given by:
+* Mean Velocity = 1.0 m/s
+* Density = 1000 kg/
+* Kinematic viscosity = 0.001 m<sup>2</sup>/s
+* Re = 100
+
+## LUMA Configuration ##
+To properly capture the profile of the tip dynamics and force histories a reasonably high sample rate for the output writers is required (approximately every 0.01s is enough). To allow the tip dynamics to reach a steady periodic state the user should specify enough time steps to cover at least 20 seconds of physical time. It has been found that even at relatively low grid resolutions (20 lattice sites across the diameter of the cylinder) LUMA gives reasonably good results. Either regularised or bounceback can be used at the walls to impose a no-slip velocity however care must be taken when setting the domain height so as to ensure the distance between the points where the no-slip condition is applied is 0.41m. The macro `L_WALL_THICKNESS_BOTTOM` is useful for this. Since the Reynolds number is set assuming a non-dimensional length scale of unity, to preserve the dimensions given in the original benchmark (where the Reynolds number is based on D=0.1m) the input Reynolds number must be scaled accordingly.
+Since this case requires the use of an immersed body a geometry input file is required. This file should contain two lines – one describing the cylinder dimensions and one describing the plate dimensions and material properties. All flexible bodies must be of type IBM. Care must be taken not to have IBM markers very close to each other in the region where the plate is attached to the cylinder (the `L_UNIVERSAL_EPSILON_CALC` flag helps to mitigate against instabilities which may arise because of this). A relaxation parameter of approximately 0.5 works well for this intermediate case.
+The table below presents the relevant options and parameters set in the `definitions.h` file. Note that LUMA accepts dimensionless quantities as inputs however the reference values have been carefully chosen here to preserve the dimensions of the original benchmark.
+
+| Parameter           | Value   |
+|---------------------|---------|
+| L_OUT_EVERY	      | 20
+| L_OUT_EVERY_FORCES  |	20
+| L_HDF5_OUTPUT	      | Defined
+| L_LD_OUT	      | Defined
+| L_NO_FLOW	      | Defined
+| L_TOTAL_TIMESTEPS   |	60000
+| L_DIMS	      | 2
+| L_RESOLUTION	      | 200
+| L_TIMESTEP	      | 0.0005
+| L_BX	              | (2.5+0.5*(L_WALL_THICKNESS_LEFT+L_WALL_THICKNESS_RIGHT))
+| L_BY	              | (0.41+(L_WALL_THICKNESS_BOTTOM+L_WALL_THICKNESS_TOP))
+| L_PHYSICAL_U	      | 1.0
+| L_PHYSICAL_RHO      |	1000.0
+| L_PARABOLIC_INLET   |	Defined
+| L_UX0	              | 1.0
+| L_UY0	              | 0.0
+| L_RHOIN	      | 1.0
+| L_RE	              | 1000
+| L_GEOMETRY_FILE     |	Defined
+| L_VTK_BODY_WRITE    |	Defined
+| L_IBM_ON	      | Defined
+| L_UNIVERSAL_EPSILON_CALC | Defined
+| L_NB_ALPHA	      | 0.25
+| L_NB_DELTA	      | 0.5
+| L_RELAX	      | 0.5
+| L_WRITE_TIP_POSITIONS | Defined
+| L_WALL_LEFT	      | eVelocity
+| L_WALL_RIGHT	      | ePressure
+| L_WALL_BOTTOM	      | eSolid
+| L_WALL_TOP	      | eSolid
+| L_REGULARISED_BOUNDARIES | Defined
+| L_VELOCITY_RAMP     | 2
+| L_PRESSURE_DELTA    | 0.0
+| L_NUM_LEVELS	      | 0
+
+The geometry file should be configured with the following information:    
+
+Line 1: `FILAMENT_ARRAY IBM 0 0 1 0.2525 0.2 0.0 0.0 0.0 0.0 0.35 0.02 0.0 0.0 0.0 FLEXIBLE 10 CLAMPED 10000.0 1.4e6`
+Line 2: `CIRCLE_SPHERE IBM 0 0 0.2025 0.2 0.0 0.05 RIGID`
+
+## Results ##
+Figures 2 and 3 show the velocity and vorticity contours obtained with LUMA for the intermediate Reynolds number case. Figures 4 shows the tip dynamics compared against the original benchmark data. The results show very good agreement even for a relatively coarse grid.
+
+INSERT FIGURES
+
+## References ##
+[1] S. Turek and J. Hron, “Proposal for Numerical Benchmarking of Fluid-Structure Interaction between an Elastic Object and Laminar Incompressible Flow” Fluid-Structure Interaction. Lecture Notes in Computational Science and Engineering, vol 53. Springer, Berlin, Heidelberg , 2006.
+
+***
+
 
 # Case 3 #
 
-[2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160
-[Cl]: http://chart.apis.google.com/chart?cht=tx&chl=C_l
-[Cd]: http://chart.apis.google.com/chart?cht=tx&chl=C_d
-[L]: http://chart.apis.google.com/chart?cht=tx&chl=L
-[50Lx50L]: http://chart.apis.google.com/chart?cht=tx&chl=50L\times50L
-[U_LBinf=0.1]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.1
-[2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160
-[5<Re<40]: http://chart.apis.google.com/chart?cht=tx&chl=5<Re<40
-[Re=130]: http://chart.apis.google.com/chart?cht=tx&chl=Re=130
-[Cp formula]: http://chart.apis.google.com/chart?cht=tx&chl=\\frac{P-P_\infty}{\frac{1}{2}\rho u_\infty}
-[60<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=60<Re<160
-[Re]: http://chart.apis.google.com/chart?cht=tx&chl=Re
-[C_pB]: http://chart.apis.google.com/chart?cht=tx&chl=C_{pB}
-[C_pS]: http://chart.apis.google.com/chart?cht=tx&chl=C_{pS}
-[20Lx20L]: http://chart.apis.google.com/chart?cht=tx&chl=20L\times20L
-[U_LBinf=0.05]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.05
-[0<a<60]: http://chart.apis.google.com/chart?cht=tx&chl=0<\alpha<60
+[2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160    
+[Cl]: http://chart.apis.google.com/chart?cht=tx&chl=C_l    
+[Cd]: http://chart.apis.google.com/chart?cht=tx&chl=C_d    
+[L]: http://chart.apis.google.com/chart?cht=tx&chl=L    
+[50Lx50L]: http://chart.apis.google.com/chart?cht=tx&chl=50L\times50L    
+[U_LBinf=0.1]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.1    
+[2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160    
+[5<Re<40]: http://chart.apis.google.com/chart?cht=tx&chl=5<Re<40    
+[Re=130]: http://chart.apis.google.com/chart?cht=tx&chl=Re=130     
+[60<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=60<Re<160    
+[Re]: http://chart.apis.google.com/chart?cht=tx&chl=Re    
+[C_pB]: http://chart.apis.google.com/chart?cht=tx&chl=C_{pB}    
+[C_pS]: http://chart.apis.google.com/chart?cht=tx&chl=C_{pS}    
+[20Lx20L]: http://chart.apis.google.com/chart?cht=tx&chl=20L\times20L    
+[U_LBinf=0.05]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.05    
+[0<a<60]: http://chart.apis.google.com/chart?cht=tx&chl=0<\alpha<60    
+[Cp]: http://chart.apis.google.com/chart?cht=tx&chl=\frac{P-P_\infty}{\frac{1}{2}\rho{u_\infty}}   
