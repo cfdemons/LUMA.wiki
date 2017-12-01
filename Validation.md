@@ -1,10 +1,10 @@
 Validation of the LUMA solver, including its FSI capabilities has been performed for a number of cases and compared to available data in the literature. Available validation results are summarised below.
 
 # Flow past a circular cylinder #
-The flow past a circular cylinder at ![f1] is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl] and ![Cd] as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
+The flow past a circular cylinder at ![2<Re<160] is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl] and ![Cd] as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
 
 ## Problem Setup ##
-Consider a two dimensional cylinder of diameter ![L]located at the centre of a square (![50Lx50L] computational domain. Freestream velocity boundary conditions are used on all domain edges with a value set to ![U_LBinf=0.1]. The cylinder boundary uses the bounce-back boundary condition. The computational domain is shown in Figure 1.    
+Consider a two dimensional cylinder of diameter ![L] located at the centre of a square ![50Lx50L] computational domain. Freestream velocity boundary conditions are used on all domain edges with a value set to ![U_LBinf=0.1]. The cylinder boundary uses the bounce-back boundary condition. The computational domain is shown in Figure 1.    
 
 INSERT FIGURES 1    
 
@@ -25,17 +25,17 @@ The table below presents the primary setup configuration in non-dimensional unit
 | L_NUM_LEVELS        | 4       |    
 
 ## Results ##
-The validation of pressure coefficient around a cylinder is based on [1] who present pressure coefficient for ![2<Re<160]. We also compare to the results of Dennis and Chang [2] for ![5<Re<40] and Norberg [3] at ![Re=130]. Surface pressure coefficient is calculated at cylinder surface between 0 and 180 degrees as
-![Cp formula]
-Figure 2a and 2b present the surface pressure coefficient computed with LUMA compared with Park [1]. Figure 2a considers ![5<Re<40](http://mathurl.com/yavdzhom) while Figure 2b shows ![60<Re<160](http://mathurl.com/yaqqc82j).  At low ![Re](http://mathurl.com/y8fyf65l) it is possible to see good qualitative results, but as soon as ![Re](http://mathurl.com/y8fyf65l) increase  quantitative results improve considerably obtaining identical values to the reference.    
+The validation of pressure coefficient around a cylinder is based on [1] who present pressure coefficient for ![2<Re<160]. We also compare to the results of Dennis and Chang [2] for ![5<Re<40] and Norberg [3] at ![Re=130]. Surface pressure coefficient is calculated at cylinder surface between 0 and 180 degrees as    
+![Cp formula]    
+Figure 2a and 2b present the surface pressure coefficient computed with LUMA compared with Park [1]. Figure 2a considers ![5<Re<40] while Figure 2b shows ![60<Re<160].  At low ![Re] it is possible to see good qualitative results, but as soon as ![Re] increase  quantitative results improve considerably obtaining identical values to the reference.    
 
 INSERT FIGURES 2a and 2b   
 
-The pressure coefficient at the base ![C_pB](http://mathurl.com/y9mjtlap) and stagnation ![C_pS](http://mathurl.com/ycg4tyre) points. Results were compare with Park[1], Dennis [2], Williamson and Roshko [3], Norberg [4] and Henderson[5]. In all cases LUMA achieves excellent results as indicated in Figure 3.
+The pressure coefficient at the base ![C_pB] and stagnation ![C_pS] points. Results were compare with Park[1], Dennis [2], Williamson and Roshko [3], Norberg [4] and Henderson[5]. In all cases LUMA achieves excellent results as indicated in Figure 3.
 
 INSERT FIGURE 3
 
-Figure 4 shows a comparison of drag coefficient for ![2<Re<160](http://mathurl.com/y9fy99bh) and Strouhal number. In both cases, good agreement with the literature is obtained.
+Figure 4 shows a comparison of drag coefficient for ![2<Re<160] and Strouhal number. In both cases, good agreement with the literature is obtained.
 
 INSERT figure 4    
  
@@ -56,7 +56,7 @@ INSERT FIGURE 5
 A similar investigation to the previous case can be conducted for an inclined flat plate in 2D. The problem presented by Tiara and Colonius [1] is simulated using LUMA v1.4.0.
 
 ## Problem Setup ##
-We consider a ![20Lx20L](http://mathurl.com/y7fqju9t) computational domain with the same boundary conditions as the previous case. This time the freestream velocity is set to ![U_LB=0.05](http://mathurl.com/y7omyjp5). The flat plate is also treated as bounce back boundary condition and angles of incident of ![0<a<60](http://mathurl.com/yd3c8lex). The computational domain is shown in Figure 1.
+We consider a ![20Lx20L] computational domain with the same boundary conditions as the previous case. This time the freestream velocity is set to ![U_LBinf=0.05]. The flat plate is also treated as bounce back boundary condition and angles of incident of ![0<a<60]. The computational domain is shown in Figure 1.
 
 INSERT FIGURE 1    
 
@@ -99,4 +99,11 @@ INSERT FIGURE 2
 [2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160
 [5<Re<40]: http://chart.apis.google.com/chart?cht=tx&chl=5<Re<40
 [Re=130]: http://chart.apis.google.com/chart?cht=tx&chl=Re=130
-[Cp formula]: http://chart.apis.google.com/chart?cht=tx&chl=\\frac{P-P_\infty}{\frac{1}{2}\rhou_\infty}
+[Cp formula]: http://chart.apis.google.com/chart?cht=tx&chl=\\frac{P-P_\infty}{\frac{1}{2}\rho u_\infty}
+[60<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=60<Re<160
+[Re]: http://chart.apis.google.com/chart?cht=tx&chl=Re
+[C_pB]: http://chart.apis.google.com/chart?cht=tx&chl=C_{pB}
+[C_pS]: http://chart.apis.google.com/chart?cht=tx&chl=C_{pS}
+[20Lx20L]: http://chart.apis.google.com/chart?cht=tx&chl=20L\times20L
+[U_LBinf=0.05]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.05
+[0<a<60]: http://chart.apis.google.com/chart?cht=tx&chl=0<\alpha<60
