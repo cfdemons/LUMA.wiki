@@ -1,7 +1,7 @@
 Validation of the LUMA solver, including its FSI capabilities has been performed for a number of cases and compared to available data in the literature. Available validation results are summarised below.
 
 # Flow past a circular cylinder #
-The flow past a circular cylinder at ![](http://mathurl.com/y9fy99bh) is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl](http://mathurl.com/y768hx2v) and ![Cd](http://mathurl.com/y85pfnk7) as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
+The flow past a circular cylinder at <iframe>(http://mathurl.com/y9fy99bh)</iframe> is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl](http://mathurl.com/y768hx2v) and ![Cd](http://mathurl.com/y85pfnk7) as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
 ![f2]
 ## Problem Setup ##
 Consider a two dimensional cylinder of diameter ![L](http://mathurl.com/2efxoa6) located at the centre of a square (![50L*50L](http://mathurl.com/ydau23ol)) computational domain. Freestream velocity boundary conditions are used on all domain edges with a value set to ![U_LBinf=0.1](http://mathurl.com/y8f2veyx). The cylinder boundary uses the bounce-back boundary condition. The computational domain is shown in Figure 1.    
