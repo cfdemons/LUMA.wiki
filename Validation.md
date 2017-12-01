@@ -1,6 +1,6 @@
 Validation of the LUMA solver, including its FSI capabilities has been performed for a number of cases and compared to available data in the literature. Available validation results are summarised below.
 
-# Flow past a circular cylinder #
+# Flow past a 2D Circular Cylinder #
 The flow past a circular cylinder at ![2<Re<160] is simulated using LUMA v1.4.0. Drag and lift values over the cylinder are computed by LUMA with coefficients, ![Cl] and ![Cd] as well as the pressure coefficient over the cylinder surface calculated in post-processing. Results are compared to the set of experiments presented by Park and Kwon [1].    
 
 ## Problem Setup ##
@@ -52,7 +52,7 @@ INSERT FIGURE 5
 
 ***
 
-# Flow past a flat plate #
+# Flow past a 2D Inclined Flat Plate #
 A similar investigation to the previous case can be conducted for an inclined flat plate in 2D. The problem presented by Tiara and Colonius [1] is simulated using LUMA v1.4.0.
 
 ## Problem Setup ##
@@ -86,7 +86,7 @@ INSERT FIGURE 2
 
 ***
 
-# Cylinder with Flexible Filament #
+# 2D Cylinder with Flexible Filament #
 This test case is a very popular benchmark for testing fluid-structure interaction solvers. The case, initially presented by Turek & Hron [1], consists of a rigid cylinder with an attached flexible plate embedded within a channel flow. A parabolic velocity profile is specified at the inlet which is ramped up over the first two seconds. No-slip conditions are used at the channel walls, and the outlet boundary condition is left up to the user. Figure 1 shows a schematic of the computational domain. Note that the cylinder is placed off-centre from the channel to allow the instabilities to develop naturally. The original benchmark provides data for three different Reynolds numbers (based on the diameter of the cylinder). Here we present tip displacements and forces for the intermediate Reynolds number (Re = 100) case, which exhibits steady periodic flapping of the plate, and compare against the benchmark data. As of v1.6.1 LUMA only supports fluid-structure interaction solutions in 2D, therefore only the 2D results are presented.
 The flow conditions for this case are given by:
 * Mean Velocity = 1.0 m/s
@@ -138,7 +138,7 @@ The table below presents the relevant options and parameters set in the `definit
 
 The geometry file should be configured with the following information:    
 
-Line 1: `FILAMENT_ARRAY IBM 0 0 1 0.2525 0.2 0.0 0.0 0.0 0.0 0.35 0.02 0.0 0.0 0.0 FLEXIBLE 10 CLAMPED 10000.0 1.4e6`
+Line 1: `FILAMENT_ARRAY IBM 0 0 1 0.2525 0.2 0.0 0.0 0.0 0.0 0.35 0.02 0.0 0.0 0.0 FLEXIBLE 10 CLAMPED 10000.0 1.4e6`    
 Line 2: `CIRCLE_SPHERE IBM 0 0 0.2025 0.2 0.0 0.05 RIGID`
 
 ## Results ##
@@ -152,7 +152,63 @@ INSERT FIGURES
 ***
 
 
-# Case 3 #
+# Turbulent Flow past 3D Array of Cubes #
+This test case is used to validate the solver performance by simulating the wind tunnel experiment by Meinders and Hanjalic [1]. The experiment consists of a grid of ![25x10] cubes, in the streamwise and spanwise direction respectively, in a turbulent channel flow. Figure 1 shows a schematic view of the central region of the experimental setup which can be used to configure the simulation. Meinder and Hanjalic provide reliable experimental data that has been used in previous simulation validation studies [2,3]. Vertical and horizontal velocity profiles together with vector fields and streak lines at different 2D slices around the cube are presented and used for comparison here. The representative dimensions of the experiment in physical units are: 
+* Channel height: h=0.051m
+* Height of the cubes: H=0.015m
+* Separation between cubes: S = 4H
+* Bulk velocity: ![Ub=3.86]m/s
+* Bulk Re number:  ![Bulk_Re]
+
+INSERT FIGURE 1
+
+## LUMA Configuration ##
+This test case simulated the flow around the central cube of the cube array following the setup in [2] and using a Smagorinsky turbulence model configuration according to [4]. LUMA v1.5 was used to run this case. Figure 1 shows the size of the domain and the boundary conditions. The boundary condition applied to the walls is no-slip.    
+
+The flow is driven by a pressure gradient between the inlet and outlet of the domain. This pressure gradient is modelled as a body force and applied to all the cells of the domain using LUMA’s gravity force feature. As the value of the pressure gradient force is not given explicitly in the literature, this value must be iteratively determined through trial and error. A series of test runs are conducted until the volumetric flow rate ![Vdot] in the simulation is close to the volume flow rate in the experiment    
+![VdotForm]    
+
+The table below presents the relevant LUMA parameters for this case in dimensionless units, the basic configuration units used in the LUMA definitions file. Using these parameters, the volume flow rate is approximately 8% lower than the experiment but as only qualitative agreement is sought in this test case this is deemed sufficient.
+The length, velocity and time scales used to convert between dimensionless and physical units depend on the choice of reference values. These are selected from the problem definition as:
+
+* Reference length: Dimension of the cube H = 0.015m
+* Reference velocity: Bulk velocity upstream of the cubes ![Ub=3.86]m/s
+* Reference time ![tr]s    
+
+| Parameter           | Value   |
+|---------------------|---------|
+| L_GRAVITY_FORCE     | 0.00589
+| L_GRAVITY_DIRECTION | eXDirection
+| L_SMAG	      | 0.3
+| L_RESOLUTION        | 35
+| L_TIME_STEP	      | 0.0008
+| L_BX	              | 4
+| L_BY	              | 3.4
+| L_BZ	              | 4
+| L_RHO_IN	      | 1.0
+| L_RE	              | 1.0 / 0.000261
+| L_WALLS_ON	      | Defined
+| L_WALLS_ON_2D	      | Defined
+| L_WALL_THICKNESS    | L_COARSE_SITE_THICKNESS    
+
+The parameters for the LBM simulation obtained with the input data are: 
+* Lattice viscosity: 0.000256 
+* Relaxation time: 0.500767    
+
+## Results ##
+This section presents the vertical and horizontal velocity profiles from LUMA compared to the experimental data in [1] and [3]. These results show a good qualitative agreement despite the settings used achieving a volume flow rate 8% lower than the target volumetric flow rate. 
+
+INSERT FIGURES    
+
+Tests will be repeated in the future with a more precise value of the forcing term and this test case updated.
+
+## References ##
+[1] E. R. H. K. Meinders, “Vortex structure and heat transfer in turbulent flow over a wall-mounted matrix of cubes,” International Journal of Heat and Fluid Flow , 1999.    
+[2] S. T. F. Schmidt, “Comparison of numerical methods applied to the flow over wall-mounted cubes,” International Journal of Heat and Fluid Flow, 2002.    
+[3] R. P. Hellsten A., “8th ERCOFTAC/IAHR/COSTWorkshop on Refined TurbulenceModelling,” 8th ERCOFTAC/IAHR/COST - Workshop on Refined Turbulence Modelling, 1999.    
+[4] H. G. S. S. L. L. S. Yu, “DNS and LES of decaying isotropic turbulence with and without frame rotation using lattice Boltzmann method,” Journal of Computational Physics, 2005.    
+
+***
 
 [2<Re<160]: http://chart.apis.google.com/chart?cht=tx&chl=2<Re<160    
 [Cl]: http://chart.apis.google.com/chart?cht=tx&chl=C_l    
@@ -171,3 +227,9 @@ INSERT FIGURES
 [U_LBinf=0.05]: http://chart.apis.google.com/chart?cht=tx&chl=U_{LB\infty}=0.05    
 [0<a<60]: http://chart.apis.google.com/chart?cht=tx&chl=0<\alpha<60    
 [Cp]: http://chart.apis.google.com/chart?cht=tx&chl=\frac{P-P_\infty}{\frac{1}{2}\rho{u_\infty}}   
+[Bulk_Re]: http://chart.apis.google.com/chart?cht=tx&chl=U_bH/\nu=3850    
+[Ub=3.86]: http://chart.apis.google.com/chart?cht=tx&chl=U_b=3.86
+[25x10]: http://chart.apis.google.com/chart?cht=tx&chl=25\times10
+[Vdot]: http://chart.apis.google.com/chart?cht=tx&chl=\dot{V}
+[VdotForm]: http://chart.apis.google.com/chart?cht=tx&chl=\dot{V}=l_zhU_b=0.0118m^3/s     
+[tr]: http://chart.apis.google.com/chart?cht=tx&chl=H/U_b=0.00389    
