@@ -1,7 +1,35 @@
-# v1.6.0-alpha #
+# v1.7.0 #
+- Updated compilation instructions.
+- Bug fixes for IBM.
+- Added facility to restart simulation using a different time step along with python utility.
+- Updated logging formatting in the main method to match new standard.		
+- Fixed issue with MPI gather error when using parallel IBM.	
+- Fixed issue with buried links when using regularised BC which was causing density fluctuations at the corners.
+- Fixed issue with incorrect site rejection action for momex.
+- Fixed bug when activating point cloud debugging features in serial.
+- Fixed issue with incorrect message passing when using a single core in a given dimension.
+- Fixed issue with applying regularised BC on corner nodes.
+- Fixed issue with incorrect writing of forces for IBM bodies in parallel.
+- Updated terminology for output timers.
+- Added utility for determining out of domain positions to fix issue with support nodes leaving the domain instead of wrapping.
+
+# v1.6.1 #
+- Fixed bug in MPI manager initialisation that caused an overrun exception.
+
+# v1.6.0 #
 - Added kernel performance improvements which are especially effective when using BB objects. As a result, a new filled box point cloud is available to add to the domain to effectively switch off unnecessary fluid sites by turning them solid.
 - Changed BC setup to make it more flexible in terms of enumerations. Also added slip BC.
 - Added ability to ramp up the Reynolds number from the beginning of the simulation to mitigate crashes due to initial transients.
+- Parallel IBM implemented.
+- Pressure boundary condition added (regularised only).
+- Efficiencies introduced for ramping functions.
+- Moved setBCPrecedence method from utilities to GridObj and renamed.
+- Reworked inlet initialisation.
+- Reworked grid initialisation to ensure consistency with declaration of halos.
+- Added helper for diagnosing HDF5 hangs.
+- Fixed bug with HDF5 hanging when filespaces disagree.
+- Added missing condition for applying extrapolation on a recv layer outlet.
+- Periodic wrapping of sub-grids is now available by specifying the start and end point to be the same.
 - Added a reporting mode to MPI builds to use the smart decomposition and load balancing methods to estimate config performance. Need to compile with the L_MPI_TOPOLOGY_REPORT flag on to switch to the mode.
 - Added capability to have objects placed over grid boundaries. Need to specify grid level as -1 in the geometry config file. Only works for BBB for now.
 - Added KBC to optimised kernel.
