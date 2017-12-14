@@ -18,19 +18,9 @@ This file specifies the configuration of any geometrical objects to be inserted 
 ### `XXX.pointcloud` ###
 General geometries are specified in the form of a 3-column, tab separated point cloud file. This file can be named anything and even have an extension other than `*.pointcloud`. However, for consistency we recommend using the `*.pointcloud` extension. Each point cloud file holds the spatial information associated with a particular object. To add the object into the simulation, each point cloud file must be referenced in the `geometry.config` file and LUMA must be built with the `L_GEOMETRY_FILE` flag enabled.
 
-# List of Test Cases #
+# Test Cases #
 The following test cases are available. Copy the files into the project folders as indicated above then recompile and run LUMA.
 
-## 2D ##
-
-### Serial ###
-
-
-### Parallel ###
-
-## 3D ##
-
-### Serial ###
-
-
-### Parallel ###
+## 2D FSI Cylinder Validation Case ##
+[Definitions File](testfiles/2dcyl/definitions.h)
+[Geometry File](testfiles/2dcyl/geometry.config)
