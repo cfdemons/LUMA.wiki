@@ -22,5 +22,5 @@ General geometries are specified in the form of a 3-column, tab separated point 
 The following test cases are available. Copy the files into the project folders as indicated above then recompile and run LUMA.
 
 ## 2D FSI Cylinder Validation Case ##
-*[Definitions File](testfiles/2dcyl/definitions.h)    
-*[Geometry File](testfiles/2dcyl/geometry.config)
+* [Definitions File](testfiles/2dcyl/definitions.h)    
+* [Geometry File](testfiles/2dcyl/geometry.config)
