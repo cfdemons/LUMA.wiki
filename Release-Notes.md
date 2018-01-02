@@ -1,3 +1,9 @@
+# v1.7.1 #
+- Added a debug logging function coloured blue in the log file filter.    
+- Added basic OpenMP parallel for loop for future development.    
+- Added protection for using corrected sizes without parentheses and better checking.    
+- Fixed issue with placement of objects on halos incorrectly when periodically wrapped.    
+
 # v1.7.0 #
 - Updated compilation instructions.
 - Bug fixes for IBM.
