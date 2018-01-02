@@ -3,5 +3,5 @@ If you wish to contribute to the development of LUMA, automatically generated do
 # Develop Documentation #
 Documentation generated using Doxygen is available for the following versions of LUMA.
 
-- [v1.7.1](developer_docs/v1_7_1)
+- [v1.7.1](developer_docs/v1_7_1/index.html)
 - v1.6.0
