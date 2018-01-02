@@ -1,0 +1,742 @@
+\hypertarget{definitions_8h}{}\section{definitions.\+h File Reference}
+\label{definitions_8h}\index{definitions.\+h@{definitions.\+h}}
+{\ttfamily \#include $<$time.\+h$>$}\\*
+{\ttfamily \#include $<$iostream$>$}\\*
+{\ttfamily \#include $<$fstream$>$}\\*
+{\ttfamily \#include $<$vector$>$}\\*
+{\ttfamily \#include $<$iomanip$>$}\\*
+{\ttfamily \#include $<$math.\+h$>$}\\*
+{\ttfamily \#include $<$string$>$}\\*
+{\ttfamily \#include $<$mpi.\+h$>$}\\*
+\subsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \hyperlink{definitions_8h_aad986a4e7a930719eb54951337fdf420}{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}~\char`\"{}1.\+5.\+0-\/alpha\char`\"{}
+\begin{DoxyCompactList}\small\item\em L\+U\+MA version. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a314d4d130266dff44899531d1ecf9e68}{L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE}
+\begin{DoxyCompactList}\small\item\em Write out the load balancing information based on active cell count. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a91a8c6e5f3f3c99d28d9d47353573998}{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}
+\begin{DoxyCompactList}\small\item\em Write the estimated time to completion to the terminal. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a8d3ae8088334a2477471d505546b51ee}{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}
+\begin{DoxyCompactList}\small\item\em Enable M\+PI features in build. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ada886114d207f89d22d045d45a9d7939}{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}~500
+\begin{DoxyCompactList}\small\item\em How many timesteps before whole grid output. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ae8678291288cf3a20f0e8faf71d3bc0a}{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}~50
+\begin{DoxyCompactList}\small\item\em Specific output frequency of body forces. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a33b004cc971d67d0683bb5c634613340}{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}~5
+\begin{DoxyCompactList}\small\item\em Precision of output (for text writers) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ad1af4e8e23e70d05d6c600358a956bf0}{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}
+\begin{DoxyCompactList}\small\item\em H\+D\+F5 dump on output. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a1badc4823fa63c16cab090cc6fb3e26c}{L\+\_\+\+L\+D\+\_\+\+O\+UT}
+\begin{DoxyCompactList}\small\item\em Write out lift and drag (all bodies) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_aaece6289599a9c22ee5f53e0f6bc8546}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT}
+\begin{DoxyCompactList}\small\item\em Turn on probe output. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a3c98e14efc786c44b2bd7e7bb029baad}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}~50
+\begin{DoxyCompactList}\small\item\em Write out frequency of probe output. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_aecfc105da02f464e255da9e1e709c9ef}{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}~(12.\+0 / \hyperlink{definitions_8h_a222843d3009b45b3fdad4990c6860a7a}{L\+\_\+\+RE})
+\begin{DoxyCompactList}\small\item\em Expression for the gravity force in dimensionless units. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a60d63ef5a0253c0b7fcaba7a2e6eaaa0}{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}~\hyperlink{_enumerations_8h_afbad8e4a2f1e9903755b1bd2fe8273cfad4dd14faf6e5bc9c5715c4d862460dd1}{e\+X\+Direction}
+\begin{DoxyCompactList}\small\item\em Gravity direction (specify using enumeration) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a9c5c5b7194973689b624d63c08d34d29}{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}~1000
+\begin{DoxyCompactList}\small\item\em Frequency of write out of restart file. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a68f53015f50d5dcfe778756dc11d6523}{L\+\_\+\+C\+S\+M\+AG}~0.\+07
+\item 
+\#define \hyperlink{definitions_8h_adc7906693a4e3fb6c46b454cd1a991db}{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}~1000
+\begin{DoxyCompactList}\small\item\em Number of time steps to run simulation for. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a20e4edca4234b187213d9861ed47cfee}{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}~4
+\begin{DoxyCompactList}\small\item\em Number of M\+PI ranks to divide domain into in X direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a3bc7643665fee45ddb52abb874c05b86}{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}~3
+\item 
+\#define \hyperlink{definitions_8h_a2056c962eb2da8601e8a60258f12df09}{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}~2
+\begin{DoxyCompactList}\small\item\em Number of M\+PI ranks to divide domain into in Z direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ad1fc9bf1889fdc511bb0cd4ecd2966cd}{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}
+\item 
+\#define \hyperlink{definitions_8h_a868450752c91c043c4d9926950a10ac2}{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}~1000
+\item 
+\#define \hyperlink{definitions_8h_a31d5945080ee5c34edc32e6f74c724c8}{L\+\_\+\+D\+I\+MS}~3
+\begin{DoxyCompactList}\small\item\em Number of dimensions to the problem. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}~4
+\begin{DoxyCompactList}\small\item\em Number of coarse lattice sites per unit length. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a02280c9e751f4d70c9bbc40e6beaf6cd}{L\+\_\+latt\+Viscosity}~0.\+0010
+\item 
+\#define \hyperlink{definitions_8h_a2ab49c8325129255109d93db7350fdbd}{dx\+\_\+square}~1.\+0/(\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\item 
+\#define \hyperlink{definitions_8h_a72b1340357c4e27518246ef756b6b575}{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}~\hyperlink{definitions_8h_a02280c9e751f4d70c9bbc40e6beaf6cd}{L\+\_\+latt\+Viscosity}$\ast$\hyperlink{definitions_8h_a2ab49c8325129255109d93db7350fdbd}{dx\+\_\+square}$\ast$\hyperlink{definitions_8h_a222843d3009b45b3fdad4990c6860a7a}{L\+\_\+\+RE}
+\begin{DoxyCompactList}\small\item\em The timestep in non-\/dimensional units. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a6926734c774a221ba8c8aa9f28e04e7a}{L\+\_\+\+BX}~10.\+0
+\begin{DoxyCompactList}\small\item\em End of domain in X (non-\/dimensional units) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a299244e9d03053fd7d80509bd0a2361a}{L\+\_\+\+BY}~10.\+0
+\begin{DoxyCompactList}\small\item\em End of domain in Y (non-\/dimensional units) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a34b3ed95c179139e7815d23f16a53428}{L\+\_\+\+BZ}~10.\+0
+\begin{DoxyCompactList}\small\item\em End of domain in Z (non-\/dimensional units) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ae97573d5355d075068079c0aaabfe9da}{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}~0.\+2
+\begin{DoxyCompactList}\small\item\em Reference velocity of the real fluid to model \mbox{[}m/s\mbox{]}. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a7cb557aade012fa1ad020a2c509eda04}{L\+\_\+\+U\+X0}~1.\+0
+\begin{DoxyCompactList}\small\item\em Initial/inlet x-\/velocity. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_af5448285914ac9c1c0582cb6dcfed685}{L\+\_\+\+U\+Y0}~0.\+0
+\begin{DoxyCompactList}\small\item\em Initial/inlet y-\/velocity. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_af308cd5770a5a12dd879bdc73ba26956}{L\+\_\+\+U\+Z0}~0.\+0
+\begin{DoxyCompactList}\small\item\em Initial/inlet z-\/velocity. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a2ecae09f6f9220788b9eae996e0363df}{L\+\_\+\+R\+H\+O\+IN}~1
+\begin{DoxyCompactList}\small\item\em Initial density. In lattice units. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a222843d3009b45b3fdad4990c6860a7a}{L\+\_\+\+RE}~300
+\begin{DoxyCompactList}\small\item\em Desired Reynolds number. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a57a4b00b38b4149fc1c61932f9738f23}{L\+\_\+\+A\+N\+G\+LE}~60
+\item 
+\#define \hyperlink{definitions_8h_ab75ca1143a02d1d45778a72e86f5e83a}{L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE}
+\begin{DoxyCompactList}\small\item\em If defined L\+U\+MA will read for geometry config file. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ad4f483281423d9d20a756667342a521d}{L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL}
+\begin{DoxyCompactList}\small\item\em Adds a velocity BC to all faces. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_af3ed87498078a8d5a16d48ba9a33c956}{L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON}
+\begin{DoxyCompactList}\small\item\em Turn on inlet boundary. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_afff0075a8e2b0ce77d28b426e3938ec5}{L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON}
+\begin{DoxyCompactList}\small\item\em Turn on outlet boundary. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a0781430c3a694e3c272f8a1a1ec58ae4}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}~\hyperlink{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}
+\begin{DoxyCompactList}\small\item\em Thickness of wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a817c4ba75364e5ac21d657db7e96f921}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}~\hyperlink{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}
+\begin{DoxyCompactList}\small\item\em Thickness of top wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a29896d629d37501dd3c0dd6b9a5d3f2e}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}~\hyperlink{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}
+\begin{DoxyCompactList}\small\item\em Thickness of front (3D) wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a435d44fedd08e00d437ba3002bb6fa0e}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}~\hyperlink{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}
+\begin{DoxyCompactList}\small\item\em Thickness of back (3D) wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}~5
+\begin{DoxyCompactList}\small\item\em Levels of refinement (0 = coarse grid only) \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}~1
+\item 
+\#define \hyperlink{definitions_8h_ab2be338a86686a7c9e67681e65fc5e9c}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}~0.\+1
+\begin{DoxyCompactList}\small\item\em \#define L\+\_\+\+A\+U\+T\+O\+\_\+\+S\+U\+B\+G\+R\+I\+DS ///$<$ Activate auto sub-\/grid generation using the padding parameters below \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a6c476a6dddf4c4ac895b73dda415c68f}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}~0.\+1
+\begin{DoxyCompactList}\small\item\em Padding between X end of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a6426d26d05fbf18ec3c791b824fd9c4e}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}~0.\+1
+\begin{DoxyCompactList}\small\item\em Padding between Y start of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a31925b63729b2a0fe19646952cd5f150}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}~0.\+1
+\begin{DoxyCompactList}\small\item\em Padding between Y end of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a8f73d2be293f7ec442f3ef0d1c1d405e}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}~0.\+1
+\begin{DoxyCompactList}\small\item\em Padding between Z start of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_adb7e1b7879991b8bc904b21205de9f2d}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}~0.\+1
+\begin{DoxyCompactList}\small\item\em Padding between Z end of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}{StartX}~4
+\item 
+\#define \hyperlink{definitions_8h_a4be0fa86b1c33f696c56764ba7a6266c}{LengthX}~5
+\item 
+\#define \hyperlink{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}{StartY}~3.\+5
+\item 
+\#define \hyperlink{definitions_8h_a0d1d6984309f22adf95acc12176f3ab2}{LengthY}~3
+\item 
+\#define \hyperlink{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}{StartZ}~3
+\item 
+\#define \hyperlink{definitions_8h_a9f302129fa9a3c0a0f35e3a5ffb156eb}{LengthZ}~4
+\item 
+\#define \hyperlink{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}{Num\+Cells\+Lev\+One\+FrontX}~1
+\item 
+\#define \hyperlink{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}{Num\+Cells\+Lev\+One\+BackX}~\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+5
+\item 
+\#define \hyperlink{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}{Num\+Cells\+Lev\+One\+BottomY}~\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2
+\item 
+\#define \hyperlink{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}{Num\+Cells\+Lev\+One\+TopY}~\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2
+\item 
+\#define \hyperlink{definitions_8h_a319c95202739014a256d5b05d75ff7ed}{Num\+Cells\+Lev\+One\+LowZ}~\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2
+\item 
+\#define \hyperlink{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}{Num\+Cells\+Lev\+One\+HighZ}~\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2
+\item 
+\#define \hyperlink{definitions_8h_a5a68f006e217f350a7f7322386343fd2}{Start\+X1}~\hyperlink{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}{StartX}+(\hyperlink{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}{Num\+Cells\+Lev\+One\+FrontX}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_abf85c3e7da9ebdda5570a7cf9ba90d51}{End\+X1}~(\hyperlink{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}{StartX}+\hyperlink{definitions_8h_a4be0fa86b1c33f696c56764ba7a6266c}{LengthX})-\/(\hyperlink{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}{Num\+Cells\+Lev\+One\+BackX}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a0d595c5b448fa3253e8fc21003628ef7}{Start\+Y1}~\hyperlink{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}{StartY}+(\hyperlink{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}{Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a7bc05004a647905f71fb87bad2b0cf6a}{End\+Y1}~(\hyperlink{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}{StartY}+\hyperlink{definitions_8h_a0d1d6984309f22adf95acc12176f3ab2}{LengthY})-\/(\hyperlink{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}{Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_af3e34a28111e35a61e196da17fcaf291}{Start\+Z1}~\hyperlink{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}{StartZ}+(\hyperlink{definitions_8h_a319c95202739014a256d5b05d75ff7ed}{Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_aa4b76c7fab749742843e208282739b6a}{End\+Z1}~(\hyperlink{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}{StartZ}+\hyperlink{definitions_8h_a9f302129fa9a3c0a0f35e3a5ffb156eb}{LengthZ})-\/(\hyperlink{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}{Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a54fa60162f0a1d237f45202ef2621842}{Start\+X2}~\hyperlink{definitions_8h_a5a68f006e217f350a7f7322386343fd2}{Start\+X1}+((\hyperlink{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}{Num\+Cells\+Lev\+One\+FrontX}/2.\+0)$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a4cf022b8f9781571048aff3cb3cf24c4}{End\+X2}~\hyperlink{definitions_8h_abf85c3e7da9ebdda5570a7cf9ba90d51}{End\+X1}-\/(\hyperlink{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}{Num\+Cells\+Lev\+One\+BackX}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a1401344dfad5079eee6b68765e9b7a91}{Start\+Y2}~\hyperlink{definitions_8h_a0d595c5b448fa3253e8fc21003628ef7}{Start\+Y1}+(\hyperlink{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}{Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_ad697665f9ee22ace380020c96cc0edb2}{End\+Y2}~\hyperlink{definitions_8h_a7bc05004a647905f71fb87bad2b0cf6a}{End\+Y1}-\/(\hyperlink{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}{Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a870cae252e903e0bfcc7d995526eb22c}{Start\+Z2}~\hyperlink{definitions_8h_af3e34a28111e35a61e196da17fcaf291}{Start\+Z1}+(\hyperlink{definitions_8h_a319c95202739014a256d5b05d75ff7ed}{Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_ac34d1a27f756de94ddfd176ab1cebefe}{End\+Z2}~\hyperlink{definitions_8h_aa4b76c7fab749742843e208282739b6a}{End\+Z1}-\/(\hyperlink{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}{Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a5b8dc00ed9c6a9a65a9d8a323ed8a317}{Start\+X3}~\hyperlink{definitions_8h_a54fa60162f0a1d237f45202ef2621842}{Start\+X2}+((\hyperlink{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}{Num\+Cells\+Lev\+One\+FrontX}/4.\+0)$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a7ca11a577637da8eb1b34ea525432432}{End\+X3}~\hyperlink{definitions_8h_a4cf022b8f9781571048aff3cb3cf24c4}{End\+X2}-\/((\hyperlink{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}{Num\+Cells\+Lev\+One\+BackX})$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_adcbebe1f526833b5cc68602ecd4ecd44}{Start\+Y3}~\hyperlink{definitions_8h_a1401344dfad5079eee6b68765e9b7a91}{Start\+Y2}+(\hyperlink{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}{Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_afd34d0031ef50670d188ae9e4df9b826}{End\+Y3}~\hyperlink{definitions_8h_ad697665f9ee22ace380020c96cc0edb2}{End\+Y2}-\/(\hyperlink{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}{Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_aa10768f52281ee71180cc482c376130c}{Start\+Z3}~\hyperlink{definitions_8h_a870cae252e903e0bfcc7d995526eb22c}{Start\+Z2}+(\hyperlink{definitions_8h_a319c95202739014a256d5b05d75ff7ed}{Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_aac4f4d0e3f846fad53933f109e5580c8}{End\+Z3}~\hyperlink{definitions_8h_ac34d1a27f756de94ddfd176ab1cebefe}{End\+Z2}-\/(\hyperlink{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}{Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_ab49c8da48704e263daeec733dc211f63}{Start\+X4}~\hyperlink{definitions_8h_a5b8dc00ed9c6a9a65a9d8a323ed8a317}{Start\+X3}+((\hyperlink{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}{Num\+Cells\+Lev\+One\+FrontX}/8.\+0)$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_aa7b3a0f94786cf9ebfe77b8f738513b0}{End\+X4}~\hyperlink{definitions_8h_a7ca11a577637da8eb1b34ea525432432}{End\+X3}-\/((\hyperlink{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}{Num\+Cells\+Lev\+One\+BackX}$\ast$3)$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a291cee97e97368d8b3d185d7e5174d43}{Start\+Y4}~\hyperlink{definitions_8h_adcbebe1f526833b5cc68602ecd4ecd44}{Start\+Y3}+(\hyperlink{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}{Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a21d41d2a9f6874bbe6e691a914e64244}{End\+Y4}~\hyperlink{definitions_8h_afd34d0031ef50670d188ae9e4df9b826}{End\+Y3}-\/(\hyperlink{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}{Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a1c8a3637fa121017d8ca8ecad7d1e2b0}{Start\+Z4}~\hyperlink{definitions_8h_aa10768f52281ee71180cc482c376130c}{Start\+Z3}+(\hyperlink{definitions_8h_a319c95202739014a256d5b05d75ff7ed}{Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_ac07d1a70e17aa2126fc02cce3e20ccb0}{End\+Z4}~\hyperlink{definitions_8h_aac4f4d0e3f846fad53933f109e5580c8}{End\+Z3}-\/(\hyperlink{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}{Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/\hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{definitions_8h_a41b210a6c3ab25d2c0e72d031b1ba191}{L\+\_\+N}~static\+\_\+cast$<$int$>$(\hyperlink{definitions_8h_a6926734c774a221ba8c8aa9f28e04e7a}{L\+\_\+\+BX} $\ast$ \hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\item 
+\#define \hyperlink{definitions_8h_a9299d91330ef6046619e4785d69b62c6}{L\+\_\+M}~static\+\_\+cast$<$int$>$(\hyperlink{definitions_8h_a299244e9d03053fd7d80509bd0a2361a}{L\+\_\+\+BY} $\ast$ \hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\item 
+\#define \hyperlink{definitions_8h_a8cb9b2dc6d7c3d9c63df66ac74bbf6cc}{L\+\_\+K}~static\+\_\+cast$<$int$>$(\hyperlink{definitions_8h_a34b3ed95c179139e7815d23f16a53428}{L\+\_\+\+BZ} $\ast$ \hyperlink{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\item 
+\#define \hyperlink{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}~(static\+\_\+cast$<$double$>$(\hyperlink{definitions_8h_a6926734c774a221ba8c8aa9f28e04e7a}{L\+\_\+\+BX})/static\+\_\+cast$<$double$>$(\hyperlink{definitions_8h_a41b210a6c3ab25d2c0e72d031b1ba191}{L\+\_\+N}))
+\item 
+\#define \hyperlink{definitions_8h_a947c7e248feb63ae57fb828c03c4c001}{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}~19
+\begin{DoxyCompactList}\small\item\em Number of lattice velocities. \end{DoxyCompactList}\item 
+\#define \hyperlink{definitions_8h_a144328eed4e90ebcf8a9f66aa7337266}{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}~26
+\begin{DoxyCompactList}\small\item\em Number of M\+PI directions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const int \hyperlink{definitions_8h_a32d6d2405dcbd016eedd04dd8073af5a}{c\+Num\+Probes} \mbox{[}3\mbox{]} = \{4, 4, 1\}
+\begin{DoxyCompactList}\small\item\em Number of probes in each direction (x, y, z) \end{DoxyCompactList}\item 
+static const double \hyperlink{definitions_8h_a87fb7c7ad2b0e61e88fb91cf1bf5939f}{c\+Probe\+LimsX} \mbox{[}2\mbox{]} = \{5.\+0, 6.\+5\}
+\begin{DoxyCompactList}\small\item\em Limits of X plane for array of probes. \end{DoxyCompactList}\item 
+static const double \hyperlink{definitions_8h_a9665b16c40cc9e912851619450978c6f}{c\+Probe\+LimsY} \mbox{[}2\mbox{]} = \{4.\+5, 5.\+5\}
+\begin{DoxyCompactList}\small\item\em Limits of Y plane for array of probes. \end{DoxyCompactList}\item 
+static const double \hyperlink{definitions_8h_a9aef911b5094b209889d8cbd9001d77e}{c\+Probe\+LimsZ} \mbox{[}2\mbox{]} = \{4.\+5, 5.\+5\}
+\begin{DoxyCompactList}\small\item\em Limits of Z plane for array of probes. \end{DoxyCompactList}\item 
+static double \hyperlink{definitions_8h_aa6629ac6edbe823cf4822969dfc62de5}{c\+Ref\+StartX} \mbox{[}\hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{\hyperlink{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}{StartX}\},\{\hyperlink{definitions_8h_a5a68f006e217f350a7f7322386343fd2}{Start\+X1}\},\{\hyperlink{definitions_8h_a54fa60162f0a1d237f45202ef2621842}{Start\+X2}\},\{\hyperlink{definitions_8h_a5b8dc00ed9c6a9a65a9d8a323ed8a317}{Start\+X3}\},\{\hyperlink{definitions_8h_ab49c8da48704e263daeec733dc211f63}{Start\+X4}\}\}
+\item 
+static double \hyperlink{definitions_8h_a61aa5ca3588321a09b1aa72bae933eea}{c\+Ref\+EndX} \mbox{[}\hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{\hyperlink{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}{StartX}+\hyperlink{definitions_8h_a4be0fa86b1c33f696c56764ba7a6266c}{LengthX}\},\{\hyperlink{definitions_8h_abf85c3e7da9ebdda5570a7cf9ba90d51}{End\+X1}\},\{\hyperlink{definitions_8h_a4cf022b8f9781571048aff3cb3cf24c4}{End\+X2}\},\{\hyperlink{definitions_8h_a7ca11a577637da8eb1b34ea525432432}{End\+X3}\},\{\hyperlink{definitions_8h_aa7b3a0f94786cf9ebfe77b8f738513b0}{End\+X4}\}\}
+\item 
+static double \hyperlink{definitions_8h_af4e0fe4bb704eada2e7ad08b3745a6e0}{c\+Ref\+StartY} \mbox{[}\hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{\hyperlink{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}{StartY}\},\{\hyperlink{definitions_8h_a0d595c5b448fa3253e8fc21003628ef7}{Start\+Y1}\},\{\hyperlink{definitions_8h_a1401344dfad5079eee6b68765e9b7a91}{Start\+Y2}\},\{\hyperlink{definitions_8h_adcbebe1f526833b5cc68602ecd4ecd44}{Start\+Y3}\},\{\hyperlink{definitions_8h_a291cee97e97368d8b3d185d7e5174d43}{Start\+Y4}\}\}
+\item 
+static double \hyperlink{definitions_8h_a4bb5438d954456d284125efddc29d355}{c\+Ref\+EndY} \mbox{[}\hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{\hyperlink{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}{StartY}+\hyperlink{definitions_8h_a0d1d6984309f22adf95acc12176f3ab2}{LengthY}\},\{\hyperlink{definitions_8h_a7bc05004a647905f71fb87bad2b0cf6a}{End\+Y1}\},\{\hyperlink{definitions_8h_ad697665f9ee22ace380020c96cc0edb2}{End\+Y2}\},\{\hyperlink{definitions_8h_afd34d0031ef50670d188ae9e4df9b826}{End\+Y3}\},\{\hyperlink{definitions_8h_a21d41d2a9f6874bbe6e691a914e64244}{End\+Y4}\}\}
+\item 
+static double \hyperlink{definitions_8h_aa01acdcdc932cdfe4784dd2ade07cfca}{c\+Ref\+StartZ} \mbox{[}\hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{\hyperlink{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}{StartZ}\},\{\hyperlink{definitions_8h_af3e34a28111e35a61e196da17fcaf291}{Start\+Z1}\},\{\hyperlink{definitions_8h_a870cae252e903e0bfcc7d995526eb22c}{Start\+Z2}\},\{\hyperlink{definitions_8h_aa10768f52281ee71180cc482c376130c}{Start\+Z3}\},\{\hyperlink{definitions_8h_a1c8a3637fa121017d8ca8ecad7d1e2b0}{Start\+Z4}\}\}
+\item 
+static double \hyperlink{definitions_8h_afdc56d7f3bb98f44e36d6c6f411b7b30}{c\+Ref\+EndZ} \mbox{[}\hyperlink{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{definitions_8h_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{\hyperlink{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}{StartZ}+\hyperlink{definitions_8h_a9f302129fa9a3c0a0f35e3a5ffb156eb}{LengthZ}\},\{\hyperlink{definitions_8h_aa4b76c7fab749742843e208282739b6a}{End\+Z1}\},\{\hyperlink{definitions_8h_ac34d1a27f756de94ddfd176ab1cebefe}{End\+Z2}\},\{\hyperlink{definitions_8h_aac4f4d0e3f846fad53933f109e5580c8}{End\+Z3}\},\{\hyperlink{definitions_8h_ac07d1a70e17aa2126fc02cce3e20ccb0}{End\+Z4}\}\}
+\end{DoxyCompactItemize}
+
+
+\subsection{Macro Definition Documentation}
+\index{definitions.\+h@{definitions.\+h}!dx\+\_\+square@{dx\+\_\+square}}
+\index{dx\+\_\+square@{dx\+\_\+square}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{dx\+\_\+square}{dx_square}}]{\setlength{\rightskip}{0pt plus 5cm}\#define dx\+\_\+square~1.\+0/({\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast${\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{definitions_8h_a2ab49c8325129255109d93db7350fdbd}{}\label{definitions_8h_a2ab49c8325129255109d93db7350fdbd}
+\index{definitions.\+h@{definitions.\+h}!End\+X1@{End\+X1}}
+\index{End\+X1@{End\+X1}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+X1}{EndX1}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+X1~({\bf StartX}+{\bf LengthX})-\/({\bf Num\+Cells\+Lev\+One\+BackX}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_abf85c3e7da9ebdda5570a7cf9ba90d51}{}\label{definitions_8h_abf85c3e7da9ebdda5570a7cf9ba90d51}
+\index{definitions.\+h@{definitions.\+h}!End\+X2@{End\+X2}}
+\index{End\+X2@{End\+X2}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+X2}{EndX2}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+X2~{\bf End\+X1}-\/({\bf Num\+Cells\+Lev\+One\+BackX}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a4cf022b8f9781571048aff3cb3cf24c4}{}\label{definitions_8h_a4cf022b8f9781571048aff3cb3cf24c4}
+\index{definitions.\+h@{definitions.\+h}!End\+X3@{End\+X3}}
+\index{End\+X3@{End\+X3}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+X3}{EndX3}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+X3~{\bf End\+X2}-\/(({\bf Num\+Cells\+Lev\+One\+BackX})$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a7ca11a577637da8eb1b34ea525432432}{}\label{definitions_8h_a7ca11a577637da8eb1b34ea525432432}
+\index{definitions.\+h@{definitions.\+h}!End\+X4@{End\+X4}}
+\index{End\+X4@{End\+X4}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+X4}{EndX4}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+X4~{\bf End\+X3}-\/(({\bf Num\+Cells\+Lev\+One\+BackX}$\ast$3)$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_aa7b3a0f94786cf9ebfe77b8f738513b0}{}\label{definitions_8h_aa7b3a0f94786cf9ebfe77b8f738513b0}
+\index{definitions.\+h@{definitions.\+h}!End\+Y1@{End\+Y1}}
+\index{End\+Y1@{End\+Y1}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Y1}{EndY1}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Y1~({\bf StartY}+{\bf LengthY})-\/({\bf Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a7bc05004a647905f71fb87bad2b0cf6a}{}\label{definitions_8h_a7bc05004a647905f71fb87bad2b0cf6a}
+\index{definitions.\+h@{definitions.\+h}!End\+Y2@{End\+Y2}}
+\index{End\+Y2@{End\+Y2}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Y2}{EndY2}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Y2~{\bf End\+Y1}-\/({\bf Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_ad697665f9ee22ace380020c96cc0edb2}{}\label{definitions_8h_ad697665f9ee22ace380020c96cc0edb2}
+\index{definitions.\+h@{definitions.\+h}!End\+Y3@{End\+Y3}}
+\index{End\+Y3@{End\+Y3}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Y3}{EndY3}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Y3~{\bf End\+Y2}-\/({\bf Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_afd34d0031ef50670d188ae9e4df9b826}{}\label{definitions_8h_afd34d0031ef50670d188ae9e4df9b826}
+\index{definitions.\+h@{definitions.\+h}!End\+Y4@{End\+Y4}}
+\index{End\+Y4@{End\+Y4}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Y4}{EndY4}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Y4~{\bf End\+Y3}-\/({\bf Num\+Cells\+Lev\+One\+TopY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a21d41d2a9f6874bbe6e691a914e64244}{}\label{definitions_8h_a21d41d2a9f6874bbe6e691a914e64244}
+\index{definitions.\+h@{definitions.\+h}!End\+Z1@{End\+Z1}}
+\index{End\+Z1@{End\+Z1}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Z1}{EndZ1}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Z1~({\bf StartZ}+{\bf LengthZ})-\/({\bf Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_aa4b76c7fab749742843e208282739b6a}{}\label{definitions_8h_aa4b76c7fab749742843e208282739b6a}
+\index{definitions.\+h@{definitions.\+h}!End\+Z2@{End\+Z2}}
+\index{End\+Z2@{End\+Z2}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Z2}{EndZ2}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Z2~{\bf End\+Z1}-\/({\bf Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_ac34d1a27f756de94ddfd176ab1cebefe}{}\label{definitions_8h_ac34d1a27f756de94ddfd176ab1cebefe}
+\index{definitions.\+h@{definitions.\+h}!End\+Z3@{End\+Z3}}
+\index{End\+Z3@{End\+Z3}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Z3}{EndZ3}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Z3~{\bf End\+Z2}-\/({\bf Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_aac4f4d0e3f846fad53933f109e5580c8}{}\label{definitions_8h_aac4f4d0e3f846fad53933f109e5580c8}
+\index{definitions.\+h@{definitions.\+h}!End\+Z4@{End\+Z4}}
+\index{End\+Z4@{End\+Z4}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{End\+Z4}{EndZ4}}]{\setlength{\rightskip}{0pt plus 5cm}\#define End\+Z4~{\bf End\+Z3}-\/({\bf Num\+Cells\+Lev\+One\+HighZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_ac07d1a70e17aa2126fc02cce3e20ccb0}{}\label{definitions_8h_ac07d1a70e17aa2126fc02cce3e20ccb0}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+A\+N\+G\+LE@{L\+\_\+\+A\+N\+G\+LE}}
+\index{L\+\_\+\+A\+N\+G\+LE@{L\+\_\+\+A\+N\+G\+LE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+A\+N\+G\+LE}{L_ANGLE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+A\+N\+G\+LE~60}\hypertarget{definitions_8h_a57a4b00b38b4149fc1c61932f9738f23}{}\label{definitions_8h_a57a4b00b38b4149fc1c61932f9738f23}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI@{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}}
+\index{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI@{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}{L_BUILD_FOR_MPI}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}\hypertarget{definitions_8h_a8d3ae8088334a2477471d505546b51ee}{}\label{definitions_8h_a8d3ae8088334a2477471d505546b51ee}
+
+
+Enable M\+PI features in build. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+BX@{L\+\_\+\+BX}}
+\index{L\+\_\+\+BX@{L\+\_\+\+BX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+BX}{L_BX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+BX~10.\+0}\hypertarget{definitions_8h_a6926734c774a221ba8c8aa9f28e04e7a}{}\label{definitions_8h_a6926734c774a221ba8c8aa9f28e04e7a}
+
+
+End of domain in X (non-\/dimensional units) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+BY@{L\+\_\+\+BY}}
+\index{L\+\_\+\+BY@{L\+\_\+\+BY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+BY}{L_BY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+BY~10.\+0}\hypertarget{definitions_8h_a299244e9d03053fd7d80509bd0a2361a}{}\label{definitions_8h_a299244e9d03053fd7d80509bd0a2361a}
+
+
+End of domain in Y (non-\/dimensional units) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+BZ@{L\+\_\+\+BZ}}
+\index{L\+\_\+\+BZ@{L\+\_\+\+BZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+BZ}{L_BZ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+BZ~10.\+0}\hypertarget{definitions_8h_a34b3ed95c179139e7815d23f16a53428}{}\label{definitions_8h_a34b3ed95c179139e7815d23f16a53428}
+
+
+End of domain in Z (non-\/dimensional units) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS@{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}}
+\index{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS@{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}{L_COARSE_SITE_THICKNESS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS~(static\+\_\+cast$<$double$>$({\bf L\+\_\+\+BX})/static\+\_\+cast$<$double$>$({\bf L\+\_\+N}))}\hypertarget{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}{}\label{definitions_8h_a0c7b9f5704de3e0f6f2175957c7f4504}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+C\+S\+M\+AG@{L\+\_\+\+C\+S\+M\+AG}}
+\index{L\+\_\+\+C\+S\+M\+AG@{L\+\_\+\+C\+S\+M\+AG}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+C\+S\+M\+AG}{L_CSMAG}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+C\+S\+M\+AG~0.\+07}\hypertarget{definitions_8h_a68f53015f50d5dcfe778756dc11d6523}{}\label{definitions_8h_a68f53015f50d5dcfe778756dc11d6523}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+D\+I\+MS@{L\+\_\+\+D\+I\+MS}}
+\index{L\+\_\+\+D\+I\+MS@{L\+\_\+\+D\+I\+MS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+D\+I\+MS}{L_DIMS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+D\+I\+MS~3}\hypertarget{definitions_8h_a31d5945080ee5c34edc32e6f74c724c8}{}\label{definitions_8h_a31d5945080ee5c34edc32e6f74c724c8}
+
+
+Number of dimensions to the problem. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL@{L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL}}
+\index{L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL@{L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL}{L_FREESTREAM_TUNNEL}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+F\+R\+E\+E\+S\+T\+R\+E\+A\+M\+\_\+\+T\+U\+N\+N\+EL}\hypertarget{definitions_8h_ad4f483281423d9d20a756667342a521d}{}\label{definitions_8h_ad4f483281423d9d20a756667342a521d}
+
+
+Adds a velocity BC to all faces. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE@{L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE}}
+\index{L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE@{L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE}{L_GEOMETRY_FILE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+G\+E\+O\+M\+E\+T\+R\+Y\+\_\+\+F\+I\+LE}\hypertarget{definitions_8h_ab75ca1143a02d1d45778a72e86f5e83a}{}\label{definitions_8h_ab75ca1143a02d1d45778a72e86f5e83a}
+
+
+If defined L\+U\+MA will read for geometry config file. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}}
+\index{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}{L_GRAVITY_DIRECTION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON~{\bf e\+X\+Direction}}\hypertarget{definitions_8h_a60d63ef5a0253c0b7fcaba7a2e6eaaa0}{}\label{definitions_8h_a60d63ef5a0253c0b7fcaba7a2e6eaaa0}
+
+
+Gravity direction (specify using enumeration) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}}
+\index{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}{L_GRAVITY_FORCE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE~(12.\+0 / {\bf L\+\_\+\+RE})}\hypertarget{definitions_8h_aecfc105da02f464e255da9e1e709c9ef}{}\label{definitions_8h_aecfc105da02f464e255da9e1e709c9ef}
+
+
+Expression for the gravity force in dimensionless units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT@{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}}
+\index{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT@{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}{L_HDF5_OUTPUT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}\hypertarget{definitions_8h_ad1af4e8e23e70d05d6c600358a956bf0}{}\label{definitions_8h_ad1af4e8e23e70d05d6c600358a956bf0}
+
+
+H\+D\+F5 dump on output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON@{L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON}}
+\index{L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON@{L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON}{L_INLET_ON}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+I\+N\+L\+E\+T\+\_\+\+ON}\hypertarget{definitions_8h_af3ed87498078a8d5a16d48ba9a33c956}{}\label{definitions_8h_af3ed87498078a8d5a16d48ba9a33c956}
+
+
+Turn on inlet boundary. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+K@{L\+\_\+K}}
+\index{L\+\_\+K@{L\+\_\+K}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+K}{L_K}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+K~static\+\_\+cast$<$int$>$({\bf L\+\_\+\+BZ} $\ast$ {\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{definitions_8h_a8cb9b2dc6d7c3d9c63df66ac74bbf6cc}{}\label{definitions_8h_a8cb9b2dc6d7c3d9c63df66ac74bbf6cc}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+latt\+Viscosity@{L\+\_\+latt\+Viscosity}}
+\index{L\+\_\+latt\+Viscosity@{L\+\_\+latt\+Viscosity}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+latt\+Viscosity}{L_lattViscosity}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+latt\+Viscosity~0.\+0010}\hypertarget{definitions_8h_a02280c9e751f4d70c9bbc40e6beaf6cd}{}\label{definitions_8h_a02280c9e751f4d70c9bbc40e6beaf6cd}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+L\+D\+\_\+\+O\+UT@{L\+\_\+\+L\+D\+\_\+\+O\+UT}}
+\index{L\+\_\+\+L\+D\+\_\+\+O\+UT@{L\+\_\+\+L\+D\+\_\+\+O\+UT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+L\+D\+\_\+\+O\+UT}{L_LD_OUT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+L\+D\+\_\+\+O\+UT}\hypertarget{definitions_8h_a1badc4823fa63c16cab090cc6fb3e26c}{}\label{definitions_8h_a1badc4823fa63c16cab090cc6fb3e26c}
+
+
+Write out lift and drag (all bodies) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+M@{L\+\_\+M}}
+\index{L\+\_\+M@{L\+\_\+M}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+M}{L_M}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+M~static\+\_\+cast$<$int$>$({\bf L\+\_\+\+BY} $\ast$ {\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{definitions_8h_a9299d91330ef6046619e4785d69b62c6}{}\label{definitions_8h_a9299d91330ef6046619e4785d69b62c6}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS@{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS@{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}{L_MPI_DIRS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS~26}\hypertarget{definitions_8h_a144328eed4e90ebcf8a9f66aa7337266}{}\label{definitions_8h_a144328eed4e90ebcf8a9f66aa7337266}
+
+
+Number of M\+PI directions. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER@{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER@{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}{L_MPI_SD_MAX_ITER}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER~1000}\hypertarget{definitions_8h_a868450752c91c043c4d9926950a10ac2}{}\label{definitions_8h_a868450752c91c043c4d9926950a10ac2}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE@{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE@{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}{L_MPI_SMART_DECOMPOSE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}\hypertarget{definitions_8h_ad1fc9bf1889fdc511bb0cd4ecd2966cd}{}\label{definitions_8h_ad1fc9bf1889fdc511bb0cd4ecd2966cd}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE@{L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE@{L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE}{L_MPI_WRITE_LOAD_BALANCE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+W\+R\+I\+T\+E\+\_\+\+L\+O\+A\+D\+\_\+\+B\+A\+L\+A\+N\+CE}\hypertarget{definitions_8h_a314d4d130266dff44899531d1ecf9e68}{}\label{definitions_8h_a314d4d130266dff44899531d1ecf9e68}
+
+
+Write out the load balancing information based on active cell count. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}{L_MPI_XCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES~4}\hypertarget{definitions_8h_a20e4edca4234b187213d9861ed47cfee}{}\label{definitions_8h_a20e4edca4234b187213d9861ed47cfee}
+
+
+Number of M\+PI ranks to divide domain into in X direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}{L_MPI_YCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES~3}\hypertarget{definitions_8h_a3bc7643665fee45ddb52abb874c05b86}{}\label{definitions_8h_a3bc7643665fee45ddb52abb874c05b86}
+Number of M\+PI ranks to divide domain into in Y direction \index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}{L_MPI_ZCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES~2}\hypertarget{definitions_8h_a2056c962eb2da8601e8a60258f12df09}{}\label{definitions_8h_a2056c962eb2da8601e8a60258f12df09}
+
+
+Number of M\+PI ranks to divide domain into in Z direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+N@{L\+\_\+N}}
+\index{L\+\_\+N@{L\+\_\+N}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+N}{L_N}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+N~static\+\_\+cast$<$int$>$({\bf L\+\_\+\+BX} $\ast$ {\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{definitions_8h_a41b210a6c3ab25d2c0e72d031b1ba191}{}\label{definitions_8h_a41b210a6c3ab25d2c0e72d031b1ba191}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}}
+\index{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}{L_NUM_LEVELS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS~5}\hypertarget{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}{}\label{definitions_8h_a2ce7c3facc5f789b0e201757516539a5}
+
+
+Levels of refinement (0 = coarse grid only) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS@{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}}
+\index{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS@{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}{L_NUM_REGIONS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS~1}\hypertarget{definitions_8h_a3efeae83589481193d81da498e7f746a}{}\label{definitions_8h_a3efeae83589481193d81da498e7f746a}
+Number of refined regions (can be arbitrary if L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS = 0) \index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}}
+\index{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}{L_NUM_VELS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS~19}\hypertarget{definitions_8h_a947c7e248feb63ae57fb828c03c4c001}{}\label{definitions_8h_a947c7e248feb63ae57fb828c03c4c001}
+
+
+Number of lattice velocities. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}}
+\index{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}{L_OUT_EVERY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY~500}\hypertarget{definitions_8h_ada886114d207f89d22d045d45a9d7939}{}\label{definitions_8h_ada886114d207f89d22d045d45a9d7939}
+
+
+How many timesteps before whole grid output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}}
+\index{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}{L_OUT_EVERY_FORCES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES~50}\hypertarget{definitions_8h_ae8678291288cf3a20f0e8faf71d3bc0a}{}\label{definitions_8h_ae8678291288cf3a20f0e8faf71d3bc0a}
+
+
+Specific output frequency of body forces. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON@{L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON}}
+\index{L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON@{L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON}{L_OUTLET_ON}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+L\+E\+T\+\_\+\+ON}\hypertarget{definitions_8h_afff0075a8e2b0ce77d28b426e3938ec5}{}\label{definitions_8h_afff0075a8e2b0ce77d28b426e3938ec5}
+
+
+Turn on outlet boundary. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON@{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}}
+\index{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON@{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}{L_OUTPUT_PRECISION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON~5}\hypertarget{definitions_8h_a33b004cc971d67d0683bb5c634613340}{}\label{definitions_8h_a33b004cc971d67d0683bb5c634613340}
+
+
+Precision of output (for text writers) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}{L_PADDING_X_MAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX~0.\+1}\hypertarget{definitions_8h_a6c476a6dddf4c4ac895b73dda415c68f}{}\label{definitions_8h_a6c476a6dddf4c4ac895b73dda415c68f}
+
+
+Padding between X end of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}{L_PADDING_X_MIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN~0.\+1}\hypertarget{definitions_8h_ab2be338a86686a7c9e67681e65fc5e9c}{}\label{definitions_8h_ab2be338a86686a7c9e67681e65fc5e9c}
+
+
+\#define L\+\_\+\+A\+U\+T\+O\+\_\+\+S\+U\+B\+G\+R\+I\+DS ///$<$ Activate auto sub-\/grid generation using the padding parameters below 
+
+Padding between X start of each sub-\/grid and its child edge \index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}{L_PADDING_Y_MAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX~0.\+1}\hypertarget{definitions_8h_a31925b63729b2a0fe19646952cd5f150}{}\label{definitions_8h_a31925b63729b2a0fe19646952cd5f150}
+
+
+Padding between Y end of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}{L_PADDING_Y_MIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN~0.\+1}\hypertarget{definitions_8h_a6426d26d05fbf18ec3c791b824fd9c4e}{}\label{definitions_8h_a6426d26d05fbf18ec3c791b824fd9c4e}
+
+
+Padding between Y start of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}{L_PADDING_Z_MAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX~0.\+1}\hypertarget{definitions_8h_adb7e1b7879991b8bc904b21205de9f2d}{}\label{definitions_8h_adb7e1b7879991b8bc904b21205de9f2d}
+
+
+Padding between Z end of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}{L_PADDING_Z_MIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN~0.\+1}\hypertarget{definitions_8h_a8f73d2be293f7ec442f3ef0d1c1d405e}{}\label{definitions_8h_a8f73d2be293f7ec442f3ef0d1c1d405e}
+
+
+Padding between Z start of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U@{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}}
+\index{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U@{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}{L_PHYSICAL_U}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U~0.\+2}\hypertarget{definitions_8h_ae97573d5355d075068079c0aaabfe9da}{}\label{definitions_8h_ae97573d5355d075068079c0aaabfe9da}
+
+
+Reference velocity of the real fluid to model \mbox{[}m/s\mbox{]}. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}{L_PROBE_OUT_FREQ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ~50}\hypertarget{definitions_8h_a3c98e14efc786c44b2bd7e7bb029baad}{}\label{definitions_8h_a3c98e14efc786c44b2bd7e7bb029baad}
+
+
+Write out frequency of probe output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT}{L_PROBE_OUTPUT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+P\+UT}\hypertarget{definitions_8h_aaece6289599a9c22ee5f53e0f6bc8546}{}\label{definitions_8h_aaece6289599a9c22ee5f53e0f6bc8546}
+
+
+Turn on probe output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+RE@{L\+\_\+\+RE}}
+\index{L\+\_\+\+RE@{L\+\_\+\+RE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+RE}{L_RE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+RE~300}\hypertarget{definitions_8h_a222843d3009b45b3fdad4990c6860a7a}{}\label{definitions_8h_a222843d3009b45b3fdad4990c6860a7a}
+
+
+Desired Reynolds number. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON@{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}}
+\index{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON@{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}{L_RESOLUTION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON~4}\hypertarget{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}{}\label{definitions_8h_aaa9fb28b40065706416e12b1a5d8e56c}
+
+
+Number of coarse lattice sites per unit length. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}}
+\index{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}{L_RESTART_OUT_FREQ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ~1000}\hypertarget{definitions_8h_a9c5c5b7194973689b624d63c08d34d29}{}\label{definitions_8h_a9c5c5b7194973689b624d63c08d34d29}
+
+
+Frequency of write out of restart file. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+H\+O\+IN@{L\+\_\+\+R\+H\+O\+IN}}
+\index{L\+\_\+\+R\+H\+O\+IN@{L\+\_\+\+R\+H\+O\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+H\+O\+IN}{L_RHOIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+H\+O\+IN~1}\hypertarget{definitions_8h_a2ecae09f6f9220788b9eae996e0363df}{}\label{definitions_8h_a2ecae09f6f9220788b9eae996e0363df}
+
+
+Initial density. In lattice units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE@{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}}
+\index{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE@{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}{L_SHOW_TIME_TO_COMPLETE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}\hypertarget{definitions_8h_a91a8c6e5f3f3c99d28d9d47353573998}{}\label{definitions_8h_a91a8c6e5f3f3c99d28d9d47353573998}
+
+
+Write the estimated time to completion to the terminal. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+T\+I\+M\+E\+S\+T\+EP@{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}}
+\index{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP@{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}{L_TIMESTEP}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+T\+I\+M\+E\+S\+T\+EP~{\bf L\+\_\+latt\+Viscosity}$\ast${\bf dx\+\_\+square}$\ast${\bf L\+\_\+\+RE}}\hypertarget{definitions_8h_a72b1340357c4e27518246ef756b6b575}{}\label{definitions_8h_a72b1340357c4e27518246ef756b6b575}
+
+
+The timestep in non-\/dimensional units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS@{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}}
+\index{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS@{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}{L_TOTAL_TIMESTEPS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS~1000}\hypertarget{definitions_8h_adc7906693a4e3fb6c46b454cd1a991db}{}\label{definitions_8h_adc7906693a4e3fb6c46b454cd1a991db}
+
+
+Number of time steps to run simulation for. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+X0@{L\+\_\+\+U\+X0}}
+\index{L\+\_\+\+U\+X0@{L\+\_\+\+U\+X0}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+X0}{L_UX0}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+X0~1.\+0}\hypertarget{definitions_8h_a7cb557aade012fa1ad020a2c509eda04}{}\label{definitions_8h_a7cb557aade012fa1ad020a2c509eda04}
+
+
+Initial/inlet x-\/velocity. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+Y0@{L\+\_\+\+U\+Y0}}
+\index{L\+\_\+\+U\+Y0@{L\+\_\+\+U\+Y0}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+Y0}{L_UY0}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+Y0~0.\+0}\hypertarget{definitions_8h_af5448285914ac9c1c0582cb6dcfed685}{}\label{definitions_8h_af5448285914ac9c1c0582cb6dcfed685}
+
+
+Initial/inlet y-\/velocity. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+Z0@{L\+\_\+\+U\+Z0}}
+\index{L\+\_\+\+U\+Z0@{L\+\_\+\+U\+Z0}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+Z0}{L_UZ0}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+Z0~0.\+0}\hypertarget{definitions_8h_af308cd5770a5a12dd879bdc73ba26956}{}\label{definitions_8h_af308cd5770a5a12dd879bdc73ba26956}
+
+
+Initial/inlet z-\/velocity. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}{L_WALL_THICKNESS_BACK}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK~{\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}}\hypertarget{definitions_8h_a435d44fedd08e00d437ba3002bb6fa0e}{}\label{definitions_8h_a435d44fedd08e00d437ba3002bb6fa0e}
+
+
+Thickness of back (3D) wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}{L_WALL_THICKNESS_BOTTOM}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM~{\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}}\hypertarget{definitions_8h_a0781430c3a694e3c272f8a1a1ec58ae4}{}\label{definitions_8h_a0781430c3a694e3c272f8a1a1ec58ae4}
+
+
+Thickness of wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}{L_WALL_THICKNESS_FRONT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT~{\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}}\hypertarget{definitions_8h_a29896d629d37501dd3c0dd6b9a5d3f2e}{}\label{definitions_8h_a29896d629d37501dd3c0dd6b9a5d3f2e}
+
+
+Thickness of front (3D) wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}{L_WALL_THICKNESS_TOP}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP~{\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+T\+H\+I\+C\+K\+N\+E\+SS}}\hypertarget{definitions_8h_a817c4ba75364e5ac21d657db7e96f921}{}\label{definitions_8h_a817c4ba75364e5ac21d657db7e96f921}
+
+
+Thickness of top wall. 
+
+\index{definitions.\+h@{definitions.\+h}!LengthX@{LengthX}}
+\index{LengthX@{LengthX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{LengthX}{LengthX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define LengthX~5}\hypertarget{definitions_8h_a4be0fa86b1c33f696c56764ba7a6266c}{}\label{definitions_8h_a4be0fa86b1c33f696c56764ba7a6266c}
+\index{definitions.\+h@{definitions.\+h}!LengthY@{LengthY}}
+\index{LengthY@{LengthY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{LengthY}{LengthY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define LengthY~3}\hypertarget{definitions_8h_a0d1d6984309f22adf95acc12176f3ab2}{}\label{definitions_8h_a0d1d6984309f22adf95acc12176f3ab2}
+\index{definitions.\+h@{definitions.\+h}!LengthZ@{LengthZ}}
+\index{LengthZ@{LengthZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{LengthZ}{LengthZ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define LengthZ~4}\hypertarget{definitions_8h_a9f302129fa9a3c0a0f35e3a5ffb156eb}{}\label{definitions_8h_a9f302129fa9a3c0a0f35e3a5ffb156eb}
+\index{definitions.\+h@{definitions.\+h}!L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON@{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}}
+\index{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON@{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}{LUMA_VERSION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON~\char`\"{}1.\+5.\+0-\/alpha\char`\"{}}\hypertarget{definitions_8h_aad986a4e7a930719eb54951337fdf420}{}\label{definitions_8h_aad986a4e7a930719eb54951337fdf420}
+
+
+L\+U\+MA version. 
+
+\index{definitions.\+h@{definitions.\+h}!Num\+Cells\+Lev\+One\+BackX@{Num\+Cells\+Lev\+One\+BackX}}
+\index{Num\+Cells\+Lev\+One\+BackX@{Num\+Cells\+Lev\+One\+BackX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Num\+Cells\+Lev\+One\+BackX}{NumCellsLevOneBackX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Num\+Cells\+Lev\+One\+BackX~{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+5}\hypertarget{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}{}\label{definitions_8h_ab798fbebd4d63c860aa8d154c9548048}
+\index{definitions.\+h@{definitions.\+h}!Num\+Cells\+Lev\+One\+BottomY@{Num\+Cells\+Lev\+One\+BottomY}}
+\index{Num\+Cells\+Lev\+One\+BottomY@{Num\+Cells\+Lev\+One\+BottomY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Num\+Cells\+Lev\+One\+BottomY}{NumCellsLevOneBottomY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Num\+Cells\+Lev\+One\+BottomY~{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2}\hypertarget{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}{}\label{definitions_8h_a2a65c09e4c46a895326d55cad8741ba3}
+\index{definitions.\+h@{definitions.\+h}!Num\+Cells\+Lev\+One\+FrontX@{Num\+Cells\+Lev\+One\+FrontX}}
+\index{Num\+Cells\+Lev\+One\+FrontX@{Num\+Cells\+Lev\+One\+FrontX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Num\+Cells\+Lev\+One\+FrontX}{NumCellsLevOneFrontX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Num\+Cells\+Lev\+One\+FrontX~1}\hypertarget{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}{}\label{definitions_8h_aba0410bdc52c02f2d729c376b8ab26fc}
+\index{definitions.\+h@{definitions.\+h}!Num\+Cells\+Lev\+One\+HighZ@{Num\+Cells\+Lev\+One\+HighZ}}
+\index{Num\+Cells\+Lev\+One\+HighZ@{Num\+Cells\+Lev\+One\+HighZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Num\+Cells\+Lev\+One\+HighZ}{NumCellsLevOneHighZ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Num\+Cells\+Lev\+One\+HighZ~{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2}\hypertarget{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}{}\label{definitions_8h_ad3d809406c42b12b962f8139a2d97a23}
+\index{definitions.\+h@{definitions.\+h}!Num\+Cells\+Lev\+One\+LowZ@{Num\+Cells\+Lev\+One\+LowZ}}
+\index{Num\+Cells\+Lev\+One\+LowZ@{Num\+Cells\+Lev\+One\+LowZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Num\+Cells\+Lev\+One\+LowZ}{NumCellsLevOneLowZ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Num\+Cells\+Lev\+One\+LowZ~{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2}\hypertarget{definitions_8h_a319c95202739014a256d5b05d75ff7ed}{}\label{definitions_8h_a319c95202739014a256d5b05d75ff7ed}
+\index{definitions.\+h@{definitions.\+h}!Num\+Cells\+Lev\+One\+TopY@{Num\+Cells\+Lev\+One\+TopY}}
+\index{Num\+Cells\+Lev\+One\+TopY@{Num\+Cells\+Lev\+One\+TopY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Num\+Cells\+Lev\+One\+TopY}{NumCellsLevOneTopY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Num\+Cells\+Lev\+One\+TopY~{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}$\ast$0.\+2}\hypertarget{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}{}\label{definitions_8h_a68c0938b8994ad4436abbd42a8e5d0ca}
+\index{definitions.\+h@{definitions.\+h}!StartX@{StartX}}
+\index{StartX@{StartX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{StartX}{StartX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define StartX~4}\hypertarget{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}{}\label{definitions_8h_ace9c645449fc49ba9e01b1a216f8d61b}
+\index{definitions.\+h@{definitions.\+h}!Start\+X1@{Start\+X1}}
+\index{Start\+X1@{Start\+X1}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+X1}{StartX1}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+X1~{\bf StartX}+({\bf Num\+Cells\+Lev\+One\+FrontX}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a5a68f006e217f350a7f7322386343fd2}{}\label{definitions_8h_a5a68f006e217f350a7f7322386343fd2}
+\index{definitions.\+h@{definitions.\+h}!Start\+X2@{Start\+X2}}
+\index{Start\+X2@{Start\+X2}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+X2}{StartX2}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+X2~{\bf Start\+X1}+(({\bf Num\+Cells\+Lev\+One\+FrontX}/2.\+0)$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a54fa60162f0a1d237f45202ef2621842}{}\label{definitions_8h_a54fa60162f0a1d237f45202ef2621842}
+\index{definitions.\+h@{definitions.\+h}!Start\+X3@{Start\+X3}}
+\index{Start\+X3@{Start\+X3}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+X3}{StartX3}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+X3~{\bf Start\+X2}+(({\bf Num\+Cells\+Lev\+One\+FrontX}/4.\+0)$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a5b8dc00ed9c6a9a65a9d8a323ed8a317}{}\label{definitions_8h_a5b8dc00ed9c6a9a65a9d8a323ed8a317}
+\index{definitions.\+h@{definitions.\+h}!Start\+X4@{Start\+X4}}
+\index{Start\+X4@{Start\+X4}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+X4}{StartX4}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+X4~{\bf Start\+X3}+(({\bf Num\+Cells\+Lev\+One\+FrontX}/8.\+0)$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_ab49c8da48704e263daeec733dc211f63}{}\label{definitions_8h_ab49c8da48704e263daeec733dc211f63}
+\index{definitions.\+h@{definitions.\+h}!StartY@{StartY}}
+\index{StartY@{StartY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{StartY}{StartY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define StartY~3.\+5}\hypertarget{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}{}\label{definitions_8h_ae1ea262dbba5f896e0b46e06e391406e}
+\index{definitions.\+h@{definitions.\+h}!Start\+Y1@{Start\+Y1}}
+\index{Start\+Y1@{Start\+Y1}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Y1}{StartY1}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Y1~{\bf StartY}+({\bf Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a0d595c5b448fa3253e8fc21003628ef7}{}\label{definitions_8h_a0d595c5b448fa3253e8fc21003628ef7}
+\index{definitions.\+h@{definitions.\+h}!Start\+Y2@{Start\+Y2}}
+\index{Start\+Y2@{Start\+Y2}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Y2}{StartY2}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Y2~{\bf Start\+Y1}+({\bf Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a1401344dfad5079eee6b68765e9b7a91}{}\label{definitions_8h_a1401344dfad5079eee6b68765e9b7a91}
+\index{definitions.\+h@{definitions.\+h}!Start\+Y3@{Start\+Y3}}
+\index{Start\+Y3@{Start\+Y3}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Y3}{StartY3}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Y3~{\bf Start\+Y2}+({\bf Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_adcbebe1f526833b5cc68602ecd4ecd44}{}\label{definitions_8h_adcbebe1f526833b5cc68602ecd4ecd44}
+\index{definitions.\+h@{definitions.\+h}!Start\+Y4@{Start\+Y4}}
+\index{Start\+Y4@{Start\+Y4}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Y4}{StartY4}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Y4~{\bf Start\+Y3}+({\bf Num\+Cells\+Lev\+One\+BottomY}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a291cee97e97368d8b3d185d7e5174d43}{}\label{definitions_8h_a291cee97e97368d8b3d185d7e5174d43}
+\index{definitions.\+h@{definitions.\+h}!StartZ@{StartZ}}
+\index{StartZ@{StartZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{StartZ}{StartZ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define StartZ~3}\hypertarget{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}{}\label{definitions_8h_a61ed64210b68142d92430ce3ca9da9c4}
+\index{definitions.\+h@{definitions.\+h}!Start\+Z1@{Start\+Z1}}
+\index{Start\+Z1@{Start\+Z1}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Z1}{StartZ1}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Z1~{\bf StartZ}+({\bf Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_af3e34a28111e35a61e196da17fcaf291}{}\label{definitions_8h_af3e34a28111e35a61e196da17fcaf291}
+\index{definitions.\+h@{definitions.\+h}!Start\+Z2@{Start\+Z2}}
+\index{Start\+Z2@{Start\+Z2}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Z2}{StartZ2}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Z2~{\bf Start\+Z1}+({\bf Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a870cae252e903e0bfcc7d995526eb22c}{}\label{definitions_8h_a870cae252e903e0bfcc7d995526eb22c}
+\index{definitions.\+h@{definitions.\+h}!Start\+Z3@{Start\+Z3}}
+\index{Start\+Z3@{Start\+Z3}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Z3}{StartZ3}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Z3~{\bf Start\+Z2}+({\bf Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_aa10768f52281ee71180cc482c376130c}{}\label{definitions_8h_aa10768f52281ee71180cc482c376130c}
+\index{definitions.\+h@{definitions.\+h}!Start\+Z4@{Start\+Z4}}
+\index{Start\+Z4@{Start\+Z4}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{Start\+Z4}{StartZ4}}]{\setlength{\rightskip}{0pt plus 5cm}\#define Start\+Z4~{\bf Start\+Z3}+({\bf Num\+Cells\+Lev\+One\+LowZ}$\ast$(1.\+0/{\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{definitions_8h_a1c8a3637fa121017d8ca8ecad7d1e2b0}{}\label{definitions_8h_a1c8a3637fa121017d8ca8ecad7d1e2b0}
+
+
+\subsection{Variable Documentation}
+\index{definitions.\+h@{definitions.\+h}!c\+Num\+Probes@{c\+Num\+Probes}}
+\index{c\+Num\+Probes@{c\+Num\+Probes}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Num\+Probes}{cNumProbes}}]{\setlength{\rightskip}{0pt plus 5cm}const int c\+Num\+Probes\mbox{[}3\mbox{]} = \{4, 4, 1\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_a32d6d2405dcbd016eedd04dd8073af5a}{}\label{definitions_8h_a32d6d2405dcbd016eedd04dd8073af5a}
+
+
+Number of probes in each direction (x, y, z) 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Probe\+LimsX@{c\+Probe\+LimsX}}
+\index{c\+Probe\+LimsX@{c\+Probe\+LimsX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Probe\+LimsX}{cProbeLimsX}}]{\setlength{\rightskip}{0pt plus 5cm}const double c\+Probe\+LimsX\mbox{[}2\mbox{]} = \{5.\+0, 6.\+5\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_a87fb7c7ad2b0e61e88fb91cf1bf5939f}{}\label{definitions_8h_a87fb7c7ad2b0e61e88fb91cf1bf5939f}
+
+
+Limits of X plane for array of probes. 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Probe\+LimsY@{c\+Probe\+LimsY}}
+\index{c\+Probe\+LimsY@{c\+Probe\+LimsY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Probe\+LimsY}{cProbeLimsY}}]{\setlength{\rightskip}{0pt plus 5cm}const double c\+Probe\+LimsY\mbox{[}2\mbox{]} = \{4.\+5, 5.\+5\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_a9665b16c40cc9e912851619450978c6f}{}\label{definitions_8h_a9665b16c40cc9e912851619450978c6f}
+
+
+Limits of Y plane for array of probes. 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Probe\+LimsZ@{c\+Probe\+LimsZ}}
+\index{c\+Probe\+LimsZ@{c\+Probe\+LimsZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Probe\+LimsZ}{cProbeLimsZ}}]{\setlength{\rightskip}{0pt plus 5cm}const double c\+Probe\+LimsZ\mbox{[}2\mbox{]} = \{4.\+5, 5.\+5\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_a9aef911b5094b209889d8cbd9001d77e}{}\label{definitions_8h_a9aef911b5094b209889d8cbd9001d77e}
+
+
+Limits of Z plane for array of probes. 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+EndX@{c\+Ref\+EndX}}
+\index{c\+Ref\+EndX@{c\+Ref\+EndX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+EndX}{cRefEndX}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+EndX\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{{\bf StartX}+{\bf LengthX}\},\{{\bf End\+X1}\},\{{\bf End\+X2}\},\{{\bf End\+X3}\},\{{\bf End\+X4}\}\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_a61aa5ca3588321a09b1aa72bae933eea}{}\label{definitions_8h_a61aa5ca3588321a09b1aa72bae933eea}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+EndY@{c\+Ref\+EndY}}
+\index{c\+Ref\+EndY@{c\+Ref\+EndY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+EndY}{cRefEndY}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+EndY\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{{\bf StartY}+{\bf LengthY}\},\{{\bf End\+Y1}\},\{{\bf End\+Y2}\},\{{\bf End\+Y3}\},\{{\bf End\+Y4}\}\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_a4bb5438d954456d284125efddc29d355}{}\label{definitions_8h_a4bb5438d954456d284125efddc29d355}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+EndZ@{c\+Ref\+EndZ}}
+\index{c\+Ref\+EndZ@{c\+Ref\+EndZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+EndZ}{cRefEndZ}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+EndZ\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{{\bf StartZ}+{\bf LengthZ}\},\{{\bf End\+Z1}\},\{{\bf End\+Z2}\},\{{\bf End\+Z3}\},\{{\bf End\+Z4}\}\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_afdc56d7f3bb98f44e36d6c6f411b7b30}{}\label{definitions_8h_afdc56d7f3bb98f44e36d6c6f411b7b30}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+StartX@{c\+Ref\+StartX}}
+\index{c\+Ref\+StartX@{c\+Ref\+StartX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+StartX}{cRefStartX}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+StartX\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{{\bf StartX}\},\{{\bf Start\+X1}\},\{{\bf Start\+X2}\},\{{\bf Start\+X3}\},\{{\bf Start\+X4}\}\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_aa6629ac6edbe823cf4822969dfc62de5}{}\label{definitions_8h_aa6629ac6edbe823cf4822969dfc62de5}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+StartY@{c\+Ref\+StartY}}
+\index{c\+Ref\+StartY@{c\+Ref\+StartY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+StartY}{cRefStartY}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+StartY\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{{\bf StartY}\},\{{\bf Start\+Y1}\},\{{\bf Start\+Y2}\},\{{\bf Start\+Y3}\},\{{\bf Start\+Y4}\}\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_af4e0fe4bb704eada2e7ad08b3745a6e0}{}\label{definitions_8h_af4e0fe4bb704eada2e7ad08b3745a6e0}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+StartZ@{c\+Ref\+StartZ}}
+\index{c\+Ref\+StartZ@{c\+Ref\+StartZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+StartZ}{cRefStartZ}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+StartZ\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]} = \{\{{\bf StartZ}\},\{{\bf Start\+Z1}\},\{{\bf Start\+Z2}\},\{{\bf Start\+Z3}\},\{{\bf Start\+Z4}\}\}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{definitions_8h_aa01acdcdc932cdfe4784dd2ade07cfca}{}\label{definitions_8h_aa01acdcdc932cdfe4784dd2ade07cfca}

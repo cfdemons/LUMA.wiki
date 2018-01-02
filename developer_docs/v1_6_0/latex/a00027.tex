@@ -1,0 +1,1135 @@
+\hypertarget{a00027}{}\section{Mpi\+Manager Class Reference}
+\label{a00027}\index{Mpi\+Manager@{Mpi\+Manager}}
+
+
+M\+PI Manager class.  
+
+
+
+
+{\ttfamily \#include $<$Mpi\+Manager.\+h$>$}
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+struct \hyperlink{a00005}{buffer\+\_\+struct}
+\begin{DoxyCompactList}\small\item\em Structure storing buffers sizes in each direction for particular grid. \end{DoxyCompactList}\item 
+struct \hyperlink{a00020}{layer\+\_\+edges}
+\begin{DoxyCompactList}\small\item\em Structure containing absolute positions of the edges of halos. \end{DoxyCompactList}\item 
+class \hyperlink{a00021}{Load\+Imbalance\+Data}
+\begin{DoxyCompactList}\small\item\em class to hold imbalance information \end{DoxyCompactList}\item 
+class \hyperlink{a00030}{S\+D\+Data}
+\begin{DoxyCompactList}\small\item\em Class to hold smart decomposition data. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{a00027_a02adaa06e139dfca2bc71e1a1dbf25c7}{mpi\+\_\+init} ()
+\begin{DoxyCompactList}\small\item\em Initialisation routine. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_aaf238b84474a99b665cecb88f9176175}{mpi\+\_\+gridbuild} (\hyperlink{a00011}{Grid\+Manager} $\ast$const grid\+\_\+man)
+\begin{DoxyCompactList}\small\item\em Domain decomposition. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_ab8b214e9953e743d834fd394f3ed3b3e}{mpi\+\_\+communicate\+Block\+Edges} ()
+\begin{DoxyCompactList}\small\item\em Communication of all rank core edges around the topology. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_a2e81c798922da79025f422106d084567}{mpi\+\_\+build\+Communicators} (\hyperlink{a00011}{Grid\+Manager} $\ast$const grid\+\_\+man)
+\begin{DoxyCompactList}\small\item\em Define writable sub-\/grid communicators. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a7668d7a8991ed30f7c0fb789deb68482}{mpi\+\_\+update\+Load\+Info} (\hyperlink{a00011}{Grid\+Manager} $\ast$const grid\+\_\+man)
+\begin{DoxyCompactList}\small\item\em Update the load balancing information stored in the \hyperlink{a00027}{Mpi\+Manager}. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_aadcad4560ef89f336c997a9702a4e7de}{mpi\+\_\+uniform\+Decompose} (int $\ast$num\+Cells)
+\begin{DoxyCompactList}\small\item\em Populate the rank size arrays based on uniform decomposition logic. \end{DoxyCompactList}\item 
+\hyperlink{a00021}{Load\+Imbalance\+Data} \hyperlink{a00027_acc82763f27592e1adc62a3165a2f09eb}{mpi\+\_\+smart\+Decompose} (double dh, std\+::vector$<$ int $>$ combo=std\+::vector$<$ int $>$(0))
+\begin{DoxyCompactList}\small\item\em Populate the rank size arrays based on an algorithm that seeks to load balance. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a14108407e94dae6e4b343b6bb1d92d99}{mpi\+\_\+report\+On\+Decomposition} (double dh)
+\begin{DoxyCompactList}\small\item\em Writes a report on imbalances from different decomposition topologies. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_acfe2a7fd7dec5ba78428c8854756bdab}{mpi\+\_\+\+S\+D\+Reconstruct\+Solution} (\hyperlink{a00030}{S\+D\+Data} \&solution\+Data, std\+::vector$<$ int $>$ \&num\+Cores)
+\begin{DoxyCompactList}\small\item\em Reassembles the solutions vectors given the vector of variable block edges. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a80472918db604d49cabffda085a00247}{mpi\+\_\+\+S\+D\+Compute\+Imbalance} (\hyperlink{a00021}{Load\+Imbalance\+Data} \&load, \hyperlink{a00030}{S\+D\+Data} \&solution\+Data, std\+::vector$<$ int $>$ \&num\+Cores)
+\begin{DoxyCompactList}\small\item\em Populate the active cell counts for the given block configuration. \end{DoxyCompactList}\item 
+bool \hyperlink{a00027_afbca4789c1074b5d48144ac592b0ac6a}{mpi\+\_\+\+S\+D\+Check\+Delta} (\hyperlink{a00030}{S\+D\+Data} \&solution\+Data, double dh, std\+::vector$<$ int $>$ \&num\+Cores)
+\begin{DoxyCompactList}\small\item\em Checks whether the perturbation vector is valid and adjusts delta if necessary. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_aaec941ecf433f10b62d94400f19dd661}{mpi\+\_\+\+S\+D\+Communicate\+Solution} (\hyperlink{a00030}{S\+D\+Data} \&solution\+Data, double imbalance, double dh)
+\begin{DoxyCompactList}\small\item\em Communicate the decomposition result between ranks. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a0e4debe02a34048df253adff9c99abf9}{mpi\+\_\+set\+Sub\+Grid\+Depth} ()
+\begin{DoxyCompactList}\small\item\em Sets the number of accessible sub-\/grids on this rank. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00027_a18747f9b0985e002503bd437e6579ec5}{mpi\+\_\+map\+Rank\+Level\+To\+World} (int level)
+\begin{DoxyCompactList}\small\item\em Maps rank numbers from level communicator to world communcator. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00027_af18d04db3ef644511b5d23b0d52be6b3}{mpi\+\_\+map\+Rank\+World\+To\+Level} (int level)
+\begin{DoxyCompactList}\small\item\em Map ranks from global communicator to level rank ID. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a376700ed4ead05d85cc6adf1b64b76b6}{mpi\+\_\+buffer\+\_\+pack} (int dir, \hyperlink{a00012}{Grid\+Obj} $\ast$const g)
+\begin{DoxyCompactList}\small\item\em Method to pack the communication buffer. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a063eba01ef8efa3fd34dc2ff325dd9f5}{mpi\+\_\+buffer\+\_\+unpack} (int dir, \hyperlink{a00012}{Grid\+Obj} $\ast$const g)
+\begin{DoxyCompactList}\small\item\em Method to unpack the communication buffer. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a1bf713399e26a5ffbc03147e0a20c585}{mpi\+\_\+buffer\+\_\+size} ()
+\begin{DoxyCompactList}\small\item\em Pre-\/calcualtion of the buffer sizes. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a4d91c1912933394167a3a63bae09be43}{mpi\+\_\+buffer\+\_\+size\+\_\+send} (\hyperlink{a00012}{Grid\+Obj} $\ast$const g)
+\begin{DoxyCompactList}\small\item\em Method to pre-\/compute the size of the sender layer buffer. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_ae337c25ae5543d598ef937bfb5590c63}{mpi\+\_\+buffer\+\_\+size\+\_\+recv} (\hyperlink{a00012}{Grid\+Obj} $\ast$const g)
+\begin{DoxyCompactList}\small\item\em Method to pre-\/compute the size of the receiver layer buffer. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_ab498bdf0822e2747f83c187d682dd934}{mpi\+\_\+writeout\+\_\+buf} (std\+::string filename, int dir)
+\begin{DoxyCompactList}\small\item\em Buffer A\+S\+C\+II writer. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_aedcf84c06fc3e0486fac61d09ce0a268}{mpi\+\_\+communicate} (int level, int regnum)
+\begin{DoxyCompactList}\small\item\em Communication routine. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_a3c10ab477c2e4387d6a02104f9b2a2ea}{mpi\+\_\+get\+Opposite} (int direction)
+\begin{DoxyCompactList}\small\item\em Helper method to find opposite direction in M\+PI topology. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a4104b42c481acaac331400e7c554d58d}{mpi\+\_\+build\+Marker\+Comms} (int level)
+\begin{DoxyCompactList}\small\item\em Build the classes for the marker-\/owner comms. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a80ae93cf51e3f6e6828ea4f02125d121}{mpi\+\_\+build\+Support\+Comms} (int level)
+\begin{DoxyCompactList}\small\item\em Build the classes for the marker-\/support comms. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a2a32997341571b1720b67e4ce2c4fc1d}{mpi\+\_\+epsilon\+Comm\+Gather} (int level)
+\begin{DoxyCompactList}\small\item\em Do communication required to gather values for epsilon calculation. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_ab57cba10d1fc04bb5be50f76c6cb6e38}{mpi\+\_\+epsilon\+Comm\+Scatter} (int level)
+\begin{DoxyCompactList}\small\item\em Do communication required to spread new epsilon values to off-\/rank markers. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_ac6837b411e29957a1c1609c607d126eb}{mpi\+\_\+uni\+Epsilon\+Comm\+Gather} (int level, int root\+Rank, \hyperlink{a00016}{I\+B\+Body} \&i\+Body\+Tmp)
+\begin{DoxyCompactList}\small\item\em Do communication required to gather values for universal epsilon calculation. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_afb76fd025ba2d372fbfc01742d52ed5c}{mpi\+\_\+uni\+Epsilon\+Comm\+Scatter} (int level, int root\+Rank, \hyperlink{a00016}{I\+B\+Body} \&i\+Body\+Tmp)
+\begin{DoxyCompactList}\small\item\em Do communication required to send values after universal epsilon calculation. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a562379f03eed9f48bbeb2649b2b71a1b}{mpi\+\_\+interpolate\+Comm} (int level, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&interp\+Vels)
+\begin{DoxyCompactList}\small\item\em Do communication required for interpolating from off-\/rank support points. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a8a2e31b6720baf3825105378772373ce}{mpi\+\_\+spread\+Comm} (int level, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&spread\+Forces)
+\begin{DoxyCompactList}\small\item\em Do communication required for spreading to off-\/rank support points. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_ad3170e8cfe36d0a65546cbe1baabbdbb}{mpi\+\_\+ds\+Comm\+Scatter} (int level)
+\begin{DoxyCompactList}\small\item\em Spread the ds values from the body owner to off-\/rank markers. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_aa744b172fcf8bd751934556329dc0ba7}{mpi\+\_\+pt\+Cloud\+Marker\+Gather} (\hyperlink{a00016}{I\+B\+Body} $\ast$i\+Body, std\+::vector$<$ double $>$ \&recv\+Position\+Buffer, std\+::vector$<$ int $>$ \&recv\+I\+D\+Buffer, std\+::vector$<$ int $>$ \&recv\+Size\+Buffer, std\+::vector$<$ int $>$ \&recv\+Disps)
+\begin{DoxyCompactList}\small\item\em Gather information required for sorting the point cloud marker I\+Ds. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_aad735618f6fc4b876cd0bad491b00bdb}{mpi\+\_\+pt\+Cloud\+Marker\+Scatter} (\hyperlink{a00016}{I\+B\+Body} $\ast$i\+Body, std\+::vector$<$ int $>$ \&recv\+I\+D\+Buffer, std\+::vector$<$ int $>$ \&recv\+Size\+Buffer, std\+::vector$<$ int $>$ \&recv\+Disps)
+\begin{DoxyCompactList}\small\item\em Scatter information after sorting the point cloud marker I\+Ds. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a48d8b8ebfceec7848b688a20e2bef13c}{mpi\+\_\+force\+Comm\+Gather} (int level)
+\begin{DoxyCompactList}\small\item\em Do communication required for gathering forces from off-\/rank markers. \end{DoxyCompactList}\item 
+void \hyperlink{a00027_a94d7edb5f8f3f7f6dc28bf66b85941b9}{mpi\+\_\+spread\+New\+Markers} (int level, std\+::vector$<$ std\+::vector$<$ int $>$$>$ \&marker\+I\+Ds, std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$$>$$>$ \&positions, std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$$>$$>$ \&vels)
+\begin{DoxyCompactList}\small\item\em Do communication required for sending new marker positions after F\+EM. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \hyperlink{a00027}{Mpi\+Manager} $\ast$ \hyperlink{a00027_a486e424ae1b9dfa3218d260b0f9a0a2f}{get\+Instance} ()
+\begin{DoxyCompactList}\small\item\em Instance creator. \end{DoxyCompactList}\item 
+static void \hyperlink{a00027_a03b7914615ccb6e7b8a285f50860d503}{destroy\+Instance} ()
+\begin{DoxyCompactList}\small\item\em Instance destroyer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+M\+P\+I\+\_\+\+Comm \hyperlink{a00027_aec1ed834d1a8fa19f87499fb0d5cd332}{world\+\_\+comm}
+\begin{DoxyCompactList}\small\item\em Global M\+PI communicator. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_a4a91d7eb70f1561aa7992b1ed7ce5120}{dimensions} \mbox{[}3\mbox{]}
+\begin{DoxyCompactList}\small\item\em Size of M\+PI Cartesian topology. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_af2891954ff504c12ec6d5f845e906f28}{neighbour\+\_\+rank} \mbox{[}\hyperlink{a00038_a144328eed4e90ebcf8a9f66aa7337266}{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Neighbour rank number for each direction in Cartesian topology. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_a5a7268347fcab916adc61bee47e9f626}{neighbour\+\_\+coords} \mbox{[}\hyperlink{a00038_a31d5945080ee5c34edc32e6f74c724c8}{L\+\_\+\+D\+I\+MS}\mbox{]}\mbox{[}\hyperlink{a00038_a144328eed4e90ebcf8a9f66aa7337266}{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Coordinates in M\+PI topology of neighbour ranks. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00027_a54ce152f90bd51ff99f71e1011983977}{c\+Rank\+SizeX}
+\begin{DoxyCompactList}\small\item\em Number of sites in X direction for each custom rank. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00027_a4d583991c966c8eb44a52cbbb6ae4662}{c\+Rank\+SizeY}
+\begin{DoxyCompactList}\small\item\em Number of sites in Y direction for each custom rank. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00027_a17c2968f4c799dcadfa7bb8788eabaa1}{c\+Rank\+SizeZ}
+\begin{DoxyCompactList}\small\item\em Number of sites in Z direction for each custom rank. \end{DoxyCompactList}\item 
+M\+P\+I\+\_\+\+Comm \hyperlink{a00027_a0926101699de914f6be018885bea25b1}{sub\+Grid\+\_\+comm} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS} $\ast$\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Communicators for sub-\/grid / region combinations. \end{DoxyCompactList}\item 
+std\+::vector$<$ M\+P\+I\+\_\+\+Comm $>$ \hyperlink{a00027_a623b5c38f87eba72fea8a2c72cf4f6ee}{lev\+\_\+comm}
+\item 
+int \hyperlink{a00027_a8329212abc23e5fa3e32e961b7823b5b}{my\+\_\+rank}
+\begin{DoxyCompactList}\small\item\em Rank number. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_af5156a5e4519f43230b6b84792464e48}{num\+\_\+ranks}
+\begin{DoxyCompactList}\small\item\em Total number of ranks in M\+PI Cartesian topology. \end{DoxyCompactList}\item 
+int \hyperlink{a00027_a54a3ad1d90d1508ebc82f81655d917f8}{rank\+\_\+coords} \mbox{[}\hyperlink{a00038_a31d5945080ee5c34edc32e6f74c724c8}{L\+\_\+\+D\+I\+MS}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Coordinates in M\+PI Cartesian topology. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00027_a0211cd784c9ed1514d5968599e794313}{rank\+\_\+core\+\_\+edge}
+\begin{DoxyCompactList}\small\item\em Absolute positions of edges of the core region represented on this rank. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00027_aafb1ccf9202d0f1b7f6b8cd6e2286d42}{rank\+Grids}
+\begin{DoxyCompactList}\small\item\em Vector of size num\+\_\+ranks which indicates how many sub-\/grids each rank has access to. \end{DoxyCompactList}\item 
+\hyperlink{a00020}{layer\+\_\+edges} \hyperlink{a00027_a0cb9f8f024ec0a186374995fb203ea1e}{sender\+\_\+layer\+\_\+pos}
+\begin{DoxyCompactList}\small\item\em Structure containing sender layer edge positions. \end{DoxyCompactList}\item 
+\hyperlink{a00020}{layer\+\_\+edges} \hyperlink{a00027_ad1ff57a97ec56efc1690dd3a5a52fd64}{recv\+\_\+layer\+\_\+pos}
+\begin{DoxyCompactList}\small\item\em Structure containing receiver layer edge positions. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00027_aafbb74832f69a915927b9bf252bd971d}{f\+\_\+buffer\+\_\+send}
+\begin{DoxyCompactList}\small\item\em Array of resizeable outgoing buffers used for data transfer. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00027_ab8f1eeab50fd4812b3a51af1a6c43713}{f\+\_\+buffer\+\_\+recv}
+\begin{DoxyCompactList}\small\item\em Array of resizeable incoming buffers used for data transfer. \end{DoxyCompactList}\item 
+M\+P\+I\+\_\+\+Status \hyperlink{a00027_a257bc27e8099f1cbf5ac70b80d8eadaa}{recv\+\_\+stat}
+\begin{DoxyCompactList}\small\item\em Status structure for Receive return information. \end{DoxyCompactList}\item 
+M\+P\+I\+\_\+\+Request \hyperlink{a00027_ae4ba6735840e949dff5cd63ab1695ff0}{send\+\_\+requests} \mbox{[}\hyperlink{a00038_a144328eed4e90ebcf8a9f66aa7337266}{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Array of request structures for handles to posted I\+Sends. \end{DoxyCompactList}\item 
+M\+P\+I\+\_\+\+Status \hyperlink{a00027_a3ccb49ceda719f0c6bb90593a880a730}{send\+\_\+stat} \mbox{[}\hyperlink{a00038_a144328eed4e90ebcf8a9f66aa7337266}{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}
+\begin{DoxyCompactList}\small\item\em Array of statuses for each I\+Send. \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00005}{buffer\+\_\+struct} $>$ \hyperlink{a00027_a3a91c2e8cfb15027a0681c198f82d257}{buffer\+\_\+send\+\_\+info}
+\begin{DoxyCompactList}\small\item\em Vectors of buffer\+\_\+info structures holding sender layer size info. \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00005}{buffer\+\_\+struct} $>$ \hyperlink{a00027_a5e769fa077d24d62d10a9a0d303009d1}{buffer\+\_\+recv\+\_\+info}
+\begin{DoxyCompactList}\small\item\em Vectors of buffer\+\_\+info structures holding receiver layer size info. \end{DoxyCompactList}\item 
+std\+::ofstream $\ast$ \hyperlink{a00027_a9a0dd93f57d78f568048197c95311832}{logout}
+\begin{DoxyCompactList}\small\item\em Logfile handle. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ \hyperlink{a00024}{marker\+Comm\+Owner\+Side\+Class} $>$ $>$ \hyperlink{a00027_a05808d5bb2e8831a335b842c237f0a84}{marker\+Comm\+Owner\+Side}
+\begin{DoxyCompactList}\small\item\em Owner-\/side marker-\/owner comm. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ \hyperlink{a00023}{marker\+Comm\+Marker\+Side\+Class} $>$ $>$ \hyperlink{a00027_a38923f0531547c074a1bb897b3fe2305}{marker\+Comm\+Marker\+Side}
+\begin{DoxyCompactList}\small\item\em Marker-\/side marker-\/owner comm. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ \hyperlink{a00031}{support\+Comm\+Marker\+Side\+Class} $>$ $>$ \hyperlink{a00027_a8cd3acd11daaba38eb387ec059285d7f}{support\+Comm\+Marker\+Side}
+\begin{DoxyCompactList}\small\item\em Marker-\/side marker-\/support comm. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ \hyperlink{a00032}{support\+Comm\+Support\+Side\+Class} $>$ $>$ \hyperlink{a00027_a50b0a2601e330118c742bab40185f340}{support\+Comm\+Support\+Side}
+\begin{DoxyCompactList}\small\item\em Support-\/side marker-\/support comm. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const int \hyperlink{a00027_a0c5f58ce12a1a8002cb124bf61e80d09}{neighbour\+\_\+vectors} \mbox{[}3\mbox{]}\mbox{[}26\mbox{]}
+\begin{DoxyCompactList}\small\item\em Cartesian unit vectors pointing to each neighbour in Cartesian topology. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00027_a17344f912fc76a391dcaa03fe213dc8f}{Mpi\+Manager} ()
+\begin{DoxyCompactList}\small\item\em Private constructor. \end{DoxyCompactList}\item 
+\hyperlink{a00027_aac92e73eb742dbc32aecb4664567e7c9}{$\sim$\+Mpi\+Manager} ()
+\begin{DoxyCompactList}\small\item\em Private destructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \hyperlink{a00027}{Mpi\+Manager} $\ast$ \hyperlink{a00027_a890cd2ec239f8c95358e09dbd84826f8}{me}
+\begin{DoxyCompactList}\small\item\em Pointer to self. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+M\+PI Manager class. 
+
+Class to manage all M\+PI apsects of the code. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Mpi\+Manager@{Mpi\+Manager}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager()}{MpiManager()}}]{\setlength{\rightskip}{0pt plus 5cm}Mpi\+Manager\+::\+Mpi\+Manager (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00027_a17344f912fc76a391dcaa03fe213dc8f}{}\label{a00027_a17344f912fc76a391dcaa03fe213dc8f}
+
+
+Private constructor. 
+
+Default constructor. \index{Mpi\+Manager@{Mpi\+Manager}!````~Mpi\+Manager@{$\sim$\+Mpi\+Manager}}
+\index{````~Mpi\+Manager@{$\sim$\+Mpi\+Manager}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{$\sim$\+Mpi\+Manager()}{~MpiManager()}}]{\setlength{\rightskip}{0pt plus 5cm}Mpi\+Manager\+::$\sim$\+Mpi\+Manager (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00027_aac92e73eb742dbc32aecb4664567e7c9}{}\label{a00027_aac92e73eb742dbc32aecb4664567e7c9}
+
+
+Private destructor. 
+
+Default destructor.
+
+Also closes the M\+PI logfile. 
+
+\subsection{Member Function Documentation}
+\index{Mpi\+Manager@{Mpi\+Manager}!destroy\+Instance@{destroy\+Instance}}
+\index{destroy\+Instance@{destroy\+Instance}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{destroy\+Instance()}{destroyInstance()}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::destroy\+Instance (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00027_a03b7914615ccb6e7b8a285f50860d503}{}\label{a00027_a03b7914615ccb6e7b8a285f50860d503}
+
+
+Instance destroyer. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!get\+Instance@{get\+Instance}}
+\index{get\+Instance@{get\+Instance}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{get\+Instance()}{getInstance()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Mpi\+Manager} $\ast$ Mpi\+Manager\+::get\+Instance (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00027_a486e424ae1b9dfa3218d260b0f9a0a2f}{}\label{a00027_a486e424ae1b9dfa3218d260b0f9a0a2f}
+
+
+Instance creator. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+buffer\+\_\+pack@{mpi\+\_\+buffer\+\_\+pack}}
+\index{mpi\+\_\+buffer\+\_\+pack@{mpi\+\_\+buffer\+\_\+pack}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+buffer\+\_\+pack(int dir, Grid\+Obj $\ast$const g)}{mpi_buffer_pack(int dir, GridObj *const g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+buffer\+\_\+pack (
+\begin{DoxyParamCaption}
+\item[{int}]{dir, }
+\item[{{\bf Grid\+Obj} $\ast$const}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a376700ed4ead05d85cc6adf1b64b76b6}{}\label{a00027_a376700ed4ead05d85cc6adf1b64b76b6}
+
+
+Method to pack the communication buffer. 
+
+Communication buffer is packed with distribution values from the supplied grid. Amount of information is dictated by the direction of the communication being prepared.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dir} & communication direction. \\
+\hline
+{\em g} & grid from which information is being sent during the communication. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+buffer\+\_\+size@{mpi\+\_\+buffer\+\_\+size}}
+\index{mpi\+\_\+buffer\+\_\+size@{mpi\+\_\+buffer\+\_\+size}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+buffer\+\_\+size()}{mpi_buffer_size()}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+buffer\+\_\+size (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a1bf713399e26a5ffbc03147e0a20c585}{}\label{a00027_a1bf713399e26a5ffbc03147e0a20c585}
+
+
+Pre-\/calcualtion of the buffer sizes. 
+
+Wrapper method for computing the buffer sizes for every grid on the rank, both sender and receiver. Must be called post-\/initialisation. \index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+buffer\+\_\+size\+\_\+recv@{mpi\+\_\+buffer\+\_\+size\+\_\+recv}}
+\index{mpi\+\_\+buffer\+\_\+size\+\_\+recv@{mpi\+\_\+buffer\+\_\+size\+\_\+recv}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+buffer\+\_\+size\+\_\+recv(\+Grid\+Obj $\ast$const g)}{mpi_buffer_size_recv(GridObj *const g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+buffer\+\_\+size\+\_\+recv (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$const}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_ae337c25ae5543d598ef937bfb5590c63}{}\label{a00027_ae337c25ae5543d598ef937bfb5590c63}
+
+
+Method to pre-\/compute the size of the receiver layer buffer. 
+
+A halo consists of a receiver (outer) and sender (inner) layer. This method computes the size of the receiver layers in each communication direction (M\+PI directions).
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & grid being inspected. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+buffer\+\_\+size\+\_\+send@{mpi\+\_\+buffer\+\_\+size\+\_\+send}}
+\index{mpi\+\_\+buffer\+\_\+size\+\_\+send@{mpi\+\_\+buffer\+\_\+size\+\_\+send}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+buffer\+\_\+size\+\_\+send(\+Grid\+Obj $\ast$const g)}{mpi_buffer_size_send(GridObj *const g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+buffer\+\_\+size\+\_\+send (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$const}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a4d91c1912933394167a3a63bae09be43}{}\label{a00027_a4d91c1912933394167a3a63bae09be43}
+
+
+Method to pre-\/compute the size of the sender layer buffer. 
+
+A halo consists of a receiver (outer) and sender (inner) layer. This method computes the size of the sender layers in each communication direction (M\+PI directions).
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & grid being inspected. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+buffer\+\_\+unpack@{mpi\+\_\+buffer\+\_\+unpack}}
+\index{mpi\+\_\+buffer\+\_\+unpack@{mpi\+\_\+buffer\+\_\+unpack}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+buffer\+\_\+unpack(int dir, Grid\+Obj $\ast$const g)}{mpi_buffer_unpack(int dir, GridObj *const g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+buffer\+\_\+unpack (
+\begin{DoxyParamCaption}
+\item[{int}]{dir, }
+\item[{{\bf Grid\+Obj} $\ast$const}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a063eba01ef8efa3fd34dc2ff325dd9f5}{}\label{a00027_a063eba01ef8efa3fd34dc2ff325dd9f5}
+
+
+Method to unpack the communication buffer. 
+
+Communication buffer is unpacked onto the supplied grid. Amount and region of unpacking is dictated by the direction of the communication taking place.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dir} & communication direction. \\
+\hline
+{\em g} & grid doing the communication. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+build\+Communicators@{mpi\+\_\+build\+Communicators}}
+\index{mpi\+\_\+build\+Communicators@{mpi\+\_\+build\+Communicators}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+build\+Communicators(\+Grid\+Manager $\ast$const grid\+\_\+man)}{mpi_buildCommunicators(GridManager *const grid_man)}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::mpi\+\_\+build\+Communicators (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Manager} $\ast$const}]{grid\+\_\+man}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a2e81c798922da79025f422106d084567}{}\label{a00027_a2e81c798922da79025f422106d084567}
+
+
+Define writable sub-\/grid communicators. 
+
+When using H\+D\+F5 in parallel, collective IO operations require all processes to write a non-\/zero amount of data to the same file. This method examines availability of sub-\/grid and writable data on the grid (if found) and ensures it is added to a new communicator. Must be called A\+F\+T\+ER the grids and buffers have been initialised.
+
+
+\begin{DoxyParams}{Parameters}
+{\em grid\+\_\+man} & pointer to non-\/null grid manager. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+build\+Marker\+Comms@{mpi\+\_\+build\+Marker\+Comms}}
+\index{mpi\+\_\+build\+Marker\+Comms@{mpi\+\_\+build\+Marker\+Comms}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+build\+Marker\+Comms(int level)}{mpi_buildMarkerComms(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+build\+Marker\+Comms (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a4104b42c481acaac331400e7c554d58d}{}\label{a00027_a4104b42c481acaac331400e7c554d58d}
+
+
+Build the classes for the marker-\/owner comms. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+build\+Support\+Comms@{mpi\+\_\+build\+Support\+Comms}}
+\index{mpi\+\_\+build\+Support\+Comms@{mpi\+\_\+build\+Support\+Comms}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+build\+Support\+Comms(int level)}{mpi_buildSupportComms(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+build\+Support\+Comms (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a80ae93cf51e3f6e6828ea4f02125d121}{}\label{a00027_a80ae93cf51e3f6e6828ea4f02125d121}
+
+
+Build the classes for the marker-\/support comms. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+communicate@{mpi\+\_\+communicate}}
+\index{mpi\+\_\+communicate@{mpi\+\_\+communicate}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+communicate(int level, int regnum)}{mpi_communicate(int level, int regnum)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+communicate (
+\begin{DoxyParamCaption}
+\item[{int}]{lev, }
+\item[{int}]{reg}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_aedcf84c06fc3e0486fac61d09ce0a268}{}\label{a00027_aedcf84c06fc3e0486fac61d09ce0a268}
+
+
+Communication routine. 
+
+This method implements the communication between grids of the same level and region across M\+PI processes. Each call effects communication in all valid directions for the grid of the supplied level and region.
+
+
+\begin{DoxyParams}{Parameters}
+{\em lev} & level of grid to communicate. \\
+\hline
+{\em reg} & region number of grid to communicate. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+communicate\+Block\+Edges@{mpi\+\_\+communicate\+Block\+Edges}}
+\index{mpi\+\_\+communicate\+Block\+Edges@{mpi\+\_\+communicate\+Block\+Edges}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+communicate\+Block\+Edges()}{mpi_communicateBlockEdges()}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+communicate\+Block\+Edges (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_ab8b214e9953e743d834fd394f3ed3b3e}{}\label{a00027_ab8b214e9953e743d834fd394f3ed3b3e}
+
+
+Communication of all rank core edges around the topology. 
+
+After this all ranks will have positional limits of all rank cores. \index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+ds\+Comm\+Scatter@{mpi\+\_\+ds\+Comm\+Scatter}}
+\index{mpi\+\_\+ds\+Comm\+Scatter@{mpi\+\_\+ds\+Comm\+Scatter}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+ds\+Comm\+Scatter(int level)}{mpi_dsCommScatter(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+ds\+Comm\+Scatter (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_ad3170e8cfe36d0a65546cbe1baabbdbb}{}\label{a00027_ad3170e8cfe36d0a65546cbe1baabbdbb}
+
+
+Spread the ds values from the body owner to off-\/rank markers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+epsilon\+Comm\+Gather@{mpi\+\_\+epsilon\+Comm\+Gather}}
+\index{mpi\+\_\+epsilon\+Comm\+Gather@{mpi\+\_\+epsilon\+Comm\+Gather}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+epsilon\+Comm\+Gather(int level)}{mpi_epsilonCommGather(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+epsilon\+Comm\+Gather (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a2a32997341571b1720b67e4ce2c4fc1d}{}\label{a00027_a2a32997341571b1720b67e4ce2c4fc1d}
+
+
+Do communication required to gather values for epsilon calculation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+epsilon\+Comm\+Scatter@{mpi\+\_\+epsilon\+Comm\+Scatter}}
+\index{mpi\+\_\+epsilon\+Comm\+Scatter@{mpi\+\_\+epsilon\+Comm\+Scatter}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+epsilon\+Comm\+Scatter(int level)}{mpi_epsilonCommScatter(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+epsilon\+Comm\+Scatter (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_ab57cba10d1fc04bb5be50f76c6cb6e38}{}\label{a00027_ab57cba10d1fc04bb5be50f76c6cb6e38}
+
+
+Do communication required to spread new epsilon values to off-\/rank markers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+force\+Comm\+Gather@{mpi\+\_\+force\+Comm\+Gather}}
+\index{mpi\+\_\+force\+Comm\+Gather@{mpi\+\_\+force\+Comm\+Gather}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+force\+Comm\+Gather(int level)}{mpi_forceCommGather(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+force\+Comm\+Gather (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a48d8b8ebfceec7848b688a20e2bef13c}{}\label{a00027_a48d8b8ebfceec7848b688a20e2bef13c}
+
+
+Do communication required for gathering forces from off-\/rank markers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+get\+Opposite@{mpi\+\_\+get\+Opposite}}
+\index{mpi\+\_\+get\+Opposite@{mpi\+\_\+get\+Opposite}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+get\+Opposite(int direction)}{mpi_getOpposite(int direction)}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::mpi\+\_\+get\+Opposite (
+\begin{DoxyParamCaption}
+\item[{int}]{direction}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a3c10ab477c2e4387d6a02104f9b2a2ea}{}\label{a00027_a3c10ab477c2e4387d6a02104f9b2a2ea}
+
+
+Helper method to find opposite direction in M\+PI topology. 
+
+The M\+PI directional vectors do not necessarily correspond to the lattice model direction. The M\+PI directional vectors are defined separately and hence there is a separate opposite finding method.
+
+
+\begin{DoxyParams}{Parameters}
+{\em direction} & the outgoing direction whose opposite you wish to find. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+gridbuild@{mpi\+\_\+gridbuild}}
+\index{mpi\+\_\+gridbuild@{mpi\+\_\+gridbuild}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+gridbuild(\+Grid\+Manager $\ast$const grid\+\_\+man)}{mpi_gridbuild(GridManager *const grid_man)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+gridbuild (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Manager} $\ast$const}]{grid\+\_\+man}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_aaf238b84474a99b665cecb88f9176175}{}\label{a00027_aaf238b84474a99b665cecb88f9176175}
+
+
+Domain decomposition. 
+
+Method to decompose the domain and identify local grid sizes. Parameters defined here are used in \hyperlink{a00012}{Grid\+Obj} construction. Grid manager must have been initialised before calleing this hence the requirement to have it as a non-\/null input parameter.
+
+
+\begin{DoxyParams}{Parameters}
+{\em grid\+\_\+man} & Pointer to an initialised grid manager. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+init@{mpi\+\_\+init}}
+\index{mpi\+\_\+init@{mpi\+\_\+init}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+init()}{mpi_init()}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+init (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a02adaa06e139dfca2bc71e1a1dbf25c7}{}\label{a00027_a02adaa06e139dfca2bc71e1a1dbf25c7}
+
+
+Initialisation routine. 
+
+Method is responsible for initialising the M\+PI topolgy and associated data. Must be called immediately after M\+P\+I\+\_\+init(). For serial builds this gets called simply to intialise the M\+P\+IM with a basic set of grid information used by other methods. \index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+interpolate\+Comm@{mpi\+\_\+interpolate\+Comm}}
+\index{mpi\+\_\+interpolate\+Comm@{mpi\+\_\+interpolate\+Comm}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+interpolate\+Comm(int level, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&interp\+Vels)}{mpi_interpolateComm(int level, std::vector< std::vector< double >> &interpVels)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+interpolate\+Comm (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&}]{recv\+Vel}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a562379f03eed9f48bbeb2649b2b71a1b}{}\label{a00027_a562379f03eed9f48bbeb2649b2b71a1b}
+
+
+Do communication required for interpolating from off-\/rank support points. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+{\em recv\+Vel} & velocities that have been interpolated \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+map\+Rank\+Level\+To\+World@{mpi\+\_\+map\+Rank\+Level\+To\+World}}
+\index{mpi\+\_\+map\+Rank\+Level\+To\+World@{mpi\+\_\+map\+Rank\+Level\+To\+World}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+map\+Rank\+Level\+To\+World(int level)}{mpi_mapRankLevelToWorld(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$ int $>$ Mpi\+Manager\+::mpi\+\_\+map\+Rank\+Level\+To\+World (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a18747f9b0985e002503bd437e6579ec5}{}\label{a00027_a18747f9b0985e002503bd437e6579ec5}
+
+
+Maps rank numbers from level communicator to world communcator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector of ranks mappings 
+\end{DoxyReturn}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+map\+Rank\+World\+To\+Level@{mpi\+\_\+map\+Rank\+World\+To\+Level}}
+\index{mpi\+\_\+map\+Rank\+World\+To\+Level@{mpi\+\_\+map\+Rank\+World\+To\+Level}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+map\+Rank\+World\+To\+Level(int level)}{mpi_mapRankWorldToLevel(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$ int $>$ Mpi\+Manager\+::mpi\+\_\+map\+Rank\+World\+To\+Level (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_af18d04db3ef644511b5d23b0d52be6b3}{}\label{a00027_af18d04db3ef644511b5d23b0d52be6b3}
+
+
+Map ranks from global communicator to level rank ID. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+vector of ranks mappings 
+\end{DoxyReturn}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+pt\+Cloud\+Marker\+Gather@{mpi\+\_\+pt\+Cloud\+Marker\+Gather}}
+\index{mpi\+\_\+pt\+Cloud\+Marker\+Gather@{mpi\+\_\+pt\+Cloud\+Marker\+Gather}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+pt\+Cloud\+Marker\+Gather(\+I\+B\+Body $\ast$i\+Body, std\+::vector$<$ double $>$ \&recv\+Position\+Buffer, std\+::vector$<$ int $>$ \&recv\+I\+D\+Buffer, std\+::vector$<$ int $>$ \&recv\+Size\+Buffer, std\+::vector$<$ int $>$ \&recv\+Disps)}{mpi_ptCloudMarkerGather(IBBody *iBody, std::vector< double > &recvPositionBuffer, std::vector< int > &recvIDBuffer, std::vector< int > &recvSizeBuffer, std::vector< int > &recvDisps)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+pt\+Cloud\+Marker\+Gather (
+\begin{DoxyParamCaption}
+\item[{{\bf I\+B\+Body} $\ast$}]{i\+Body, }
+\item[{std\+::vector$<$ double $>$ \&}]{recv\+Position\+Buffer, }
+\item[{std\+::vector$<$ int $>$ \&}]{recv\+I\+D\+Buffer, }
+\item[{std\+::vector$<$ int $>$ \&}]{recv\+Size\+Buffer, }
+\item[{std\+::vector$<$ int $>$ \&}]{recv\+Disps}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_aa744b172fcf8bd751934556329dc0ba7}{}\label{a00027_aa744b172fcf8bd751934556329dc0ba7}
+
+
+Gather information required for sorting the point cloud marker I\+Ds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i\+Body} & pointer to current \hyperlink{a00016}{I\+B\+Body} \\
+\hline
+{\em recv\+Position\+Buffer} & buffer with the marker positions \\
+\hline
+{\em recv\+I\+D\+Buffer} & buffer with the marker I\+Ds \\
+\hline
+{\em recv\+Size\+Buffer} & size of the buffers \\
+\hline
+{\em recv\+Disps} & vector with the relative displacements for the buffers \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+pt\+Cloud\+Marker\+Scatter@{mpi\+\_\+pt\+Cloud\+Marker\+Scatter}}
+\index{mpi\+\_\+pt\+Cloud\+Marker\+Scatter@{mpi\+\_\+pt\+Cloud\+Marker\+Scatter}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+pt\+Cloud\+Marker\+Scatter(\+I\+B\+Body $\ast$i\+Body, std\+::vector$<$ int $>$ \&recv\+I\+D\+Buffer, std\+::vector$<$ int $>$ \&recv\+Size\+Buffer, std\+::vector$<$ int $>$ \&recv\+Disps)}{mpi_ptCloudMarkerScatter(IBBody *iBody, std::vector< int > &recvIDBuffer, std::vector< int > &recvSizeBuffer, std::vector< int > &recvDisps)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+pt\+Cloud\+Marker\+Scatter (
+\begin{DoxyParamCaption}
+\item[{{\bf I\+B\+Body} $\ast$}]{i\+Body, }
+\item[{std\+::vector$<$ int $>$ \&}]{send\+Sorted\+I\+D\+Buffer, }
+\item[{std\+::vector$<$ int $>$ \&}]{recv\+Size\+Buffer, }
+\item[{std\+::vector$<$ int $>$ \&}]{recv\+Disps}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_aad735618f6fc4b876cd0bad491b00bdb}{}\label{a00027_aad735618f6fc4b876cd0bad491b00bdb}
+
+
+Scatter information after sorting the point cloud marker I\+Ds. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i\+Body} & pointer to current \hyperlink{a00016}{I\+B\+Body} \\
+\hline
+{\em send\+Sorted\+I\+D\+Buffer} & buffer with the marker positions \\
+\hline
+{\em recv\+Size\+Buffer} & size of the buffers \\
+\hline
+{\em recv\+Disps} & vector with the relative displacements for the buffers \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+report\+On\+Decomposition@{mpi\+\_\+report\+On\+Decomposition}}
+\index{mpi\+\_\+report\+On\+Decomposition@{mpi\+\_\+report\+On\+Decomposition}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+report\+On\+Decomposition(double dh)}{mpi_reportOnDecomposition(double dh)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+report\+On\+Decomposition (
+\begin{DoxyParamCaption}
+\item[{double}]{dh}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a14108407e94dae6e4b343b6bb1d92d99}{}\label{a00027_a14108407e94dae6e4b343b6bb1d92d99}
+
+
+Writes a report on imbalances from different decomposition topologies. 
+
+This method terminates the application on completion. Only compatible with smart decomposition at present. Uses the values of L\+\_\+\+M\+P\+I\+\_\+?C\+O\+R\+ES as the upper threshold for options.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dh} & coarse cell spacing. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+\+S\+D\+Check\+Delta@{mpi\+\_\+\+S\+D\+Check\+Delta}}
+\index{mpi\+\_\+\+S\+D\+Check\+Delta@{mpi\+\_\+\+S\+D\+Check\+Delta}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+\+S\+D\+Check\+Delta(\+S\+D\+Data \&solution\+Data, double dh, std\+::vector$<$ int $>$ \&num\+Cores)}{mpi_SDCheckDelta(SDData &solutionData, double dh, std::vector< int > &numCores)}}]{\setlength{\rightskip}{0pt plus 5cm}bool Mpi\+Manager\+::mpi\+\_\+\+S\+D\+Check\+Delta (
+\begin{DoxyParamCaption}
+\item[{{\bf S\+D\+Data} \&}]{solution\+Data, }
+\item[{double}]{dh, }
+\item[{std\+::vector$<$ int $>$ \&}]{num\+Cores}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_afbca4789c1074b5d48144ac592b0ac6a}{}\label{a00027_afbca4789c1074b5d48144ac592b0ac6a}
+
+
+Checks whether the perturbation vector is valid and adjusts delta if necessary. 
+
+Also reconstructs the solution vector at the same time.
+
+
+\begin{DoxyParams}{Parameters}
+{\em solution\+Data} & structure to hold SD information. \\
+\hline
+{\em dh} & coarsest cell width. \\
+\hline
+{\em num\+Cores} & reference to vector holding core topology. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+indication whether the perturbation was valid or not. 
+\end{DoxyReturn}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+\+S\+D\+Communicate\+Solution@{mpi\+\_\+\+S\+D\+Communicate\+Solution}}
+\index{mpi\+\_\+\+S\+D\+Communicate\+Solution@{mpi\+\_\+\+S\+D\+Communicate\+Solution}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+\+S\+D\+Communicate\+Solution(\+S\+D\+Data \&solution\+Data, double imbalance, double dh)}{mpi_SDCommunicateSolution(SDData &solutionData, double imbalance, double dh)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+\+S\+D\+Communicate\+Solution (
+\begin{DoxyParamCaption}
+\item[{{\bf S\+D\+Data} \&}]{solution\+Data, }
+\item[{double}]{imbalance, }
+\item[{double}]{dh}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_aaec941ecf433f10b62d94400f19dd661}{}\label{a00027_aaec941ecf433f10b62d94400f19dd661}
+
+
+Communicate the decomposition result between ranks. 
+
+Uses a broadcast throughout the topolgy to communicate the information and hence is called by all ranks.
+
+
+\begin{DoxyParams}{Parameters}
+{\em solution\+Data} & structure to hold SD information. \\
+\hline
+{\em imbalance} & percentage of imbalance assocaited with solution. \\
+\hline
+{\em dh} & coarse cell spacing. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+\+S\+D\+Compute\+Imbalance@{mpi\+\_\+\+S\+D\+Compute\+Imbalance}}
+\index{mpi\+\_\+\+S\+D\+Compute\+Imbalance@{mpi\+\_\+\+S\+D\+Compute\+Imbalance}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+\+S\+D\+Compute\+Imbalance(\+Load\+Imbalance\+Data \&load, S\+D\+Data \&solution\+Data, std\+::vector$<$ int $>$ \&num\+Cores)}{mpi_SDComputeImbalance(LoadImbalanceData &load, SDData &solutionData, std::vector< int > &numCores)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+\+S\+D\+Compute\+Imbalance (
+\begin{DoxyParamCaption}
+\item[{{\bf Load\+Imbalance\+Data} \&}]{load, }
+\item[{{\bf S\+D\+Data} \&}]{solution\+Data, }
+\item[{std\+::vector$<$ int $>$ \&}]{num\+Cores}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a80472918db604d49cabffda085a00247}{}\label{a00027_a80472918db604d49cabffda085a00247}
+
+
+Populate the active cell counts for the given block configuration. 
+
+Imbalance measured as the difference between the heaviest and lightest block as a percentage of the heaviest. The load imbalance information is used to update the structure provided.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\tt out}  & {\em load} & load imbalance information structure. \\
+\hline
+ & {\em solution\+Data} & structure to hold SD information. \\
+\hline
+ & {\em num\+Cores} & reference to vector holding core topology. . \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+\+S\+D\+Reconstruct\+Solution@{mpi\+\_\+\+S\+D\+Reconstruct\+Solution}}
+\index{mpi\+\_\+\+S\+D\+Reconstruct\+Solution@{mpi\+\_\+\+S\+D\+Reconstruct\+Solution}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+\+S\+D\+Reconstruct\+Solution(\+S\+D\+Data \&solution\+Data, std\+::vector$<$ int $>$ \&num\+Cores)}{mpi_SDReconstructSolution(SDData &solutionData, std::vector< int > &numCores)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+\+S\+D\+Reconstruct\+Solution (
+\begin{DoxyParamCaption}
+\item[{{\bf S\+D\+Data} \&}]{solution\+Data, }
+\item[{std\+::vector$<$ int $>$ \&}]{num\+Cores}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_acfe2a7fd7dec5ba78428c8854756bdab}{}\label{a00027_acfe2a7fd7dec5ba78428c8854756bdab}
+
+
+Reassembles the solutions vectors given the vector of variable block edges. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em solution\+Data} & structure to hold SD information. \\
+\hline
+{\em num\+Cores} & reference to vector holding core topology. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+set\+Sub\+Grid\+Depth@{mpi\+\_\+set\+Sub\+Grid\+Depth}}
+\index{mpi\+\_\+set\+Sub\+Grid\+Depth@{mpi\+\_\+set\+Sub\+Grid\+Depth}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+set\+Sub\+Grid\+Depth()}{mpi_setSubGridDepth()}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+set\+Sub\+Grid\+Depth (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a0e4debe02a34048df253adff9c99abf9}{}\label{a00027_a0e4debe02a34048df253adff9c99abf9}
+
+
+Sets the number of accessible sub-\/grids on this rank. 
+
+Called by the initialiser once the grid hierarchy has been populated. \index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+smart\+Decompose@{mpi\+\_\+smart\+Decompose}}
+\index{mpi\+\_\+smart\+Decompose@{mpi\+\_\+smart\+Decompose}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+smart\+Decompose(double dh, std\+::vector$<$ int $>$ combo=std\+::vector$<$ int $>$(0))}{mpi_smartDecompose(double dh, std::vector< int > combo=std::vector< int >(0))}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Mpi\+Manager\+::\+Load\+Imbalance\+Data} Mpi\+Manager\+::mpi\+\_\+smart\+Decompose (
+\begin{DoxyParamCaption}
+\item[{double}]{dh, }
+\item[{std\+::vector$<$ int $>$}]{req\+Dims = {\ttfamily std\+:\+:vector$<$int$>$(0)}}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_acc82763f27592e1adc62a3165a2f09eb}{}\label{a00027_acc82763f27592e1adc62a3165a2f09eb}
+
+
+Populate the rank size arrays based on an algorithm that seeks to load balance. 
+
+This method is independent of the topology in use. Topologies of custom dimensions can be passed through the optional argument.
+
+
+\begin{DoxyParams}{Parameters}
+{\em req\+Dims} & pointer to a vector containing the desired M\+PI dimensions. \\
+\hline
+{\em dh} & size of a voxel on the coarsest grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+structure containing imbalance information. 
+\end{DoxyReturn}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+spread\+Comm@{mpi\+\_\+spread\+Comm}}
+\index{mpi\+\_\+spread\+Comm@{mpi\+\_\+spread\+Comm}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+spread\+Comm(int level, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&spread\+Forces)}{mpi_spreadComm(int level, std::vector< std::vector< double >> &spreadForces)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+spread\+Comm (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&}]{spread\+Forces}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a8a2e31b6720baf3825105378772373ce}{}\label{a00027_a8a2e31b6720baf3825105378772373ce}
+
+
+Do communication required for spreading to off-\/rank support points. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+{\em spread\+Forces} & forces that have been spread \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+spread\+New\+Markers@{mpi\+\_\+spread\+New\+Markers}}
+\index{mpi\+\_\+spread\+New\+Markers@{mpi\+\_\+spread\+New\+Markers}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+spread\+New\+Markers(int level, std\+::vector$<$ std\+::vector$<$ int $>$$>$ \&marker\+I\+Ds, std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$$>$$>$ \&positions, std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$$>$$>$ \&vels)}{mpi_spreadNewMarkers(int level, std::vector< std::vector< int >> &markerIDs, std::vector< std::vector< std::vector< double >>> &positions, std::vector< std::vector< std::vector< double >>> &vels)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+spread\+New\+Markers (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{std\+::vector$<$ std\+::vector$<$ int $>$$>$ \&}]{marker\+I\+Ds, }
+\item[{std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$$>$$>$ \&}]{positions, }
+\item[{std\+::vector$<$ std\+::vector$<$ std\+::vector$<$ double $>$$>$$>$ \&}]{vels}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a94d7edb5f8f3f7f6dc28bf66b85941b9}{}\label{a00027_a94d7edb5f8f3f7f6dc28bf66b85941b9}
+
+
+Do communication required for sending new marker positions after F\+EM. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+{\em marker\+I\+Ds} & I\+Ds of markers that have been sent \\
+\hline
+{\em positions} & positions of markers that have been sent \\
+\hline
+{\em vels} & velocities of markers that have been sent \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+uni\+Epsilon\+Comm\+Gather@{mpi\+\_\+uni\+Epsilon\+Comm\+Gather}}
+\index{mpi\+\_\+uni\+Epsilon\+Comm\+Gather@{mpi\+\_\+uni\+Epsilon\+Comm\+Gather}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+uni\+Epsilon\+Comm\+Gather(int level, int root\+Rank, I\+B\+Body \&i\+Body\+Tmp)}{mpi_uniEpsilonCommGather(int level, int rootRank, IBBody &iBodyTmp)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+uni\+Epsilon\+Comm\+Gather (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{int}]{root\+Rank, }
+\item[{{\bf I\+B\+Body} \&}]{i\+Body\+Tmp}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_ac6837b411e29957a1c1609c607d126eb}{}\label{a00027_ac6837b411e29957a1c1609c607d126eb}
+
+
+Do communication required to gather values for universal epsilon calculation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level. \\
+\hline
+{\em root\+Rank} & rank to which data should be passed. \\
+\hline
+{\em i\+Body\+Tmp} & temporary \hyperlink{a00016}{I\+B\+Body} which is used for epsilon calculation. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+uni\+Epsilon\+Comm\+Scatter@{mpi\+\_\+uni\+Epsilon\+Comm\+Scatter}}
+\index{mpi\+\_\+uni\+Epsilon\+Comm\+Scatter@{mpi\+\_\+uni\+Epsilon\+Comm\+Scatter}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+uni\+Epsilon\+Comm\+Scatter(int level, int root\+Rank, I\+B\+Body \&i\+Body\+Tmp)}{mpi_uniEpsilonCommScatter(int level, int rootRank, IBBody &iBodyTmp)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+uni\+Epsilon\+Comm\+Scatter (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{int}]{root\+Rank, }
+\item[{{\bf I\+B\+Body} \&}]{i\+Body\+Tmp}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_afb76fd025ba2d372fbfc01742d52ed5c}{}\label{a00027_afb76fd025ba2d372fbfc01742d52ed5c}
+
+
+Do communication required to send values after universal epsilon calculation. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level. \\
+\hline
+{\em root\+Rank} & root rank which did the calculation. \\
+\hline
+{\em i\+Body\+Tmp} & temporary \hyperlink{a00016}{I\+B\+Body} which is used for epsilon calculation \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+uniform\+Decompose@{mpi\+\_\+uniform\+Decompose}}
+\index{mpi\+\_\+uniform\+Decompose@{mpi\+\_\+uniform\+Decompose}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+uniform\+Decompose(int $\ast$num\+Cells)}{mpi_uniformDecompose(int *numCells)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+uniform\+Decompose (
+\begin{DoxyParamCaption}
+\item[{int $\ast$}]{num\+Cells}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_aadcad4560ef89f336c997a9702a4e7de}{}\label{a00027_aadcad4560ef89f336c997a9702a4e7de}
+
+
+Populate the rank size arrays based on uniform decomposition logic. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+update\+Load\+Info@{mpi\+\_\+update\+Load\+Info}}
+\index{mpi\+\_\+update\+Load\+Info@{mpi\+\_\+update\+Load\+Info}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+update\+Load\+Info(\+Grid\+Manager $\ast$const grid\+\_\+man)}{mpi_updateLoadInfo(GridManager *const grid_man)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+update\+Load\+Info (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Manager} $\ast$const}]{grid\+\_\+man}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_a7668d7a8991ed30f7c0fb789deb68482}{}\label{a00027_a7668d7a8991ed30f7c0fb789deb68482}
+
+
+Update the load balancing information stored in the \hyperlink{a00027}{Mpi\+Manager}. 
+
+This method is executed by all processes. Counts the A\+C\+T\+I\+VE cell operations on the current rank and pushes the to the master (rank 0) which writes this information to an output file if required. Must be called after the grids have been built or will return zero. Active cell count takes into account the number of operations each cell requires per timestep by scaling the count by the refinement ratio. i.\+e. in 2D a coarse site refined to level 1 is represented by 2$^\wedge$2 cells which each do 2$^\wedge$1 operations per coarse time step. Operation count is therefore 2$^\wedge$3 = 8 operations.
+
+
+\begin{DoxyParams}{Parameters}
+{\em grid\+\_\+man} & pointer to non-\/null grid manager. \\
+\hline
+\end{DoxyParams}
+\index{Mpi\+Manager@{Mpi\+Manager}!mpi\+\_\+writeout\+\_\+buf@{mpi\+\_\+writeout\+\_\+buf}}
+\index{mpi\+\_\+writeout\+\_\+buf@{mpi\+\_\+writeout\+\_\+buf}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{mpi\+\_\+writeout\+\_\+buf(std\+::string filename, int dir)}{mpi_writeout_buf(std::string filename, int dir)}}]{\setlength{\rightskip}{0pt plus 5cm}void Mpi\+Manager\+::mpi\+\_\+writeout\+\_\+buf (
+\begin{DoxyParamCaption}
+\item[{std\+::string}]{filename, }
+\item[{int}]{dir}
+\end{DoxyParamCaption}
+)}\hypertarget{a00027_ab498bdf0822e2747f83c187d682dd934}{}\label{a00027_ab498bdf0822e2747f83c187d682dd934}
+
+
+Buffer A\+S\+C\+II writer. 
+
+When verbose M\+PI logging is turned on this method will write out the communication buffer to an A\+S\+C\+II file. 
+
+\subsection{Field Documentation}
+\index{Mpi\+Manager@{Mpi\+Manager}!buffer\+\_\+recv\+\_\+info@{buffer\+\_\+recv\+\_\+info}}
+\index{buffer\+\_\+recv\+\_\+info@{buffer\+\_\+recv\+\_\+info}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{buffer\+\_\+recv\+\_\+info}{buffer_recv_info}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf buffer\+\_\+struct}$>$ Mpi\+Manager\+::buffer\+\_\+recv\+\_\+info}\hypertarget{a00027_a5e769fa077d24d62d10a9a0d303009d1}{}\label{a00027_a5e769fa077d24d62d10a9a0d303009d1}
+
+
+Vectors of buffer\+\_\+info structures holding receiver layer size info. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!buffer\+\_\+send\+\_\+info@{buffer\+\_\+send\+\_\+info}}
+\index{buffer\+\_\+send\+\_\+info@{buffer\+\_\+send\+\_\+info}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{buffer\+\_\+send\+\_\+info}{buffer_send_info}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf buffer\+\_\+struct}$>$ Mpi\+Manager\+::buffer\+\_\+send\+\_\+info}\hypertarget{a00027_a3a91c2e8cfb15027a0681c198f82d257}{}\label{a00027_a3a91c2e8cfb15027a0681c198f82d257}
+
+
+Vectors of buffer\+\_\+info structures holding sender layer size info. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!c\+Rank\+SizeX@{c\+Rank\+SizeX}}
+\index{c\+Rank\+SizeX@{c\+Rank\+SizeX}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{c\+Rank\+SizeX}{cRankSizeX}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Mpi\+Manager\+::c\+Rank\+SizeX}\hypertarget{a00027_a54ce152f90bd51ff99f71e1011983977}{}\label{a00027_a54ce152f90bd51ff99f71e1011983977}
+
+
+Number of sites in X direction for each custom rank. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!c\+Rank\+SizeY@{c\+Rank\+SizeY}}
+\index{c\+Rank\+SizeY@{c\+Rank\+SizeY}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{c\+Rank\+SizeY}{cRankSizeY}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Mpi\+Manager\+::c\+Rank\+SizeY}\hypertarget{a00027_a4d583991c966c8eb44a52cbbb6ae4662}{}\label{a00027_a4d583991c966c8eb44a52cbbb6ae4662}
+
+
+Number of sites in Y direction for each custom rank. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!c\+Rank\+SizeZ@{c\+Rank\+SizeZ}}
+\index{c\+Rank\+SizeZ@{c\+Rank\+SizeZ}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{c\+Rank\+SizeZ}{cRankSizeZ}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Mpi\+Manager\+::c\+Rank\+SizeZ}\hypertarget{a00027_a17c2968f4c799dcadfa7bb8788eabaa1}{}\label{a00027_a17c2968f4c799dcadfa7bb8788eabaa1}
+
+
+Number of sites in Z direction for each custom rank. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!dimensions@{dimensions}}
+\index{dimensions@{dimensions}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{dimensions}{dimensions}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::dimensions\mbox{[}3\mbox{]}}\hypertarget{a00027_a4a91d7eb70f1561aa7992b1ed7ce5120}{}\label{a00027_a4a91d7eb70f1561aa7992b1ed7ce5120}
+
+
+Size of M\+PI Cartesian topology. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!f\+\_\+buffer\+\_\+recv@{f\+\_\+buffer\+\_\+recv}}
+\index{f\+\_\+buffer\+\_\+recv@{f\+\_\+buffer\+\_\+recv}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{f\+\_\+buffer\+\_\+recv}{f_buffer_recv}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$ std\+::vector$<$double$>$ $>$ Mpi\+Manager\+::f\+\_\+buffer\+\_\+recv}\hypertarget{a00027_ab8f1eeab50fd4812b3a51af1a6c43713}{}\label{a00027_ab8f1eeab50fd4812b3a51af1a6c43713}
+
+
+Array of resizeable incoming buffers used for data transfer. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!f\+\_\+buffer\+\_\+send@{f\+\_\+buffer\+\_\+send}}
+\index{f\+\_\+buffer\+\_\+send@{f\+\_\+buffer\+\_\+send}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{f\+\_\+buffer\+\_\+send}{f_buffer_send}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$ std\+::vector$<$double$>$ $>$ Mpi\+Manager\+::f\+\_\+buffer\+\_\+send}\hypertarget{a00027_aafbb74832f69a915927b9bf252bd971d}{}\label{a00027_aafbb74832f69a915927b9bf252bd971d}
+
+
+Array of resizeable outgoing buffers used for data transfer. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!lev\+\_\+comm@{lev\+\_\+comm}}
+\index{lev\+\_\+comm@{lev\+\_\+comm}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{lev\+\_\+comm}{lev_comm}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$M\+P\+I\+\_\+\+Comm$>$ Mpi\+Manager\+::lev\+\_\+comm}\hypertarget{a00027_a623b5c38f87eba72fea8a2c72cf4f6ee}{}\label{a00027_a623b5c38f87eba72fea8a2c72cf4f6ee}
+\index{Mpi\+Manager@{Mpi\+Manager}!logout@{logout}}
+\index{logout@{logout}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{logout}{logout}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::ofstream$\ast$ Mpi\+Manager\+::logout}\hypertarget{a00027_a9a0dd93f57d78f568048197c95311832}{}\label{a00027_a9a0dd93f57d78f568048197c95311832}
+
+
+Logfile handle. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!marker\+Comm\+Marker\+Side@{marker\+Comm\+Marker\+Side}}
+\index{marker\+Comm\+Marker\+Side@{marker\+Comm\+Marker\+Side}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{marker\+Comm\+Marker\+Side}{markerCommMarkerSide}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<${\bf marker\+Comm\+Marker\+Side\+Class}$>$ $>$ Mpi\+Manager\+::marker\+Comm\+Marker\+Side}\hypertarget{a00027_a38923f0531547c074a1bb897b3fe2305}{}\label{a00027_a38923f0531547c074a1bb897b3fe2305}
+
+
+Marker-\/side marker-\/owner comm. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!marker\+Comm\+Owner\+Side@{marker\+Comm\+Owner\+Side}}
+\index{marker\+Comm\+Owner\+Side@{marker\+Comm\+Owner\+Side}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{marker\+Comm\+Owner\+Side}{markerCommOwnerSide}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<${\bf marker\+Comm\+Owner\+Side\+Class}$>$ $>$ Mpi\+Manager\+::marker\+Comm\+Owner\+Side}\hypertarget{a00027_a05808d5bb2e8831a335b842c237f0a84}{}\label{a00027_a05808d5bb2e8831a335b842c237f0a84}
+
+
+Owner-\/side marker-\/owner comm. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!me@{me}}
+\index{me@{me}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{me}{me}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Mpi\+Manager} $\ast$ Mpi\+Manager\+::me\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}\hypertarget{a00027_a890cd2ec239f8c95358e09dbd84826f8}{}\label{a00027_a890cd2ec239f8c95358e09dbd84826f8}
+
+
+Pointer to self. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!my\+\_\+rank@{my\+\_\+rank}}
+\index{my\+\_\+rank@{my\+\_\+rank}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{my\+\_\+rank}{my_rank}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::my\+\_\+rank}\hypertarget{a00027_a8329212abc23e5fa3e32e961b7823b5b}{}\label{a00027_a8329212abc23e5fa3e32e961b7823b5b}
+
+
+Rank number. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!neighbour\+\_\+coords@{neighbour\+\_\+coords}}
+\index{neighbour\+\_\+coords@{neighbour\+\_\+coords}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{neighbour\+\_\+coords}{neighbour_coords}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::neighbour\+\_\+coords\mbox{[}{\bf L\+\_\+\+D\+I\+MS}\mbox{]}\mbox{[}{\bf L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}}\hypertarget{a00027_a5a7268347fcab916adc61bee47e9f626}{}\label{a00027_a5a7268347fcab916adc61bee47e9f626}
+
+
+Coordinates in M\+PI topology of neighbour ranks. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!neighbour\+\_\+rank@{neighbour\+\_\+rank}}
+\index{neighbour\+\_\+rank@{neighbour\+\_\+rank}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{neighbour\+\_\+rank}{neighbour_rank}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::neighbour\+\_\+rank\mbox{[}{\bf L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}}\hypertarget{a00027_af2891954ff504c12ec6d5f845e906f28}{}\label{a00027_af2891954ff504c12ec6d5f845e906f28}
+
+
+Neighbour rank number for each direction in Cartesian topology. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!neighbour\+\_\+vectors@{neighbour\+\_\+vectors}}
+\index{neighbour\+\_\+vectors@{neighbour\+\_\+vectors}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{neighbour\+\_\+vectors}{neighbour_vectors}}]{\setlength{\rightskip}{0pt plus 5cm}const int Mpi\+Manager\+::neighbour\+\_\+vectors\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00027_a0c5f58ce12a1a8002cb124bf61e80d09}{}\label{a00027_a0c5f58ce12a1a8002cb124bf61e80d09}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+= 
+\{
+    \{ 1, -1, 1, -1, 0, 0, -1, 1, 0, 0, 1, -1, 1, -1, 0, 0, -1, 1, -1, 1, -1, 1, 0, 0, 1, -1 \},
+    \{ 0, 0, 1, -1, 1, -1, 1, -1, 0, 0, 0, 0, 1, -1, 1, -1, 1, -1, 0, 0, -1, 1, -1, 1, -1, 1 \},
+    \{ 0, 0, 0, 0, 0, 0, 0, 0, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1 \}
+\}
+\end{DoxyCode}
+
+
+Cartesian unit vectors pointing to each neighbour in Cartesian topology. 
+
+Define 3D such that first 8 mimic the 2D ones. Opposites are simply the next or previous column in the array. M\+S\+VC 2013 does not support initialiser lists tagged onto the constructor although it is valid C++ so I have had to make it static even though it goes against the idea of the singleton design. \index{Mpi\+Manager@{Mpi\+Manager}!num\+\_\+ranks@{num\+\_\+ranks}}
+\index{num\+\_\+ranks@{num\+\_\+ranks}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{num\+\_\+ranks}{num_ranks}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::num\+\_\+ranks}\hypertarget{a00027_af5156a5e4519f43230b6b84792464e48}{}\label{a00027_af5156a5e4519f43230b6b84792464e48}
+
+
+Total number of ranks in M\+PI Cartesian topology. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!rank\+\_\+coords@{rank\+\_\+coords}}
+\index{rank\+\_\+coords@{rank\+\_\+coords}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{rank\+\_\+coords}{rank_coords}}]{\setlength{\rightskip}{0pt plus 5cm}int Mpi\+Manager\+::rank\+\_\+coords\mbox{[}{\bf L\+\_\+\+D\+I\+MS}\mbox{]}}\hypertarget{a00027_a54a3ad1d90d1508ebc82f81655d917f8}{}\label{a00027_a54a3ad1d90d1508ebc82f81655d917f8}
+
+
+Coordinates in M\+PI Cartesian topology. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!rank\+\_\+core\+\_\+edge@{rank\+\_\+core\+\_\+edge}}
+\index{rank\+\_\+core\+\_\+edge@{rank\+\_\+core\+\_\+edge}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{rank\+\_\+core\+\_\+edge}{rank_core_edge}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$ std\+::vector$<$double$>$ $>$ Mpi\+Manager\+::rank\+\_\+core\+\_\+edge}\hypertarget{a00027_a0211cd784c9ed1514d5968599e794313}{}\label{a00027_a0211cd784c9ed1514d5968599e794313}
+
+
+Absolute positions of edges of the core region represented on this rank. 
+
+Excludes outer overlapping layer (recv layer). Rows are x,y,z start and end pairs and columns are rank number. Access the rows using the e\+Cart\+Min\+Max enumeration. \index{Mpi\+Manager@{Mpi\+Manager}!rank\+Grids@{rank\+Grids}}
+\index{rank\+Grids@{rank\+Grids}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{rank\+Grids}{rankGrids}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Mpi\+Manager\+::rank\+Grids}\hypertarget{a00027_aafb1ccf9202d0f1b7f6b8cd6e2286d42}{}\label{a00027_aafb1ccf9202d0f1b7f6b8cd6e2286d42}
+
+
+Vector of size num\+\_\+ranks which indicates how many sub-\/grids each rank has access to. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!recv\+\_\+layer\+\_\+pos@{recv\+\_\+layer\+\_\+pos}}
+\index{recv\+\_\+layer\+\_\+pos@{recv\+\_\+layer\+\_\+pos}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{recv\+\_\+layer\+\_\+pos}{recv_layer_pos}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf layer\+\_\+edges} Mpi\+Manager\+::recv\+\_\+layer\+\_\+pos}\hypertarget{a00027_ad1ff57a97ec56efc1690dd3a5a52fd64}{}\label{a00027_ad1ff57a97ec56efc1690dd3a5a52fd64}
+
+
+Structure containing receiver layer edge positions. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!recv\+\_\+stat@{recv\+\_\+stat}}
+\index{recv\+\_\+stat@{recv\+\_\+stat}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{recv\+\_\+stat}{recv_stat}}]{\setlength{\rightskip}{0pt plus 5cm}M\+P\+I\+\_\+\+Status Mpi\+Manager\+::recv\+\_\+stat}\hypertarget{a00027_a257bc27e8099f1cbf5ac70b80d8eadaa}{}\label{a00027_a257bc27e8099f1cbf5ac70b80d8eadaa}
+
+
+Status structure for Receive return information. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!send\+\_\+requests@{send\+\_\+requests}}
+\index{send\+\_\+requests@{send\+\_\+requests}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{send\+\_\+requests}{send_requests}}]{\setlength{\rightskip}{0pt plus 5cm}M\+P\+I\+\_\+\+Request Mpi\+Manager\+::send\+\_\+requests\mbox{[}{\bf L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}}\hypertarget{a00027_ae4ba6735840e949dff5cd63ab1695ff0}{}\label{a00027_ae4ba6735840e949dff5cd63ab1695ff0}
+
+
+Array of request structures for handles to posted I\+Sends. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!send\+\_\+stat@{send\+\_\+stat}}
+\index{send\+\_\+stat@{send\+\_\+stat}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{send\+\_\+stat}{send_stat}}]{\setlength{\rightskip}{0pt plus 5cm}M\+P\+I\+\_\+\+Status Mpi\+Manager\+::send\+\_\+stat\mbox{[}{\bf L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}\mbox{]}}\hypertarget{a00027_a3ccb49ceda719f0c6bb90593a880a730}{}\label{a00027_a3ccb49ceda719f0c6bb90593a880a730}
+
+
+Array of statuses for each I\+Send. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!sender\+\_\+layer\+\_\+pos@{sender\+\_\+layer\+\_\+pos}}
+\index{sender\+\_\+layer\+\_\+pos@{sender\+\_\+layer\+\_\+pos}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{sender\+\_\+layer\+\_\+pos}{sender_layer_pos}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf layer\+\_\+edges} Mpi\+Manager\+::sender\+\_\+layer\+\_\+pos}\hypertarget{a00027_a0cb9f8f024ec0a186374995fb203ea1e}{}\label{a00027_a0cb9f8f024ec0a186374995fb203ea1e}
+
+
+Structure containing sender layer edge positions. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!sub\+Grid\+\_\+comm@{sub\+Grid\+\_\+comm}}
+\index{sub\+Grid\+\_\+comm@{sub\+Grid\+\_\+comm}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{sub\+Grid\+\_\+comm}{subGrid_comm}}]{\setlength{\rightskip}{0pt plus 5cm}M\+P\+I\+\_\+\+Comm Mpi\+Manager\+::sub\+Grid\+\_\+comm\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS} $\ast${\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}}\hypertarget{a00027_a0926101699de914f6be018885bea25b1}{}\label{a00027_a0926101699de914f6be018885bea25b1}
+
+
+Communicators for sub-\/grid / region combinations. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!support\+Comm\+Marker\+Side@{support\+Comm\+Marker\+Side}}
+\index{support\+Comm\+Marker\+Side@{support\+Comm\+Marker\+Side}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{support\+Comm\+Marker\+Side}{supportCommMarkerSide}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<${\bf support\+Comm\+Marker\+Side\+Class}$>$ $>$ Mpi\+Manager\+::support\+Comm\+Marker\+Side}\hypertarget{a00027_a8cd3acd11daaba38eb387ec059285d7f}{}\label{a00027_a8cd3acd11daaba38eb387ec059285d7f}
+
+
+Marker-\/side marker-\/support comm. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!support\+Comm\+Support\+Side@{support\+Comm\+Support\+Side}}
+\index{support\+Comm\+Support\+Side@{support\+Comm\+Support\+Side}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{support\+Comm\+Support\+Side}{supportCommSupportSide}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<${\bf support\+Comm\+Support\+Side\+Class}$>$ $>$ Mpi\+Manager\+::support\+Comm\+Support\+Side}\hypertarget{a00027_a50b0a2601e330118c742bab40185f340}{}\label{a00027_a50b0a2601e330118c742bab40185f340}
+
+
+Support-\/side marker-\/support comm. 
+
+\index{Mpi\+Manager@{Mpi\+Manager}!world\+\_\+comm@{world\+\_\+comm}}
+\index{world\+\_\+comm@{world\+\_\+comm}!Mpi\+Manager@{Mpi\+Manager}}
+\subsubsection[{\texorpdfstring{world\+\_\+comm}{world_comm}}]{\setlength{\rightskip}{0pt plus 5cm}M\+P\+I\+\_\+\+Comm Mpi\+Manager\+::world\+\_\+comm}\hypertarget{a00027_aec1ed834d1a8fa19f87499fb0d5cd332}{}\label{a00027_aec1ed834d1a8fa19f87499fb0d5cd332}
+
+
+Global M\+PI communicator. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00075}{Mpi\+Manager.\+h}\item 
+\hyperlink{a00070}{Mpi\+\_\+buffer\+\_\+pack.\+cpp}\item 
+\hyperlink{a00071}{Mpi\+\_\+buffer\+\_\+size\+\_\+recv.\+cpp}\item 
+\hyperlink{a00072}{Mpi\+\_\+buffer\+\_\+size\+\_\+send.\+cpp}\item 
+\hyperlink{a00073}{Mpi\+\_\+buffer\+\_\+unpk.\+cpp}\item 
+\hyperlink{a00074}{Mpi\+Manager.\+cpp}\item 
+\hyperlink{a00076}{Mpi\+Manager\+\_\+fem.\+cpp}\item 
+\hyperlink{a00077}{Mpi\+Manager\+\_\+ibm.\+cpp}\end{DoxyCompactItemize}

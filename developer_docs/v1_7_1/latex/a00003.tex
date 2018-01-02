@@ -1,0 +1,223 @@
+\hypertarget{a00003}{}\section{B\+F\+L\+Marker Class Reference}
+\label{a00003}\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+
+
+B\+FL marker.  
+
+
+
+
+{\ttfamily \#include $<$B\+F\+L\+Marker.\+h$>$}
+
+Inheritance diagram for B\+F\+L\+Marker\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{a00003}
+\end{center}
+\end{figure}
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00003_a5d6b8e4b1cfac580b86aa0f3b2f22c24}{B\+F\+L\+Marker} (void)
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\hyperlink{a00003_a10ac169924a35ee14599992290540447}{$\sim$\+B\+F\+L\+Marker} (void)
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\hyperlink{a00003_a77daf584bbaa31d1cf0273b5d58d3423}{B\+F\+L\+Marker} (double x, double y, double z, int marker\+ID, \hyperlink{a00012}{Grid\+Obj} const $\ast$const body\+\_\+owner)
+\begin{DoxyCompactList}\small\item\em Custom constructor with position. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+int \hyperlink{a00022_a70918b0b99b87c47e293072dd8010592}{id}
+\begin{DoxyCompactList}\small\item\em ID of marker within its owning body. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00022_a988d209a817df43124a100fb54b00b70}{position}
+\begin{DoxyCompactList}\small\item\em Position vector of marker location in physical units. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00022_af2b0bab614609f2e9c5bebc1db3f8174}{supp\+\_\+i}
+\begin{DoxyCompactList}\small\item\em X-\/indices of lattice sites in support of this marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00022_a400ae7b896edf2abe0403dde435b0977}{supp\+\_\+j}
+\begin{DoxyCompactList}\small\item\em Y-\/indices of lattice sites in support of this marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00022_ab06b6d2cfb7221579cf32538f0c79b82}{supp\+\_\+k}
+\begin{DoxyCompactList}\small\item\em Z-\/indices of lattice sites in support of this marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00022_acfd08d2837a693e3f7fb4f0c8a4f90cc}{supp\+\_\+x}
+\begin{DoxyCompactList}\small\item\em X-\/position of lattice sites in support of this marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00022_aa3e0ffcbd8c4b3e7833e74a9be13afdd}{supp\+\_\+y}
+\begin{DoxyCompactList}\small\item\em Y-\/position of lattice sites in support of this marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00022_afab596425e2ff2b6399f9c360681e598}{supp\+\_\+z}
+\begin{DoxyCompactList}\small\item\em Z-\/position of lattice sites in support of this marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00022_a183752ab41e56b159570a103c25f2aec}{support\+\_\+rank}
+\begin{DoxyCompactList}\small\item\em Array of indices indicating on which rank the given support point resides. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+double \hyperlink{a00003_a8b12e0b835d2d619a4874e359c030e4d}{forceX} = 0.\+0
+\begin{DoxyCompactList}\small\item\em Instantaneous X-\/direction force on marker. \end{DoxyCompactList}\item 
+double \hyperlink{a00003_af9e5bc05b5c2b0ccfa03a4ca59cd4474}{forceY} = 0.\+0
+\begin{DoxyCompactList}\small\item\em Instantaneous Y-\/direction force on marker. \end{DoxyCompactList}\item 
+double \hyperlink{a00003_a9a32267548147935fdc53e6519fe0770}{forceZ} = 0.\+0
+\begin{DoxyCompactList}\small\item\em Instantaneous Z-\/direction force on marker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00003_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\item 
+class \hyperlink{a00003_a253e046b9808d9a35fda96a16d22edb3}{B\+F\+L\+Body}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+B\+FL marker. 
+
+This class declaration is for a B\+FL Lagrange point. A collection of these points form B\+FL body. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{B\+F\+L\+Marker(void)}{BFLMarker(void)}}]{\setlength{\rightskip}{0pt plus 5cm}B\+F\+L\+Marker\+::\+B\+F\+L\+Marker (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00003_a5d6b8e4b1cfac580b86aa0f3b2f22c24}{}\label{a00003_a5d6b8e4b1cfac580b86aa0f3b2f22c24}
+
+
+Default constructor. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!````~B\+F\+L\+Marker@{$\sim$\+B\+F\+L\+Marker}}
+\index{````~B\+F\+L\+Marker@{$\sim$\+B\+F\+L\+Marker}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{$\sim$\+B\+F\+L\+Marker(void)}{~BFLMarker(void)}}]{\setlength{\rightskip}{0pt plus 5cm}B\+F\+L\+Marker\+::$\sim$\+B\+F\+L\+Marker (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00003_a10ac169924a35ee14599992290540447}{}\label{a00003_a10ac169924a35ee14599992290540447}
+
+
+Default destructor. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{B\+F\+L\+Marker(double x, double y, double z, int marker\+I\+D, Grid\+Obj const $\ast$const body\+\_\+owner)}{BFLMarker(double x, double y, double z, int markerID, GridObj const *const body_owner)}}]{\setlength{\rightskip}{0pt plus 5cm}B\+F\+L\+Marker\+::\+B\+F\+L\+Marker (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z, }
+\item[{int}]{marker\+ID, }
+\item[{{\bf Grid\+Obj} const $\ast$const}]{body\+\_\+owner}
+\end{DoxyParamCaption}
+)}\hypertarget{a00003_a77daf584bbaa31d1cf0273b5d58d3423}{}\label{a00003_a77daf584bbaa31d1cf0273b5d58d3423}
+
+
+Custom constructor with position. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & x-\/position of marker \\
+\hline
+{\em y} & y-\/position of marker \\
+\hline
+{\em z} & z-\/position of marker \\
+\hline
+{\em marker\+ID} & ID of marker within body \\
+\hline
+{\em body\+\_\+owner} & Grid on which primary support is to be found. \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!B\+F\+L\+Body@{B\+F\+L\+Body}}
+\index{B\+F\+L\+Body@{B\+F\+L\+Body}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{B\+F\+L\+Body}{BFLBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf B\+F\+L\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00003_a253e046b9808d9a35fda96a16d22edb3}{}\label{a00003_a253e046b9808d9a35fda96a16d22edb3}
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00003_a8b86bdcdb7c54a536293d8632363e114}{}\label{a00003_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Field Documentation}
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!forceX@{forceX}}
+\index{forceX@{forceX}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{forceX}{forceX}}]{\setlength{\rightskip}{0pt plus 5cm}double B\+F\+L\+Marker\+::forceX = 0.\+0\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00003_a8b12e0b835d2d619a4874e359c030e4d}{}\label{a00003_a8b12e0b835d2d619a4874e359c030e4d}
+
+
+Instantaneous X-\/direction force on marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!forceY@{forceY}}
+\index{forceY@{forceY}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{forceY}{forceY}}]{\setlength{\rightskip}{0pt plus 5cm}double B\+F\+L\+Marker\+::forceY = 0.\+0\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00003_af9e5bc05b5c2b0ccfa03a4ca59cd4474}{}\label{a00003_af9e5bc05b5c2b0ccfa03a4ca59cd4474}
+
+
+Instantaneous Y-\/direction force on marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!forceZ@{forceZ}}
+\index{forceZ@{forceZ}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{forceZ}{forceZ}}]{\setlength{\rightskip}{0pt plus 5cm}double B\+F\+L\+Marker\+::forceZ = 0.\+0\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00003_a9a32267548147935fdc53e6519fe0770}{}\label{a00003_a9a32267548147935fdc53e6519fe0770}
+
+
+Instantaneous Z-\/direction force on marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!id@{id}}
+\index{id@{id}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{id}{id}}]{\setlength{\rightskip}{0pt plus 5cm}int Marker\+::id\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_a70918b0b99b87c47e293072dd8010592}{}\label{a00022_a70918b0b99b87c47e293072dd8010592}
+
+
+ID of marker within its owning body. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!position@{position}}
+\index{position@{position}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{position}{position}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ Marker\+::position\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_a988d209a817df43124a100fb54b00b70}{}\label{a00022_a988d209a817df43124a100fb54b00b70}
+
+
+Position vector of marker location in physical units. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!supp\+\_\+i@{supp\+\_\+i}}
+\index{supp\+\_\+i@{supp\+\_\+i}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{supp\+\_\+i}{supp_i}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Marker\+::supp\+\_\+i\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_af2b0bab614609f2e9c5bebc1db3f8174}{}\label{a00022_af2b0bab614609f2e9c5bebc1db3f8174}
+
+
+X-\/indices of lattice sites in support of this marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!supp\+\_\+j@{supp\+\_\+j}}
+\index{supp\+\_\+j@{supp\+\_\+j}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{supp\+\_\+j}{supp_j}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Marker\+::supp\+\_\+j\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_a400ae7b896edf2abe0403dde435b0977}{}\label{a00022_a400ae7b896edf2abe0403dde435b0977}
+
+
+Y-\/indices of lattice sites in support of this marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!supp\+\_\+k@{supp\+\_\+k}}
+\index{supp\+\_\+k@{supp\+\_\+k}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{supp\+\_\+k}{supp_k}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Marker\+::supp\+\_\+k\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_ab06b6d2cfb7221579cf32538f0c79b82}{}\label{a00022_ab06b6d2cfb7221579cf32538f0c79b82}
+
+
+Z-\/indices of lattice sites in support of this marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!supp\+\_\+x@{supp\+\_\+x}}
+\index{supp\+\_\+x@{supp\+\_\+x}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{supp\+\_\+x}{supp_x}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ Marker\+::supp\+\_\+x\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_acfd08d2837a693e3f7fb4f0c8a4f90cc}{}\label{a00022_acfd08d2837a693e3f7fb4f0c8a4f90cc}
+
+
+X-\/position of lattice sites in support of this marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!supp\+\_\+y@{supp\+\_\+y}}
+\index{supp\+\_\+y@{supp\+\_\+y}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{supp\+\_\+y}{supp_y}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ Marker\+::supp\+\_\+y\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_aa3e0ffcbd8c4b3e7833e74a9be13afdd}{}\label{a00022_aa3e0ffcbd8c4b3e7833e74a9be13afdd}
+
+
+Y-\/position of lattice sites in support of this marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!supp\+\_\+z@{supp\+\_\+z}}
+\index{supp\+\_\+z@{supp\+\_\+z}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{supp\+\_\+z}{supp_z}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ Marker\+::supp\+\_\+z\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_afab596425e2ff2b6399f9c360681e598}{}\label{a00022_afab596425e2ff2b6399f9c360681e598}
+
+
+Z-\/position of lattice sites in support of this marker. 
+
+\index{B\+F\+L\+Marker@{B\+F\+L\+Marker}!support\+\_\+rank@{support\+\_\+rank}}
+\index{support\+\_\+rank@{support\+\_\+rank}!B\+F\+L\+Marker@{B\+F\+L\+Marker}}
+\subsubsection[{\texorpdfstring{support\+\_\+rank}{support_rank}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Marker\+::support\+\_\+rank\hspace{0.3cm}{\ttfamily [inherited]}}\hypertarget{a00022_a183752ab41e56b159570a103c25f2aec}{}\label{a00022_a183752ab41e56b159570a103c25f2aec}
+
+
+Array of indices indicating on which rank the given support point resides. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00036}{B\+F\+L\+Marker.\+h}\item 
+\hyperlink{a00035}{B\+F\+L\+Marker.\+cpp}\end{DoxyCompactItemize}

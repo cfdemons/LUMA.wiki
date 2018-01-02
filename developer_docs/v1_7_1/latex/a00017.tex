@@ -1,0 +1,576 @@
+\hypertarget{a00017}{}\section{I\+B\+Body Class Reference}
+\label{a00017}\index{I\+B\+Body@{I\+B\+Body}}
+
+
+Immersed boundary body class.  
+
+
+
+
+{\ttfamily \#include $<$I\+B\+Body.\+h$>$}
+
+Inheritance diagram for I\+B\+Body\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{a00017}
+\end{center}
+\end{figure}
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00017_a5fbec47db22b9d525724f232d1d81037}{I\+B\+Body} (void)
+\begin{DoxyCompactList}\small\item\em Default constructor for immersed boundary body. \end{DoxyCompactList}\item 
+\hyperlink{a00017_afe26e702d31e91f562aecd04a5f5c7f0}{$\sim$\+I\+B\+Body} (void)
+\begin{DoxyCompactList}\small\item\em Default destructor for immersed boundary body. \end{DoxyCompactList}\item 
+\hyperlink{a00017_a9396f2c52b8ae6650d33f692ad6dde20}{I\+B\+Body} (\hyperlink{a00012}{Grid\+Obj} $\ast$g, int body\+ID, \hyperlink{a00029}{P\+Cpts} $\ast$\+\_\+\+P\+Cpts, \hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} move\+Property)
+\begin{DoxyCompactList}\small\item\em Custom constructor to populate body from array of points. \end{DoxyCompactList}\item 
+\hyperlink{a00017_a0bd2067550d3b03d9beb628d8b837c73}{I\+B\+Body} (\hyperlink{a00012}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&centre\+\_\+point, double radius, \hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} move\+Property)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building prefab circle/sphere. \end{DoxyCompactList}\item 
+\hyperlink{a00017_aa7bc3f72153eed8f1c9f8dfc28294722}{I\+B\+Body} (\hyperlink{a00012}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&centre\+\_\+point, std\+::vector$<$ double $>$ \&dimensions, std\+::vector$<$ double $>$ \&angles, \hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} move\+Property)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building square/cuboid. \end{DoxyCompactList}\item 
+\hyperlink{a00017_ae4e1002fa8e46747f22c153cd4f5319e}{I\+B\+Body} (\hyperlink{a00012}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&centre\+\_\+point, double length, double width, std\+::vector$<$ double $>$ \&angles, \hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} move\+Property)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building plate. \end{DoxyCompactList}\item 
+\hyperlink{a00017_a23f5358743c09713b5eb575db0ed1ac0}{I\+B\+Body} (\hyperlink{a00012}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&start\+\_\+position, double length, double height, double depth, std\+::vector$<$ double $>$ \&angles, \hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} move\+Property, int n\+Element, bool clamped, double density, double E)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building prefab filament. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \hyperlink{a00004_adbafaca7e37780a3dd6f5179282233ad}{add\+Marker} (double x, double y, double z, int marker\+ID)
+\begin{DoxyCompactList}\small\item\em Add marker to the body. \end{DoxyCompactList}\item 
+\hyperlink{a00025}{Marker\+Data} $\ast$ \hyperlink{a00004_a530c704d7737af163c9ed06d42a373f0}{get\+Marker\+Data} (double x, double y, double z)
+\begin{DoxyCompactList}\small\item\em Retrieve marker data. \end{DoxyCompactList}\item 
+void \hyperlink{a00004_a77994f7634605ba3fea1bc7661e3ad56}{pass\+To\+Voxel\+Filter} (double x, double y, double z, int marker\+ID, int \&curr\+\_\+mark, std\+::vector$<$ int $>$ \&counter)
+\begin{DoxyCompactList}\small\item\em Downsampling voxel-\/grid filter to take a point and add it to current body. \end{DoxyCompactList}\item 
+void \hyperlink{a00004_a031e52b8e3416bc495eb87438a8ce34c}{delete\+Recv\+Layer\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Delete markers which have been built but exist off rank. \end{DoxyCompactList}\item 
+void \hyperlink{a00004_a23b4b8ba8a90a71322d48c2524cf1152}{delete\+Off\+Rank\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Delete markers which have been built but exist off rank. \end{DoxyCompactList}\item 
+void \hyperlink{a00004_a55d0e9759bcf50fdea300b2fe4520baf}{build\+From\+Cloud} (\hyperlink{a00029}{P\+Cpts} $\ast$\+\_\+\+P\+Cpts)
+\begin{DoxyCompactList}\small\item\em Method to build a body from point cloud data. \end{DoxyCompactList}\item 
+virtual void \hyperlink{a00004_acf064819a56af429c4bc9d2d3f1959fd}{write\+Vtk\+Position} (int tval)
+\begin{DoxyCompactList}\small\item\em V\+TK body writer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \hyperlink{a00017_a58de7cc12e734b646904e81a56b18b4e}{is\+Flexible}
+\begin{DoxyCompactList}\small\item\em Flag to indicate flexibility\+: false == rigid body; true == flexible filament. \end{DoxyCompactList}\item 
+bool \hyperlink{a00017_a9f0773d31ac48e0f5b3174e6040732f9}{is\+Movable}
+\begin{DoxyCompactList}\small\item\em Flag to indicate if body is movable or not. \end{DoxyCompactList}\item 
+double \hyperlink{a00017_a6442ad4c5a893983fd08b284ef2dd171}{dh}
+\begin{DoxyCompactList}\small\item\em Local grid spacing for this body. \end{DoxyCompactList}\item 
+\hyperlink{a00006}{F\+E\+M\+Body} $\ast$ \hyperlink{a00017_a1eb49ac4066508143a0ea5ab1a11389c}{f\+Body}
+\begin{DoxyCompactList}\small\item\em Pointer to F\+EM body object. \end{DoxyCompactList}\item 
+\hyperlink{a00012}{Grid\+Obj} $\ast$ \hyperlink{a00004_a5197f31e50222c32adefb795a93d7156}{\+\_\+\+Owner}
+\begin{DoxyCompactList}\small\item\em Pointer to owning grid. \end{DoxyCompactList}\item 
+int \hyperlink{a00004_a14ab646f9aad2b00bad4fc7a2a6e55fe}{id}
+\begin{DoxyCompactList}\small\item\em Unique ID of the body. \end{DoxyCompactList}\item 
+bool \hyperlink{a00004_a2701bdb00789d26ed72d6138d2e21bcb}{closed\+\_\+surface}
+\begin{DoxyCompactList}\small\item\em Flag to specify whether or not it is a closed surface (i.\+e. last marker should link to first) \end{DoxyCompactList}\item 
+int \hyperlink{a00004_a3236958b5d43377f434a69a6b2ea0b9b}{owning\+Rank}
+\begin{DoxyCompactList}\small\item\em ID of the rank that owns this body (for epsilon and structural calculation) \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00018}{I\+B\+Marker} $>$ \hyperlink{a00004_a4e0ac821f2331ec67793a44e36c855e3}{markers}
+\begin{DoxyCompactList}\small\item\em Array of markers which make up the body. \end{DoxyCompactList}\item 
+int \hyperlink{a00004_a6418ffd7c8c53f8b4bfcb5c7e3613c85}{level}
+\begin{DoxyCompactList}\small\item\em Level on which body exists. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00004_a34d26d3f6e72888757bd35665da19c9c}{valid\+Markers}
+\begin{DoxyCompactList}\small\item\em Vector of indices to valid markers within this body which actually exist on this rank. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{a00017_a7fe551e3f223637d84983cd32ccf8eba}{initialise} (\hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} move\+Property)
+\begin{DoxyCompactList}\small\item\em Initialiser for a general IB body. \end{DoxyCompactList}\item 
+void \hyperlink{a00017_af078c017cecb773f5e57b1785a32ea64}{get\+Valid\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Get the indexes of the valid markers (only relevant for owning ranks in parallel) \end{DoxyCompactList}\item 
+void \hyperlink{a00017_ab4615d0e9f0946eac3b648624b0612be}{sort\+Pt\+Cloud\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Point cloud marker I\+Ds are not built in order -\/ this step is required to sort them. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00017_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\item 
+class \hyperlink{a00017_a54980b051e93ff6b0f02df2ff7fee3a8}{I\+B\+Info}
+\item 
+class \hyperlink{a00017_abd4f7135adbd4886717260a87a68d398}{F\+E\+M\+Body}
+\item 
+class \hyperlink{a00017_a831466b4226dde3791b04756e4cfa6fc}{Mpi\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Immersed boundary body class. 
+
+Class for immersed boundary bodies (inherits from \hyperlink{a00004}{Body} class with IB markers). 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body(void)}{IBBody(void)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_a5fbec47db22b9d525724f232d1d81037}{}\label{a00017_a5fbec47db22b9d525724f232d1d81037}
+
+
+Default constructor for immersed boundary body. 
+
+\index{I\+B\+Body@{I\+B\+Body}!````~I\+B\+Body@{$\sim$\+I\+B\+Body}}
+\index{````~I\+B\+Body@{$\sim$\+I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{$\sim$\+I\+B\+Body(void)}{~IBBody(void)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::$\sim$\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_afe26e702d31e91f562aecd04a5f5c7f0}{}\label{a00017_afe26e702d31e91f562aecd04a5f5c7f0}
+
+
+Default destructor for immersed boundary body. 
+
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body(\+Grid\+Obj $\ast$g, int body\+I\+D, P\+Cpts $\ast$\+\_\+\+P\+Cpts, e\+Moveable\+Type move\+Property)}{IBBody(GridObj *g, int bodyID, PCpts *_PCpts, eMoveableType moveProperty)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{{\bf P\+Cpts} $\ast$}]{\+\_\+\+P\+Cpts, }
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_a9396f2c52b8ae6650d33f692ad6dde20}{}\label{a00017_a9396f2c52b8ae6650d33f692ad6dde20}
+
+
+Custom constructor to populate body from array of points. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & global ID of body in array of bodies \\
+\hline
+{\em \+\_\+\+P\+Cpts} & pointer to point cloud data \\
+\hline
+{\em move\+Property} & determines if body is moveable, flexible or rigid \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&centre\+\_\+point, double radius, e\+Moveable\+Type move\+Property)}{IBBody(GridObj *g, int bodyID, std::vector< double > &centre_point, double radius, eMoveableType moveProperty)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{centre\+\_\+point, }
+\item[{double}]{radius, }
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_a0bd2067550d3b03d9beb628d8b837c73}{}\label{a00017_a0bd2067550d3b03d9beb628d8b837c73}
+
+
+Custom constructor for building prefab circle/sphere. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & global ID of body in array of bodies \\
+\hline
+{\em centre\+\_\+point} & centre of body \\
+\hline
+{\em radius} & radius of body \\
+\hline
+{\em move\+Property} & determines if body is moveable, flexible or rigid \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&centre\+\_\+point, std\+::vector$<$ double $>$ \&dimensions, std\+::vector$<$ double $>$ \&angles, e\+Moveable\+Type move\+Property)}{IBBody(GridObj *g, int bodyID, std::vector< double > &centre_point, std::vector< double > &dimensions, std::vector< double > &angles, eMoveableType moveProperty)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{centre\+\_\+point, }
+\item[{std\+::vector$<$ double $>$ \&}]{dimensions, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles, }
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_aa7bc3f72153eed8f1c9f8dfc28294722}{}\label{a00017_aa7bc3f72153eed8f1c9f8dfc28294722}
+
+
+Custom constructor for building square/cuboid. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & global ID of body in array of bodies \\
+\hline
+{\em centre\+\_\+point} & centre of body \\
+\hline
+{\em dimensions} & dimensions of body \\
+\hline
+{\em angles} & angles of body \\
+\hline
+{\em move\+Property} & determines if body is moveable, flexible or rigid \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&centre\+\_\+point, double length, double width, std\+::vector$<$ double $>$ \&angles, e\+Moveable\+Type move\+Property)}{IBBody(GridObj *g, int bodyID, std::vector< double > &centre_point, double length, double width, std::vector< double > &angles, eMoveableType moveProperty)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{centre\+\_\+point, }
+\item[{double}]{length, }
+\item[{double}]{width, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles, }
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_ae4e1002fa8e46747f22c153cd4f5319e}{}\label{a00017_ae4e1002fa8e46747f22c153cd4f5319e}
+
+
+Custom constructor for building plate. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & global ID of body in array of bodies \\
+\hline
+{\em centre\+\_\+point} & centre of body \\
+\hline
+{\em length} & length of body \\
+\hline
+{\em width} & width of body \\
+\hline
+{\em angles} & angles of body \\
+\hline
+{\em move\+Property} & determines if body is moveable, flexible or rigid \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&start\+\_\+position, double length, double height, double depth, std\+::vector$<$ double $>$ \&angles, e\+Moveable\+Type move\+Property, int n\+Element, bool clamped, double density, double E)}{IBBody(GridObj *g, int bodyID, std::vector< double > &start_position, double length, double height, double depth, std::vector< double > &angles, eMoveableType moveProperty, int nElement, bool clamped, double density, double E)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Body\+::\+I\+B\+Body (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{start\+\_\+position, }
+\item[{double}]{length, }
+\item[{double}]{height, }
+\item[{double}]{depth, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles, }
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property, }
+\item[{int}]{n\+Elements, }
+\item[{bool}]{clamped, }
+\item[{double}]{density, }
+\item[{double}]{E}
+\end{DoxyParamCaption}
+)}\hypertarget{a00017_a23f5358743c09713b5eb575db0ed1ac0}{}\label{a00017_a23f5358743c09713b5eb575db0ed1ac0}
+
+
+Custom constructor for building prefab filament. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & global ID of body in array of bodies \\
+\hline
+{\em start\+\_\+position} & base of filament \\
+\hline
+{\em length} & length of filament \\
+\hline
+{\em height} & height of filament \\
+\hline
+{\em depth} & depth of filament \\
+\hline
+{\em angles} & angle of filament \\
+\hline
+{\em move\+Property} & determines if body is moveable, flexible or rigid \\
+\hline
+{\em n\+Elements} & number of F\+EM elements \\
+\hline
+{\em clamped} & boundary condition for structural solver \\
+\hline
+{\em density} & material density \\
+\hline
+{\em E} & Young\textquotesingle{}s modulus \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Member Function Documentation}
+\index{I\+B\+Body@{I\+B\+Body}!add\+Marker@{add\+Marker}}
+\index{add\+Marker@{add\+Marker}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{add\+Marker(double x, double y, double z, int marker\+I\+D)}{addMarker(double x, double y, double z, int markerID)}}]{\setlength{\rightskip}{0pt plus 5cm}virtual void {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::add\+Marker (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z, }
+\item[{int}]{marker\+ID}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}\hypertarget{a00004_adbafaca7e37780a3dd6f5179282233ad}{}\label{a00004_adbafaca7e37780a3dd6f5179282233ad}
+
+
+Add marker to the body. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & global X-\/position of marker \\
+\hline
+{\em y} & global Y-\/position of marker \\
+\hline
+{\em z} & global Z-\/position of marker \\
+\hline
+{\em marker\+ID} & rank independent ID of marker within body \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!build\+From\+Cloud@{build\+From\+Cloud}}
+\index{build\+From\+Cloud@{build\+From\+Cloud}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{build\+From\+Cloud(\+P\+Cpts $\ast$\+\_\+\+P\+Cpts)}{buildFromCloud(PCpts *_PCpts)}}]{\setlength{\rightskip}{0pt plus 5cm}void {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::build\+From\+Cloud (
+\begin{DoxyParamCaption}
+\item[{{\bf P\+Cpts} $\ast$}]{\+\_\+\+P\+Cpts}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a55d0e9759bcf50fdea300b2fe4520baf}{}\label{a00004_a55d0e9759bcf50fdea300b2fe4520baf}
+
+
+Method to build a body from point cloud data. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \+\_\+\+P\+Cpts} & point cloud data from which to build body \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!delete\+Off\+Rank\+Markers@{delete\+Off\+Rank\+Markers}}
+\index{delete\+Off\+Rank\+Markers@{delete\+Off\+Rank\+Markers}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{delete\+Off\+Rank\+Markers()}{deleteOffRankMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}void {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::delete\+Off\+Rank\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a23b4b8ba8a90a71322d48c2524cf1152}{}\label{a00004_a23b4b8ba8a90a71322d48c2524cf1152}
+
+
+Delete markers which have been built but exist off rank. 
+
+\index{I\+B\+Body@{I\+B\+Body}!delete\+Recv\+Layer\+Markers@{delete\+Recv\+Layer\+Markers}}
+\index{delete\+Recv\+Layer\+Markers@{delete\+Recv\+Layer\+Markers}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{delete\+Recv\+Layer\+Markers()}{deleteRecvLayerMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}void {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::delete\+Recv\+Layer\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a031e52b8e3416bc495eb87438a8ce34c}{}\label{a00004_a031e52b8e3416bc495eb87438a8ce34c}
+
+
+Delete markers which have been built but exist off rank. 
+
+\index{I\+B\+Body@{I\+B\+Body}!get\+Marker\+Data@{get\+Marker\+Data}}
+\index{get\+Marker\+Data@{get\+Marker\+Data}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{get\+Marker\+Data(double x, double y, double z)}{getMarkerData(double x, double y, double z)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Marker\+Data}$\ast$ {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::get\+Marker\+Data (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a530c704d7737af163c9ed06d42a373f0}{}\label{a00004_a530c704d7737af163c9ed06d42a373f0}
+
+
+Retrieve marker data. 
+
+Return marker whose primary support data is nearest the supplied global position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/position nearest to marker to be retrieved \\
+\hline
+{\em y} & Y-\/position nearest to marker to be retrieved \\
+\hline
+{\em z} & Z-\/position nearest to marker to be retrieved \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+marker data structure returned -\/ if no marker found structure is marked as invalid by assigning an ID of -\/1 
+\end{DoxyReturn}
+\index{I\+B\+Body@{I\+B\+Body}!get\+Valid\+Markers@{get\+Valid\+Markers}}
+\index{get\+Valid\+Markers@{get\+Valid\+Markers}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{get\+Valid\+Markers()}{getValidMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}void I\+B\+Body\+::get\+Valid\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00017_af078c017cecb773f5e57b1785a32ea64}{}\label{a00017_af078c017cecb773f5e57b1785a32ea64}
+
+
+Get the indexes of the valid markers (only relevant for owning ranks in parallel) 
+
+\index{I\+B\+Body@{I\+B\+Body}!initialise@{initialise}}
+\index{initialise@{initialise}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{initialise(e\+Moveable\+Type move\+Property)}{initialise(eMoveableType moveProperty)}}]{\setlength{\rightskip}{0pt plus 5cm}void I\+B\+Body\+::initialise (
+\begin{DoxyParamCaption}
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00017_a7fe551e3f223637d84983cd32ccf8eba}{}\label{a00017_a7fe551e3f223637d84983cd32ccf8eba}
+
+
+Initialiser for a general IB body. 
+
+This initialiser performs debugging IO and sets the property flags. It is called immediately after the appropriate constructor by all derived constructors.
+
+
+\begin{DoxyParams}{Parameters}
+{\em move\+Property} & movable body flag passed on by the constructor \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!pass\+To\+Voxel\+Filter@{pass\+To\+Voxel\+Filter}}
+\index{pass\+To\+Voxel\+Filter@{pass\+To\+Voxel\+Filter}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{pass\+To\+Voxel\+Filter(double x, double y, double z, int marker\+I\+D, int \&curr\+\_\+mark, std\+::vector$<$ int $>$ \&counter)}{passToVoxelFilter(double x, double y, double z, int markerID, int &curr_mark, std::vector< int > &counter)}}]{\setlength{\rightskip}{0pt plus 5cm}void {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::pass\+To\+Voxel\+Filter (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z, }
+\item[{int}]{marker\+ID, }
+\item[{int \&}]{curr\+\_\+mark, }
+\item[{std\+::vector$<$ int $>$ \&}]{counter}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a77994f7634605ba3fea1bc7661e3ad56}{}\label{a00004_a77994f7634605ba3fea1bc7661e3ad56}
+
+
+Downsampling voxel-\/grid filter to take a point and add it to current body. 
+
+This method attempts to add a marker to body at the global location but obeys the rules of a 1 marker per cell voxel-\/grid filter to ensure markers are distributed such that their spacing roughly matches the background lattice. It is usually called inside a loop and requires a few extra pieces of information to be tracked throughout.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & desired global X-\/position of new marker \\
+\hline
+{\em y} & desired global Y-\/position of new marker \\
+\hline
+{\em z} & desired global Z-\/position of new marker \\
+\hline
+{\em marker\+ID} & requested rank independent ID of marker within body \\
+\hline
+{\em curr\+\_\+mark} & is a reference to the index of last marker added \\
+\hline
+{\em counter} & is a reference to the total number of markers in the body \\
+\hline
+\end{DoxyParams}
+\index{I\+B\+Body@{I\+B\+Body}!sort\+Pt\+Cloud\+Markers@{sort\+Pt\+Cloud\+Markers}}
+\index{sort\+Pt\+Cloud\+Markers@{sort\+Pt\+Cloud\+Markers}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{sort\+Pt\+Cloud\+Markers()}{sortPtCloudMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}void I\+B\+Body\+::sort\+Pt\+Cloud\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00017_ab4615d0e9f0946eac3b648624b0612be}{}\label{a00017_ab4615d0e9f0946eac3b648624b0612be}
+
+
+Point cloud marker I\+Ds are not built in order -\/ this step is required to sort them. 
+
+\index{I\+B\+Body@{I\+B\+Body}!write\+Vtk\+Position@{write\+Vtk\+Position}}
+\index{write\+Vtk\+Position@{write\+Vtk\+Position}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{write\+Vtk\+Position(int tval)}{writeVtkPosition(int tval)}}]{\setlength{\rightskip}{0pt plus 5cm}virtual void {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::write\+Vtk\+Position (
+\begin{DoxyParamCaption}
+\item[{int}]{tval}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}\hypertarget{a00004_acf064819a56af429c4bc9d2d3f1959fd}{}\label{a00004_acf064819a56af429c4bc9d2d3f1959fd}
+
+
+V\+TK body writer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tval} & time value at which the write out is being performed. \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{I\+B\+Body@{I\+B\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body}{FEMBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf F\+E\+M\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00017_abd4f7135adbd4886717260a87a68d398}{}\label{a00017_abd4f7135adbd4886717260a87a68d398}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Info@{I\+B\+Info}}
+\index{I\+B\+Info@{I\+B\+Info}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Info}{IBInfo}}]{\setlength{\rightskip}{0pt plus 5cm}friend class I\+B\+Info\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00017_a54980b051e93ff6b0f02df2ff7fee3a8}{}\label{a00017_a54980b051e93ff6b0f02df2ff7fee3a8}
+\index{I\+B\+Body@{I\+B\+Body}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager}{MpiManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Mpi\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00017_a831466b4226dde3791b04756e4cfa6fc}{}\label{a00017_a831466b4226dde3791b04756e4cfa6fc}
+\index{I\+B\+Body@{I\+B\+Body}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00017_a8b86bdcdb7c54a536293d8632363e114}{}\label{a00017_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Field Documentation}
+\index{I\+B\+Body@{I\+B\+Body}!\+\_\+\+Owner@{\+\_\+\+Owner}}
+\index{\+\_\+\+Owner@{\+\_\+\+Owner}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{\+\_\+\+Owner}{_Owner}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Grid\+Obj}$\ast$ {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::\+\_\+\+Owner\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a5197f31e50222c32adefb795a93d7156}{}\label{a00004_a5197f31e50222c32adefb795a93d7156}
+
+
+Pointer to owning grid. 
+
+\index{I\+B\+Body@{I\+B\+Body}!closed\+\_\+surface@{closed\+\_\+surface}}
+\index{closed\+\_\+surface@{closed\+\_\+surface}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{closed\+\_\+surface}{closed_surface}}]{\setlength{\rightskip}{0pt plus 5cm}bool {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::closed\+\_\+surface\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a2701bdb00789d26ed72d6138d2e21bcb}{}\label{a00004_a2701bdb00789d26ed72d6138d2e21bcb}
+
+
+Flag to specify whether or not it is a closed surface (i.\+e. last marker should link to first) 
+
+\index{I\+B\+Body@{I\+B\+Body}!dh@{dh}}
+\index{dh@{dh}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{dh}{dh}}]{\setlength{\rightskip}{0pt plus 5cm}double I\+B\+Body\+::dh\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00017_a6442ad4c5a893983fd08b284ef2dd171}{}\label{a00017_a6442ad4c5a893983fd08b284ef2dd171}
+
+
+Local grid spacing for this body. 
+
+\index{I\+B\+Body@{I\+B\+Body}!f\+Body@{f\+Body}}
+\index{f\+Body@{f\+Body}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{f\+Body}{fBody}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf F\+E\+M\+Body}$\ast$ I\+B\+Body\+::f\+Body\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00017_a1eb49ac4066508143a0ea5ab1a11389c}{}\label{a00017_a1eb49ac4066508143a0ea5ab1a11389c}
+
+
+Pointer to F\+EM body object. 
+
+\index{I\+B\+Body@{I\+B\+Body}!id@{id}}
+\index{id@{id}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{id}{id}}]{\setlength{\rightskip}{0pt plus 5cm}int {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::id\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a14ab646f9aad2b00bad4fc7a2a6e55fe}{}\label{a00004_a14ab646f9aad2b00bad4fc7a2a6e55fe}
+
+
+Unique ID of the body. 
+
+\index{I\+B\+Body@{I\+B\+Body}!is\+Flexible@{is\+Flexible}}
+\index{is\+Flexible@{is\+Flexible}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{is\+Flexible}{isFlexible}}]{\setlength{\rightskip}{0pt plus 5cm}bool I\+B\+Body\+::is\+Flexible\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00017_a58de7cc12e734b646904e81a56b18b4e}{}\label{a00017_a58de7cc12e734b646904e81a56b18b4e}
+
+
+Flag to indicate flexibility\+: false == rigid body; true == flexible filament. 
+
+\index{I\+B\+Body@{I\+B\+Body}!is\+Movable@{is\+Movable}}
+\index{is\+Movable@{is\+Movable}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{is\+Movable}{isMovable}}]{\setlength{\rightskip}{0pt plus 5cm}bool I\+B\+Body\+::is\+Movable\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{a00017_a9f0773d31ac48e0f5b3174e6040732f9}{}\label{a00017_a9f0773d31ac48e0f5b3174e6040732f9}
+
+
+Flag to indicate if body is movable or not. 
+
+\index{I\+B\+Body@{I\+B\+Body}!level@{level}}
+\index{level@{level}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{level}{level}}]{\setlength{\rightskip}{0pt plus 5cm}int {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::level\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a6418ffd7c8c53f8b4bfcb5c7e3613c85}{}\label{a00004_a6418ffd7c8c53f8b4bfcb5c7e3613c85}
+
+
+Level on which body exists. 
+
+\index{I\+B\+Body@{I\+B\+Body}!markers@{markers}}
+\index{markers@{markers}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{markers}{markers}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf I\+B\+Marker} $>$ {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::markers\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a4e0ac821f2331ec67793a44e36c855e3}{}\label{a00004_a4e0ac821f2331ec67793a44e36c855e3}
+
+
+Array of markers which make up the body. 
+
+\index{I\+B\+Body@{I\+B\+Body}!owning\+Rank@{owning\+Rank}}
+\index{owning\+Rank@{owning\+Rank}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{owning\+Rank}{owningRank}}]{\setlength{\rightskip}{0pt plus 5cm}int {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::owning\+Rank\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a3236958b5d43377f434a69a6b2ea0b9b}{}\label{a00004_a3236958b5d43377f434a69a6b2ea0b9b}
+
+
+ID of the rank that owns this body (for epsilon and structural calculation) 
+
+\index{I\+B\+Body@{I\+B\+Body}!valid\+Markers@{valid\+Markers}}
+\index{valid\+Markers@{valid\+Markers}!I\+B\+Body@{I\+B\+Body}}
+\subsubsection[{\texorpdfstring{valid\+Markers}{validMarkers}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ {\bf Body}$<$ {\bf I\+B\+Marker}  $>$\+::valid\+Markers\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}\hypertarget{a00004_a34d26d3f6e72888757bd35665da19c9c}{}\label{a00004_a34d26d3f6e72888757bd35665da19c9c}
+
+
+Vector of indices to valid markers within this body which actually exist on this rank. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00060}{I\+B\+Body.\+h}\item 
+\hyperlink{a00059}{I\+B\+Body.\+cpp}\end{DoxyCompactItemize}

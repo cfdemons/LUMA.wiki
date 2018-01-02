@@ -1,0 +1,128 @@
+\hypertarget{a00024}{}\section{marker\+Comm\+Owner\+Side\+Class Class Reference}
+\label{a00024}\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+
+
+Owner-\/side comm class for marker-\/owner communications.  
+
+
+
+
+{\ttfamily \#include $<$I\+B\+Info.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00024_a0c7c68dde71f69da1b85d0f9602e71cb}{marker\+Comm\+Owner\+Side\+Class} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for owner-\/side marker-\/owner comm class. \end{DoxyCompactList}\item 
+\hyperlink{a00024_a7fb1cb85c89429d6c38527dec6f70df3}{marker\+Comm\+Owner\+Side\+Class} (int rank, int body, int marker)
+\begin{DoxyCompactList}\small\item\em Custom constructor for owner-\/side marker-\/owner comm class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \hyperlink{a00024_ac994b193c86ae5b27280e830b88267c2}{rank\+Comm}
+\begin{DoxyCompactList}\small\item\em Rank to be communicating with. \end{DoxyCompactList}\item 
+int \hyperlink{a00024_a8e7a75b17a2b8068f18bbb758a84ceec}{body\+ID}
+\begin{DoxyCompactList}\small\item\em Global body ID for communicating. \end{DoxyCompactList}\item 
+int \hyperlink{a00024_af429802ad2a012a1b3b492556e62336a}{marker\+ID}
+\begin{DoxyCompactList}\small\item\em \hyperlink{a00022}{Marker} ID for communicating. \end{DoxyCompactList}\item 
+int \hyperlink{a00024_a4b80de6577afcde5a98f913ec9e513e7}{n\+Support\+Sites}
+\begin{DoxyCompactList}\small\item\em Number of support sites that need to be communicated. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00024_a831466b4226dde3791b04756e4cfa6fc}{Mpi\+Manager}
+\item 
+class \hyperlink{a00024_a5d93aa5aec680a2b395a71266fe4ac92}{I\+B\+Body}
+\item 
+class \hyperlink{a00024_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Owner-\/side comm class for marker-\/owner communications. 
+
+Class for arranging marker-\/owner M\+PI communication. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{marker\+Comm\+Owner\+Side\+Class()}{markerCommOwnerSideClass()}}]{\setlength{\rightskip}{0pt plus 5cm}marker\+Comm\+Owner\+Side\+Class\+::marker\+Comm\+Owner\+Side\+Class (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00024_a0c7c68dde71f69da1b85d0f9602e71cb}{}\label{a00024_a0c7c68dde71f69da1b85d0f9602e71cb}
+
+
+Default constructor for owner-\/side marker-\/owner comm class. 
+
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{marker\+Comm\+Owner\+Side\+Class(int rank, int body, int marker)}{markerCommOwnerSideClass(int rank, int body, int marker)}}]{\setlength{\rightskip}{0pt plus 5cm}marker\+Comm\+Owner\+Side\+Class\+::marker\+Comm\+Owner\+Side\+Class (
+\begin{DoxyParamCaption}
+\item[{int}]{rank, }
+\item[{int}]{body, }
+\item[{int}]{marker}
+\end{DoxyParamCaption}
+)}\hypertarget{a00024_a7fb1cb85c89429d6c38527dec6f70df3}{}\label{a00024_a7fb1cb85c89429d6c38527dec6f70df3}
+
+
+Custom constructor for owner-\/side marker-\/owner comm class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rank} & rank to communicate with \\
+\hline
+{\em body} & global body ID \\
+\hline
+{\em marker} & marker ID within body \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{I\+B\+Body}{IBBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf I\+B\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00024_a5d93aa5aec680a2b395a71266fe4ac92}{}\label{a00024_a5d93aa5aec680a2b395a71266fe4ac92}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager}{MpiManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Mpi\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00024_a831466b4226dde3791b04756e4cfa6fc}{}\label{a00024_a831466b4226dde3791b04756e4cfa6fc}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00024_a8b86bdcdb7c54a536293d8632363e114}{}\label{a00024_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Field Documentation}
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!body\+ID@{body\+ID}}
+\index{body\+ID@{body\+ID}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{body\+ID}{bodyID}}]{\setlength{\rightskip}{0pt plus 5cm}int marker\+Comm\+Owner\+Side\+Class\+::body\+ID\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00024_a8e7a75b17a2b8068f18bbb758a84ceec}{}\label{a00024_a8e7a75b17a2b8068f18bbb758a84ceec}
+
+
+Global body ID for communicating. 
+
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!marker\+ID@{marker\+ID}}
+\index{marker\+ID@{marker\+ID}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{marker\+ID}{markerID}}]{\setlength{\rightskip}{0pt plus 5cm}int marker\+Comm\+Owner\+Side\+Class\+::marker\+ID\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00024_af429802ad2a012a1b3b492556e62336a}{}\label{a00024_af429802ad2a012a1b3b492556e62336a}
+
+
+\hyperlink{a00022}{Marker} ID for communicating. 
+
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!n\+Support\+Sites@{n\+Support\+Sites}}
+\index{n\+Support\+Sites@{n\+Support\+Sites}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{n\+Support\+Sites}{nSupportSites}}]{\setlength{\rightskip}{0pt plus 5cm}int marker\+Comm\+Owner\+Side\+Class\+::n\+Support\+Sites\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00024_a4b80de6577afcde5a98f913ec9e513e7}{}\label{a00024_a4b80de6577afcde5a98f913ec9e513e7}
+
+
+Number of support sites that need to be communicated. 
+
+\index{marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}!rank\+Comm@{rank\+Comm}}
+\index{rank\+Comm@{rank\+Comm}!marker\+Comm\+Owner\+Side\+Class@{marker\+Comm\+Owner\+Side\+Class}}
+\subsubsection[{\texorpdfstring{rank\+Comm}{rankComm}}]{\setlength{\rightskip}{0pt plus 5cm}int marker\+Comm\+Owner\+Side\+Class\+::rank\+Comm\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00024_ac994b193c86ae5b27280e830b88267c2}{}\label{a00024_ac994b193c86ae5b27280e830b88267c2}
+
+
+Rank to be communicating with. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00062}{I\+B\+Info.\+h}\item 
+\hyperlink{a00061}{I\+B\+Info.\+cpp}\end{DoxyCompactItemize}

@@ -1,0 +1,583 @@
+\hypertarget{a00006}{}\section{F\+E\+M\+Body Class Reference}
+\label{a00006}\index{F\+E\+M\+Body@{F\+E\+M\+Body}}
+
+
+Finite element body.  
+
+
+
+
+{\ttfamily \#include $<$F\+E\+M\+Body.\+h$>$}
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00018}{I\+B\+M\+Parent\+Elements}
+\begin{DoxyCompactList}\small\item\em Nested parent element class for each I\+BM node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00006_a3952b0211daad4edad6272d82b530363}{F\+E\+M\+Body} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for F\+EM body. \end{DoxyCompactList}\item 
+\hyperlink{a00006_a92e613e2da49456e9ccdb8af66846897}{$\sim$\+F\+E\+M\+Body} ()
+\begin{DoxyCompactList}\small\item\em Default destructor for F\+EM body. \end{DoxyCompactList}\item 
+\hyperlink{a00006_a9045f5a24b02bc12ba8a67735b4e7fe0}{F\+E\+M\+Body} (\hyperlink{a00016}{I\+B\+Body} $\ast$i\+Body, std\+::vector$<$ double $>$ \&start\+\_\+position, double length, double height, double depth, std\+::vector$<$ double $>$ \&angles, int n\+Elements, bool clamped, double density, double E)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building F\+EM body from inputs. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a1c3fe407776993eef9a8d80f9897d8ea}{dynamic\+F\+EM} ()
+\begin{DoxyCompactList}\small\item\em Main outer routine for F\+EM solver. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_ad98d8ec0ec92610c6076a5131751f981}{newton\+Raphson\+Iterator} ()
+\begin{DoxyCompactList}\small\item\em Newton-\/\+Raphson routine for solving non-\/linear F\+EM. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a7fbcc8dd0042396dae466ac67aac0d10}{update\+Velocity\+And\+Acceleration} ()
+\begin{DoxyCompactList}\small\item\em Newmark-\/\+Beta scheme for getting F\+EM velocities and accelerations. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_ae1421f0ce1c167d0dac60f526fd2cc36}{construct\+R\+Vector} ()
+\begin{DoxyCompactList}\small\item\em Construct load vector. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a5f00f24676d8b4fc5ebf0ecec4d4c133}{construct\+Mass\+Mat} ()
+\begin{DoxyCompactList}\small\item\em Construct mass matrix. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a18f28e085983e7b6df3addf9a50c0f7a}{construct\+Stiff\+Mat} ()
+\begin{DoxyCompactList}\small\item\em Construct linear stiffness matrix. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_abdf97fa21cbf0e35494b3f01de891fbb}{construct\+F\+Vector} ()
+\begin{DoxyCompactList}\small\item\em Construct internal force vector. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a72d5c4cf1be5a32f3e5e3a063e403376}{construct\+N\+L\+Stiff\+Mat} ()
+\begin{DoxyCompactList}\small\item\em Construct nonlinear stiffness matrix. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a79e935e41b5c5265fe2e882bde5873bd}{update\+F\+E\+M\+Nodes} ()
+\begin{DoxyCompactList}\small\item\em Update the new F\+EM node data using the displacements. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a94383395017ea882c2846a64c903c006}{update\+I\+B\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Update the new I\+B\+Maker data using the F\+EM data. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_ade308bf3afe09d3e930e76643f7d3bf2}{shape\+Functions} (std\+::vector$<$ double $>$ \&vec, double zeta, double length)
+\begin{DoxyCompactList}\small\item\em Get shape functions given natural value. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_ae3ac00605924fde784c268a4d9c0073a}{bc\+F\+EM} (std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&M\+\_\+hat, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&K\+\_\+hat, std\+::vector$<$ double $>$ \&Rm\+F\+\_\+hat)
+\begin{DoxyCompactList}\small\item\em Apply B\+Cs by removing elements in global matrices. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_a9c313d682fb12382d873badd8d8ce118}{set\+Newmark} (std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&M\+\_\+hat, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&K\+\_\+hat, std\+::vector$<$ double $>$ \&Rm\+F\+\_\+hat)
+\begin{DoxyCompactList}\small\item\em First step in Newmark-\/\+Beta time integration. \end{DoxyCompactList}\item 
+double \hyperlink{a00006_a1ec09929655f2a2f186e93d4fea15927}{check\+N\+R\+Convergence} ()
+\begin{DoxyCompactList}\small\item\em Check convergence of the Newton-\/\+Raphson scheme. \end{DoxyCompactList}\item 
+void \hyperlink{a00006_acd8d34ac6ea2bbd51935edd30abf148d}{compute\+Node\+Mapping} (int n\+I\+B\+M\+Nodes, int n\+F\+E\+M\+Nodes)
+\begin{DoxyCompactList}\small\item\em Compute the mapping parameters for F\+E\+M-\/\+I\+BM nodes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00016}{I\+B\+Body} $\ast$ \hyperlink{a00006_ada7994ca9b80e437daf93912a7d0e925}{i\+Body\+Ptr}
+\begin{DoxyCompactList}\small\item\em Pointer to owning i\+Body. \end{DoxyCompactList}\item 
+int \hyperlink{a00006_a6b95b189a5a5afe9303fe0df1f11718e}{D\+O\+Fs\+Per\+Node}
+\begin{DoxyCompactList}\small\item\em D\+O\+Fs per node. \end{DoxyCompactList}\item 
+int \hyperlink{a00006_a63f2040f407401150d153a39f1e34446}{D\+O\+Fs\+Per\+Element}
+\begin{DoxyCompactList}\small\item\em D\+O\+Fs per element. \end{DoxyCompactList}\item 
+int \hyperlink{a00006_adc9d3b23a4db9e81a55a460cc252d297}{system\+D\+O\+Fs}
+\begin{DoxyCompactList}\small\item\em D\+O\+Fs for whole system. \end{DoxyCompactList}\item 
+int \hyperlink{a00006_abd6df721bc932038bdab7329a844175b}{B\+C\+\_\+\+D\+O\+Fs}
+\begin{DoxyCompactList}\small\item\em Number of D\+O\+Fs removed when applying B\+Cs. \end{DoxyCompactList}\item 
+int \hyperlink{a00006_a2d96a33c17c9fb287c8c1288901c6cc9}{it}
+\begin{DoxyCompactList}\small\item\em Number of iterations for Newton-\/\+Raphson solver. \end{DoxyCompactList}\item 
+double \hyperlink{a00006_aae55a0fec4d00a1b11ac0acd7dc7bf9b}{res}
+\begin{DoxyCompactList}\small\item\em Residual Newton-\/\+Raphson solver reached. \end{DoxyCompactList}\item 
+double \hyperlink{a00006_a4315f73d5d0a1846f203572fd716cf9f}{timeav\+\_\+\+F\+E\+M\+Iterations}
+\begin{DoxyCompactList}\small\item\em Number of iterations for Newton-\/\+Raphson solver (time-\/averaged) \end{DoxyCompactList}\item 
+double \hyperlink{a00006_a5fe5e0d9ebe7ee0f0b5afa917507b07a}{timeav\+\_\+\+F\+E\+M\+Residual}
+\begin{DoxyCompactList}\small\item\em Residual Newton-\/\+Raphson solver reached (time-\/averaged) \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00009}{F\+E\+M\+Node} $>$ \hyperlink{a00006_a0de977f9df6a72176c1f173d4c00eb66}{nodes}
+\begin{DoxyCompactList}\small\item\em Vector of F\+EM nodes. \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00008}{F\+E\+M\+Element} $>$ \hyperlink{a00006_a617dd6fcea6ba52085315428b91abe3e}{elements}
+\begin{DoxyCompactList}\small\item\em Vector of F\+EM elements. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00006_af4301e5d5ce38854c7041837690aa135}{M}
+\begin{DoxyCompactList}\small\item\em Mass matrix. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00006_a4cd1e6ba751e270408c5fd3276e83e26}{K\+\_\+L}
+\begin{DoxyCompactList}\small\item\em Linear stiffness matrix. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00006_a1b66600616d77342094bd26476896586}{K\+\_\+\+NL}
+\begin{DoxyCompactList}\small\item\em Non-\/linear stiffness matrix. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a48d8fe2d7fd16e7523c9b79349f4d64f}{R}
+\begin{DoxyCompactList}\small\item\em Load vector. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_ae792d6fdea31bfaed2ed547f6ec8b1b1}{F}
+\begin{DoxyCompactList}\small\item\em Vector of internal forces. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a943781141b14a760be92100cd240a7fd}{U}
+\begin{DoxyCompactList}\small\item\em Vector of displacements. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a94210de6da084761eba4c5076559ba5a}{U\+\_\+n}
+\begin{DoxyCompactList}\small\item\em Vector of displacements at start of current time step. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a5955f83bc9cba495df4785d6c72fb35e}{delU}
+\begin{DoxyCompactList}\small\item\em Vector of incremental displacements. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a00146fd98845b7e85c986fcbf4aae072}{Udot}
+\begin{DoxyCompactList}\small\item\em Vector velocities. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a73f91c0429a1d66490f50219f05ed9be}{Udot\+\_\+n}
+\begin{DoxyCompactList}\small\item\em Vector velocities at start of current time step. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a85538e7b23c26808a0e9755c2d8f6fcf}{Udotdot}
+\begin{DoxyCompactList}\small\item\em Vector of accelerations. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00006_a6998b764093ba388d9504c785a73ed23}{Udotdot\+\_\+n}
+\begin{DoxyCompactList}\small\item\em Vector of accelerations at start of current time step. \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00018}{I\+B\+M\+Parent\+Elements} $>$ \hyperlink{a00006_a6e57cc3d5343b25fa0da8a930f86bcf7}{I\+B\+Node\+Parents}
+\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00006_a5d93aa5aec680a2b395a71266fe4ac92}{I\+B\+Body}
+\item 
+class \hyperlink{a00006_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Finite element body. 
+
+Class for the finite elements body which is contained within the \hyperlink{a00016}{I\+B\+Body}. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body()}{FEMBody()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Body\+::\+F\+E\+M\+Body (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a3952b0211daad4edad6272d82b530363}{}\label{a00006_a3952b0211daad4edad6272d82b530363}
+
+
+Default constructor for F\+EM body. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!````~F\+E\+M\+Body@{$\sim$\+F\+E\+M\+Body}}
+\index{````~F\+E\+M\+Body@{$\sim$\+F\+E\+M\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{$\sim$\+F\+E\+M\+Body()}{~FEMBody()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Body\+::$\sim$\+F\+E\+M\+Body (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a92e613e2da49456e9ccdb8af66846897}{}\label{a00006_a92e613e2da49456e9ccdb8af66846897}
+
+
+Default destructor for F\+EM body. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body(\+I\+B\+Body $\ast$i\+Body, std\+::vector$<$ double $>$ \&start\+\_\+position, double length, double height, double depth, std\+::vector$<$ double $>$ \&angles, int n\+Elements, bool clamped, double density, double E)}{FEMBody(IBBody *iBody, std::vector< double > &start_position, double length, double height, double depth, std::vector< double > &angles, int nElements, bool clamped, double density, double E)}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Body\+::\+F\+E\+M\+Body (
+\begin{DoxyParamCaption}
+\item[{{\bf I\+B\+Body} $\ast$}]{i\+Body, }
+\item[{std\+::vector$<$ double $>$ \&}]{start\+\_\+position, }
+\item[{double}]{length, }
+\item[{double}]{height, }
+\item[{double}]{depth, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles, }
+\item[{int}]{n\+Elements, }
+\item[{bool}]{clamped, }
+\item[{double}]{density, }
+\item[{double}]{E}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a9045f5a24b02bc12ba8a67735b4e7fe0}{}\label{a00006_a9045f5a24b02bc12ba8a67735b4e7fe0}
+
+
+Custom constructor for building F\+EM body from inputs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i\+Body} & pointer to owning \hyperlink{a00016}{I\+B\+Body} \\
+\hline
+{\em start\+\_\+position} & start position of \hyperlink{a00006}{F\+E\+M\+Body} \\
+\hline
+{\em length} & length of \hyperlink{a00006}{F\+E\+M\+Body} \\
+\hline
+{\em height} & height of \hyperlink{a00006}{F\+E\+M\+Body} \\
+\hline
+{\em depth} & depth of \hyperlink{a00006}{F\+E\+M\+Body} (set to dh in 2D cases) \\
+\hline
+{\em angles} & angles of \hyperlink{a00006}{F\+E\+M\+Body} \\
+\hline
+{\em n\+Elements} & number of elements in \hyperlink{a00006}{F\+E\+M\+Body} \\
+\hline
+{\em clamped} & boundary condition \\
+\hline
+{\em density} & material density \\
+\hline
+{\em E} & Young\textquotesingle{}s Modulus \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Member Function Documentation}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!bc\+F\+EM@{bc\+F\+EM}}
+\index{bc\+F\+EM@{bc\+F\+EM}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{bc\+F\+E\+M(std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&\+M\+\_\+hat, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&\+K\+\_\+hat, std\+::vector$<$ double $>$ \&\+Rm\+F\+\_\+hat)}{bcFEM(std::vector< std::vector< double >> &M_hat, std::vector< std::vector< double >> &K_hat, std::vector< double > &RmF_hat)}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::bc\+F\+EM (
+\begin{DoxyParamCaption}
+\item[{std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&}]{M\+\_\+hat, }
+\item[{std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&}]{K\+\_\+hat, }
+\item[{std\+::vector$<$ double $>$ \&}]{Rm\+F\+\_\+hat}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_ae3ac00605924fde784c268a4d9c0073a}{}\label{a00006_ae3ac00605924fde784c268a4d9c0073a}
+
+
+Apply B\+Cs by removing elements in global matrices. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em M\+\_\+hat} & mass matrix with B\+Cs about to be applied \\
+\hline
+{\em K\+\_\+hat} & stiffness matrix with B\+Cs about to be applied \\
+\hline
+{\em Rm\+F\+\_\+hat} & balanced load vector with B\+Cs about to be applied \\
+\hline
+\end{DoxyParams}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!check\+N\+R\+Convergence@{check\+N\+R\+Convergence}}
+\index{check\+N\+R\+Convergence@{check\+N\+R\+Convergence}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{check\+N\+R\+Convergence()}{checkNRConvergence()}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Body\+::check\+N\+R\+Convergence (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a1ec09929655f2a2f186e93d4fea15927}{}\label{a00006_a1ec09929655f2a2f186e93d4fea15927}
+
+
+Check convergence of the Newton-\/\+Raphson scheme. 
+
+\begin{DoxyReturn}{Returns}
+residual 
+\end{DoxyReturn}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!compute\+Node\+Mapping@{compute\+Node\+Mapping}}
+\index{compute\+Node\+Mapping@{compute\+Node\+Mapping}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{compute\+Node\+Mapping(int n\+I\+B\+M\+Nodes, int n\+F\+E\+M\+Nodes)}{computeNodeMapping(int nIBMNodes, int nFEMNodes)}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::compute\+Node\+Mapping (
+\begin{DoxyParamCaption}
+\item[{int}]{n\+I\+B\+M\+Nodes, }
+\item[{int}]{n\+F\+E\+M\+Nodes}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_acd8d34ac6ea2bbd51935edd30abf148d}{}\label{a00006_acd8d34ac6ea2bbd51935edd30abf148d}
+
+
+Compute the mapping parameters for F\+E\+M-\/\+I\+BM nodes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em n\+I\+B\+M\+Nodes} & number of I\+BM nodes in body \\
+\hline
+{\em n\+F\+E\+M\+Nodes} & number of F\+EM nodes in body \\
+\hline
+\end{DoxyParams}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!construct\+F\+Vector@{construct\+F\+Vector}}
+\index{construct\+F\+Vector@{construct\+F\+Vector}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{construct\+F\+Vector()}{constructFVector()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::construct\+F\+Vector (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_abdf97fa21cbf0e35494b3f01de891fbb}{}\label{a00006_abdf97fa21cbf0e35494b3f01de891fbb}
+
+
+Construct internal force vector. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!construct\+Mass\+Mat@{construct\+Mass\+Mat}}
+\index{construct\+Mass\+Mat@{construct\+Mass\+Mat}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{construct\+Mass\+Mat()}{constructMassMat()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::construct\+Mass\+Mat (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a5f00f24676d8b4fc5ebf0ecec4d4c133}{}\label{a00006_a5f00f24676d8b4fc5ebf0ecec4d4c133}
+
+
+Construct mass matrix. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!construct\+N\+L\+Stiff\+Mat@{construct\+N\+L\+Stiff\+Mat}}
+\index{construct\+N\+L\+Stiff\+Mat@{construct\+N\+L\+Stiff\+Mat}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{construct\+N\+L\+Stiff\+Mat()}{constructNLStiffMat()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::construct\+N\+L\+Stiff\+Mat (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a72d5c4cf1be5a32f3e5e3a063e403376}{}\label{a00006_a72d5c4cf1be5a32f3e5e3a063e403376}
+
+
+Construct nonlinear stiffness matrix. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!construct\+R\+Vector@{construct\+R\+Vector}}
+\index{construct\+R\+Vector@{construct\+R\+Vector}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{construct\+R\+Vector()}{constructRVector()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::construct\+R\+Vector (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_ae1421f0ce1c167d0dac60f526fd2cc36}{}\label{a00006_ae1421f0ce1c167d0dac60f526fd2cc36}
+
+
+Construct load vector. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!construct\+Stiff\+Mat@{construct\+Stiff\+Mat}}
+\index{construct\+Stiff\+Mat@{construct\+Stiff\+Mat}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{construct\+Stiff\+Mat()}{constructStiffMat()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::construct\+Stiff\+Mat (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a18f28e085983e7b6df3addf9a50c0f7a}{}\label{a00006_a18f28e085983e7b6df3addf9a50c0f7a}
+
+
+Construct linear stiffness matrix. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!dynamic\+F\+EM@{dynamic\+F\+EM}}
+\index{dynamic\+F\+EM@{dynamic\+F\+EM}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{dynamic\+F\+E\+M()}{dynamicFEM()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::dynamic\+F\+EM (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a1c3fe407776993eef9a8d80f9897d8ea}{}\label{a00006_a1c3fe407776993eef9a8d80f9897d8ea}
+
+
+Main outer routine for F\+EM solver. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!newton\+Raphson\+Iterator@{newton\+Raphson\+Iterator}}
+\index{newton\+Raphson\+Iterator@{newton\+Raphson\+Iterator}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{newton\+Raphson\+Iterator()}{newtonRaphsonIterator()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::newton\+Raphson\+Iterator (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_ad98d8ec0ec92610c6076a5131751f981}{}\label{a00006_ad98d8ec0ec92610c6076a5131751f981}
+
+
+Newton-\/\+Raphson routine for solving non-\/linear F\+EM. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!set\+Newmark@{set\+Newmark}}
+\index{set\+Newmark@{set\+Newmark}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{set\+Newmark(std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&\+M\+\_\+hat, std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&\+K\+\_\+hat, std\+::vector$<$ double $>$ \&\+Rm\+F\+\_\+hat)}{setNewmark(std::vector< std::vector< double >> &M_hat, std::vector< std::vector< double >> &K_hat, std::vector< double > &RmF_hat)}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::set\+Newmark (
+\begin{DoxyParamCaption}
+\item[{std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&}]{M\+\_\+hat, }
+\item[{std\+::vector$<$ std\+::vector$<$ double $>$$>$ \&}]{K\+\_\+hat, }
+\item[{std\+::vector$<$ double $>$ \&}]{Rm\+F\+\_\+hat}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a9c313d682fb12382d873badd8d8ce118}{}\label{a00006_a9c313d682fb12382d873badd8d8ce118}
+
+
+First step in Newmark-\/\+Beta time integration. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em M\+\_\+hat} & mass matrix with B\+Cs applied \\
+\hline
+{\em K\+\_\+hat} & stiffness matrix with B\+Cs applied \\
+\hline
+{\em Rm\+F\+\_\+hat} & balanced load vector with B\+Cs applied \\
+\hline
+\end{DoxyParams}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!shape\+Functions@{shape\+Functions}}
+\index{shape\+Functions@{shape\+Functions}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{shape\+Functions(std\+::vector$<$ double $>$ \&vec, double zeta, double length)}{shapeFunctions(std::vector< double > &vec, double zeta, double length)}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$ double $>$ F\+E\+M\+Body\+::shape\+Functions (
+\begin{DoxyParamCaption}
+\item[{std\+::vector$<$ double $>$ \&}]{D\+O\+F\+Vec, }
+\item[{double}]{zeta, }
+\item[{double}]{length}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_ade308bf3afe09d3e930e76643f7d3bf2}{}\label{a00006_ade308bf3afe09d3e930e76643f7d3bf2}
+
+
+Get shape functions given natural value. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em D\+O\+F\+Vec} & vector containing the values in natural coordinates \\
+\hline
+{\em zeta} & the natural coordinate \\
+\hline
+{\em length} & length of element \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+value at the coordinate 
+\end{DoxyReturn}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!update\+F\+E\+M\+Nodes@{update\+F\+E\+M\+Nodes}}
+\index{update\+F\+E\+M\+Nodes@{update\+F\+E\+M\+Nodes}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{update\+F\+E\+M\+Nodes()}{updateFEMNodes()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::update\+F\+E\+M\+Nodes (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a79e935e41b5c5265fe2e882bde5873bd}{}\label{a00006_a79e935e41b5c5265fe2e882bde5873bd}
+
+
+Update the new F\+EM node data using the displacements. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!update\+I\+B\+Markers@{update\+I\+B\+Markers}}
+\index{update\+I\+B\+Markers@{update\+I\+B\+Markers}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{update\+I\+B\+Markers()}{updateIBMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::update\+I\+B\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a94383395017ea882c2846a64c903c006}{}\label{a00006_a94383395017ea882c2846a64c903c006}
+
+
+Update the new I\+B\+Maker data using the F\+EM data. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!update\+Velocity\+And\+Acceleration@{update\+Velocity\+And\+Acceleration}}
+\index{update\+Velocity\+And\+Acceleration@{update\+Velocity\+And\+Acceleration}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{update\+Velocity\+And\+Acceleration()}{updateVelocityAndAcceleration()}}]{\setlength{\rightskip}{0pt plus 5cm}void F\+E\+M\+Body\+::update\+Velocity\+And\+Acceleration (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a7fbcc8dd0042396dae466ac67aac0d10}{}\label{a00006_a7fbcc8dd0042396dae466ac67aac0d10}
+
+
+Newmark-\/\+Beta scheme for getting F\+EM velocities and accelerations. 
+
+
+
+\subsection{Friends And Related Function Documentation}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Body}{IBBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf I\+B\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00006_a5d93aa5aec680a2b395a71266fe4ac92}{}\label{a00006_a5d93aa5aec680a2b395a71266fe4ac92}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00006_a8b86bdcdb7c54a536293d8632363e114}{}\label{a00006_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Field Documentation}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!B\+C\+\_\+\+D\+O\+Fs@{B\+C\+\_\+\+D\+O\+Fs}}
+\index{B\+C\+\_\+\+D\+O\+Fs@{B\+C\+\_\+\+D\+O\+Fs}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{B\+C\+\_\+\+D\+O\+Fs}{BC_DOFs}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Body\+::\+B\+C\+\_\+\+D\+O\+Fs\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_abd6df721bc932038bdab7329a844175b}{}\label{a00006_abd6df721bc932038bdab7329a844175b}
+
+
+Number of D\+O\+Fs removed when applying B\+Cs. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!delU@{delU}}
+\index{delU@{delU}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{delU}{delU}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::delU\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a5955f83bc9cba495df4785d6c72fb35e}{}\label{a00006_a5955f83bc9cba495df4785d6c72fb35e}
+
+
+Vector of incremental displacements. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!D\+O\+Fs\+Per\+Element@{D\+O\+Fs\+Per\+Element}}
+\index{D\+O\+Fs\+Per\+Element@{D\+O\+Fs\+Per\+Element}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{D\+O\+Fs\+Per\+Element}{DOFsPerElement}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Body\+::\+D\+O\+Fs\+Per\+Element\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a63f2040f407401150d153a39f1e34446}{}\label{a00006_a63f2040f407401150d153a39f1e34446}
+
+
+D\+O\+Fs per element. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!D\+O\+Fs\+Per\+Node@{D\+O\+Fs\+Per\+Node}}
+\index{D\+O\+Fs\+Per\+Node@{D\+O\+Fs\+Per\+Node}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{D\+O\+Fs\+Per\+Node}{DOFsPerNode}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Body\+::\+D\+O\+Fs\+Per\+Node\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a6b95b189a5a5afe9303fe0df1f11718e}{}\label{a00006_a6b95b189a5a5afe9303fe0df1f11718e}
+
+
+D\+O\+Fs per node. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!elements@{elements}}
+\index{elements@{elements}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{elements}{elements}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf F\+E\+M\+Element}$>$ F\+E\+M\+Body\+::elements\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a617dd6fcea6ba52085315428b91abe3e}{}\label{a00006_a617dd6fcea6ba52085315428b91abe3e}
+
+
+Vector of F\+EM elements. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F@{F}}
+\index{F@{F}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{F}{F}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::F\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_ae792d6fdea31bfaed2ed547f6ec8b1b1}{}\label{a00006_ae792d6fdea31bfaed2ed547f6ec8b1b1}
+
+
+Vector of internal forces. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!I\+B\+Node\+Parents@{I\+B\+Node\+Parents}}
+\index{I\+B\+Node\+Parents@{I\+B\+Node\+Parents}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{I\+B\+Node\+Parents}{IBNodeParents}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf I\+B\+M\+Parent\+Elements}$>$ F\+E\+M\+Body\+::\+I\+B\+Node\+Parents\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a6e57cc3d5343b25fa0da8a930f86bcf7}{}\label{a00006_a6e57cc3d5343b25fa0da8a930f86bcf7}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!i\+Body\+Ptr@{i\+Body\+Ptr}}
+\index{i\+Body\+Ptr@{i\+Body\+Ptr}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{i\+Body\+Ptr}{iBodyPtr}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf I\+B\+Body}$\ast$ F\+E\+M\+Body\+::i\+Body\+Ptr\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_ada7994ca9b80e437daf93912a7d0e925}{}\label{a00006_ada7994ca9b80e437daf93912a7d0e925}
+
+
+Pointer to owning i\+Body. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!it@{it}}
+\index{it@{it}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{it}{it}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Body\+::it\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a2d96a33c17c9fb287c8c1288901c6cc9}{}\label{a00006_a2d96a33c17c9fb287c8c1288901c6cc9}
+
+
+Number of iterations for Newton-\/\+Raphson solver. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!K\+\_\+L@{K\+\_\+L}}
+\index{K\+\_\+L@{K\+\_\+L}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{K\+\_\+L}{K_L}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<$double$>$ $>$ F\+E\+M\+Body\+::\+K\+\_\+L\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a4cd1e6ba751e270408c5fd3276e83e26}{}\label{a00006_a4cd1e6ba751e270408c5fd3276e83e26}
+
+
+Linear stiffness matrix. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!K\+\_\+\+NL@{K\+\_\+\+NL}}
+\index{K\+\_\+\+NL@{K\+\_\+\+NL}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{K\+\_\+\+NL}{K_NL}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<$double$>$ $>$ F\+E\+M\+Body\+::\+K\+\_\+\+NL\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a1b66600616d77342094bd26476896586}{}\label{a00006_a1b66600616d77342094bd26476896586}
+
+
+Non-\/linear stiffness matrix. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!M@{M}}
+\index{M@{M}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{M}{M}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<$double$>$ $>$ F\+E\+M\+Body\+::M\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_af4301e5d5ce38854c7041837690aa135}{}\label{a00006_af4301e5d5ce38854c7041837690aa135}
+
+
+Mass matrix. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!nodes@{nodes}}
+\index{nodes@{nodes}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{nodes}{nodes}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf F\+E\+M\+Node}$>$ F\+E\+M\+Body\+::nodes\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a0de977f9df6a72176c1f173d4c00eb66}{}\label{a00006_a0de977f9df6a72176c1f173d4c00eb66}
+
+
+Vector of F\+EM nodes. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!R@{R}}
+\index{R@{R}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{R}{R}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::R\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a48d8fe2d7fd16e7523c9b79349f4d64f}{}\label{a00006_a48d8fe2d7fd16e7523c9b79349f4d64f}
+
+
+Load vector. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!res@{res}}
+\index{res@{res}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{res}{res}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Body\+::res\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_aae55a0fec4d00a1b11ac0acd7dc7bf9b}{}\label{a00006_aae55a0fec4d00a1b11ac0acd7dc7bf9b}
+
+
+Residual Newton-\/\+Raphson solver reached. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!system\+D\+O\+Fs@{system\+D\+O\+Fs}}
+\index{system\+D\+O\+Fs@{system\+D\+O\+Fs}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{system\+D\+O\+Fs}{systemDOFs}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Body\+::system\+D\+O\+Fs\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_adc9d3b23a4db9e81a55a460cc252d297}{}\label{a00006_adc9d3b23a4db9e81a55a460cc252d297}
+
+
+D\+O\+Fs for whole system. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!timeav\+\_\+\+F\+E\+M\+Iterations@{timeav\+\_\+\+F\+E\+M\+Iterations}}
+\index{timeav\+\_\+\+F\+E\+M\+Iterations@{timeav\+\_\+\+F\+E\+M\+Iterations}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{timeav\+\_\+\+F\+E\+M\+Iterations}{timeav_FEMIterations}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Body\+::timeav\+\_\+\+F\+E\+M\+Iterations\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a4315f73d5d0a1846f203572fd716cf9f}{}\label{a00006_a4315f73d5d0a1846f203572fd716cf9f}
+
+
+Number of iterations for Newton-\/\+Raphson solver (time-\/averaged) 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!timeav\+\_\+\+F\+E\+M\+Residual@{timeav\+\_\+\+F\+E\+M\+Residual}}
+\index{timeav\+\_\+\+F\+E\+M\+Residual@{timeav\+\_\+\+F\+E\+M\+Residual}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{timeav\+\_\+\+F\+E\+M\+Residual}{timeav_FEMResidual}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Body\+::timeav\+\_\+\+F\+E\+M\+Residual\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a5fe5e0d9ebe7ee0f0b5afa917507b07a}{}\label{a00006_a5fe5e0d9ebe7ee0f0b5afa917507b07a}
+
+
+Residual Newton-\/\+Raphson solver reached (time-\/averaged) 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!U@{U}}
+\index{U@{U}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{U}{U}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::U\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a943781141b14a760be92100cd240a7fd}{}\label{a00006_a943781141b14a760be92100cd240a7fd}
+
+
+Vector of displacements. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!U\+\_\+n@{U\+\_\+n}}
+\index{U\+\_\+n@{U\+\_\+n}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{U\+\_\+n}{U_n}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::\+U\+\_\+n\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a94210de6da084761eba4c5076559ba5a}{}\label{a00006_a94210de6da084761eba4c5076559ba5a}
+
+
+Vector of displacements at start of current time step. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!Udot@{Udot}}
+\index{Udot@{Udot}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{Udot}{Udot}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::\+Udot\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a00146fd98845b7e85c986fcbf4aae072}{}\label{a00006_a00146fd98845b7e85c986fcbf4aae072}
+
+
+Vector velocities. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!Udot\+\_\+n@{Udot\+\_\+n}}
+\index{Udot\+\_\+n@{Udot\+\_\+n}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{Udot\+\_\+n}{Udot_n}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::\+Udot\+\_\+n\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a73f91c0429a1d66490f50219f05ed9be}{}\label{a00006_a73f91c0429a1d66490f50219f05ed9be}
+
+
+Vector velocities at start of current time step. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!Udotdot@{Udotdot}}
+\index{Udotdot@{Udotdot}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{Udotdot}{Udotdot}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::\+Udotdot\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a85538e7b23c26808a0e9755c2d8f6fcf}{}\label{a00006_a85538e7b23c26808a0e9755c2d8f6fcf}
+
+
+Vector of accelerations. 
+
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!Udotdot\+\_\+n@{Udotdot\+\_\+n}}
+\index{Udotdot\+\_\+n@{Udotdot\+\_\+n}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\subsubsection[{\texorpdfstring{Udotdot\+\_\+n}{Udotdot_n}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Body\+::\+Udotdot\+\_\+n\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00006_a6998b764093ba388d9504c785a73ed23}{}\label{a00006_a6998b764093ba388d9504c785a73ed23}
+
+
+Vector of accelerations at start of current time step. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00041}{F\+E\+M\+Body.\+h}\item 
+\hyperlink{a00040}{F\+E\+M\+Body.\+cpp}\end{DoxyCompactItemize}

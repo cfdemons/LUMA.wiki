@@ -1,0 +1,439 @@
+\hypertarget{class_body}{}\section{Body$<$ Marker\+Type $>$ Class Template Reference}
+\label{class_body}\index{Body$<$ Marker\+Type $>$@{Body$<$ Marker\+Type $>$}}
+
+
+Generic body class.  
+
+
+
+
+{\ttfamily \#include $<$Body.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{class_body_a684a431c9215429149f36949ab007353}{Body} (void)
+\begin{DoxyCompactList}\small\item\em Default Constructor. \end{DoxyCompactList}\item 
+virtual \hyperlink{class_body_a62fb64b91f20eeef2d454994bdbc8b37}{$\sim$\+Body} (void)
+\begin{DoxyCompactList}\small\item\em Default destructor. \end{DoxyCompactList}\item 
+\hyperlink{class_body_a4cda82e0c36ccc83d7eb028c7039ee61}{Body} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, int body\+ID, \hyperlink{class_p_cpts}{P\+Cpts} $\ast$\+\_\+\+P\+Cpts)
+\begin{DoxyCompactList}\small\item\em Custom constructor to populate body from array of points. \end{DoxyCompactList}\item 
+\hyperlink{class_body_a96f31ae82cc5316ebcb19ce6c1cb470b}{Body} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&centre\+\_\+point, double radius)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building prefab circle/sphere. \end{DoxyCompactList}\item 
+\hyperlink{class_body_af4c4cf849c5176fe02222a656f5f5772}{Body} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&centre\+\_\+point, std\+::vector$<$ double $>$ \&dimensions, std\+::vector$<$ double $>$ \&angles)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building square/cuboid. \end{DoxyCompactList}\item 
+\hyperlink{class_body_abc1585660cf32d4be72cd9d9725b09bf}{Body} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&centre\+\_\+point, double length, double width, std\+::vector$<$ double $>$ \&angles)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building plate. \end{DoxyCompactList}\item 
+\hyperlink{class_body_a069723a1f4323d50398bc94d3decf2ac}{Body} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, int body\+ID, std\+::vector$<$ double $>$ \&start\+\_\+position, double length, std\+::vector$<$ double $>$ \&angles)
+\begin{DoxyCompactList}\small\item\em Custom constructor for building prefab filament. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual void \hyperlink{class_body_adbafaca7e37780a3dd6f5179282233ad}{add\+Marker} (double x, double y, double z, int marker\+ID)
+\begin{DoxyCompactList}\small\item\em Add marker to the body. \end{DoxyCompactList}\item 
+\hyperlink{class_marker_data}{Marker\+Data} $\ast$ \hyperlink{class_body_a530c704d7737af163c9ed06d42a373f0}{get\+Marker\+Data} (double x, double y, double z)
+\begin{DoxyCompactList}\small\item\em Retrieve marker data. \end{DoxyCompactList}\item 
+void \hyperlink{class_body_a77994f7634605ba3fea1bc7661e3ad56}{pass\+To\+Voxel\+Filter} (double x, double y, double z, int marker\+ID, int \&curr\+\_\+mark, std\+::vector$<$ int $>$ \&counter)
+\begin{DoxyCompactList}\small\item\em Downsampling voxel-\/grid filter to take a point and add it to current body. \end{DoxyCompactList}\item 
+void \hyperlink{class_body_a031e52b8e3416bc495eb87438a8ce34c}{delete\+Recv\+Layer\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Delete markers which have been built but exist off rank. \end{DoxyCompactList}\item 
+void \hyperlink{class_body_a23b4b8ba8a90a71322d48c2524cf1152}{delete\+Off\+Rank\+Markers} ()
+\begin{DoxyCompactList}\small\item\em Delete markers which have been built but exist off rank. \end{DoxyCompactList}\item 
+void \hyperlink{class_body_a55d0e9759bcf50fdea300b2fe4520baf}{build\+From\+Cloud} (\hyperlink{class_p_cpts}{P\+Cpts} $\ast$\+\_\+\+P\+Cpts)
+\begin{DoxyCompactList}\small\item\em Method to build a body from point cloud data. \end{DoxyCompactList}\item 
+virtual void \hyperlink{class_body_acf064819a56af429c4bc9d2d3f1959fd}{write\+Vtk\+Position} (int tval)
+\begin{DoxyCompactList}\small\item\em V\+TK body writer. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$ \hyperlink{class_body_a5197f31e50222c32adefb795a93d7156}{\+\_\+\+Owner}
+\begin{DoxyCompactList}\small\item\em Pointer to owning grid. \end{DoxyCompactList}\item 
+int \hyperlink{class_body_a14ab646f9aad2b00bad4fc7a2a6e55fe}{id}
+\begin{DoxyCompactList}\small\item\em Unique ID of the body. \end{DoxyCompactList}\item 
+bool \hyperlink{class_body_a2701bdb00789d26ed72d6138d2e21bcb}{closed\+\_\+surface}
+\begin{DoxyCompactList}\small\item\em Flag to specify whether or not it is a closed surface (i.\+e. last marker should link to first) \end{DoxyCompactList}\item 
+int \hyperlink{class_body_a3236958b5d43377f434a69a6b2ea0b9b}{owning\+Rank}
+\begin{DoxyCompactList}\small\item\em ID of the rank that owns this body (for epsilon and structural calculation) \end{DoxyCompactList}\item 
+std\+::vector$<$ Marker\+Type $>$ \hyperlink{class_body_a4e0ac821f2331ec67793a44e36c855e3}{markers}
+\begin{DoxyCompactList}\small\item\em Array of markers which make up the body. \end{DoxyCompactList}\item 
+int \hyperlink{class_body_a6418ffd7c8c53f8b4bfcb5c7e3613c85}{level}
+\begin{DoxyCompactList}\small\item\em Level on which body exists. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{class_body_a34d26d3f6e72888757bd35665da19c9c}{valid\+Markers}
+\begin{DoxyCompactList}\small\item\em Vector of indices to valid markers within this body which actually exist on this rank. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{class_body_a831466b4226dde3791b04756e4cfa6fc}{Mpi\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+\subsubsection*{template$<$typename Marker\+Type$>$\\*
+class Body$<$ Marker\+Type $>$}
+
+Generic body class. 
+
+Can consist of any type of \hyperlink{class_marker}{Marker} so templated. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Body@{Body}!Body@{Body}}
+\index{Body@{Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Body(void)}{Body(void)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::{\bf Body} (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_body_a684a431c9215429149f36949ab007353}{}\label{class_body_a684a431c9215429149f36949ab007353}
+
+
+Default Constructor. 
+
+\index{Body@{Body}!````~Body@{$\sim$\+Body}}
+\index{````~Body@{$\sim$\+Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{$\sim$\+Body(void)}{~Body(void)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::$\sim${\bf Body} (
+\begin{DoxyParamCaption}
+\item[{void}]{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [virtual]}}\hypertarget{class_body_a62fb64b91f20eeef2d454994bdbc8b37}{}\label{class_body_a62fb64b91f20eeef2d454994bdbc8b37}
+
+
+Default destructor. 
+
+\index{Body@{Body}!Body@{Body}}
+\index{Body@{Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Body(\+Grid\+Obj $\ast$g, int body\+I\+D, P\+Cpts $\ast$\+\_\+\+P\+Cpts)}{Body(GridObj *g, int bodyID, PCpts *_PCpts)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::{\bf Body} (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{{\bf P\+Cpts} $\ast$}]{\+\_\+\+P\+Cpts}
+\end{DoxyParamCaption}
+)}\hypertarget{class_body_a4cda82e0c36ccc83d7eb028c7039ee61}{}\label{class_body_a4cda82e0c36ccc83d7eb028c7039ee61}
+
+
+Custom constructor to populate body from array of points. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & ID of body in array of bodies \\
+\hline
+{\em \+\_\+\+P\+Cpts} & pointer to point cloud data \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!Body@{Body}}
+\index{Body@{Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&centre\+\_\+point, double radius)}{Body(GridObj *g, int bodyID, std::vector< double > &centre_point, double radius)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::{\bf Body} (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{centre, }
+\item[{double}]{radius}
+\end{DoxyParamCaption}
+)}\hypertarget{class_body_a96f31ae82cc5316ebcb19ce6c1cb470b}{}\label{class_body_a96f31ae82cc5316ebcb19ce6c1cb470b}
+
+
+Custom constructor for building prefab circle/sphere. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & ID of body in array of bodies \\
+\hline
+{\em centre} & centre point of circle \\
+\hline
+{\em radius} & radius of circle \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!Body@{Body}}
+\index{Body@{Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&centre\+\_\+point, std\+::vector$<$ double $>$ \&dimensions, std\+::vector$<$ double $>$ \&angles)}{Body(GridObj *g, int bodyID, std::vector< double > &centre_point, std::vector< double > &dimensions, std::vector< double > &angles)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::{\bf Body} (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{centre, }
+\item[{std\+::vector$<$ double $>$ \&}]{width\+\_\+length\+\_\+depth, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles}
+\end{DoxyParamCaption}
+)}\hypertarget{class_body_af4c4cf849c5176fe02222a656f5f5772}{}\label{class_body_af4c4cf849c5176fe02222a656f5f5772}
+
+
+Custom constructor for building square/cuboid. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & ID of body in array of bodies \\
+\hline
+{\em centre} & centre point of square \\
+\hline
+{\em width\+\_\+length\+\_\+depth} & dimensions of square \\
+\hline
+{\em angles} & angle of square \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!Body@{Body}}
+\index{Body@{Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&centre\+\_\+point, double length, double width, std\+::vector$<$ double $>$ \&angles)}{Body(GridObj *g, int bodyID, std::vector< double > &centre_point, double length, double width, std::vector< double > &angles)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::{\bf Body} (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{centre, }
+\item[{double}]{length, }
+\item[{double}]{width, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles}
+\end{DoxyParamCaption}
+)}\hypertarget{class_body_abc1585660cf32d4be72cd9d9725b09bf}{}\label{class_body_abc1585660cf32d4be72cd9d9725b09bf}
+
+
+Custom constructor for building plate. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & ID of body in array of bodies \\
+\hline
+{\em centre} & centre point of plate \\
+\hline
+{\em length} & length of plate \\
+\hline
+{\em width} & width of plate \\
+\hline
+{\em angles} & angle of plate \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!Body@{Body}}
+\index{Body@{Body}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Body(\+Grid\+Obj $\ast$g, int body\+I\+D, std\+::vector$<$ double $>$ \&start\+\_\+position, double length, std\+::vector$<$ double $>$ \&angles)}{Body(GridObj *g, int bodyID, std::vector< double > &start_position, double length, std::vector< double > &angles)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Body}$<$ Marker\+Type $>$\+::{\bf Body} (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{body\+ID, }
+\item[{std\+::vector$<$ double $>$ \&}]{start\+\_\+position, }
+\item[{double}]{length, }
+\item[{std\+::vector$<$ double $>$ \&}]{angles}
+\end{DoxyParamCaption}
+)}\hypertarget{class_body_a069723a1f4323d50398bc94d3decf2ac}{}\label{class_body_a069723a1f4323d50398bc94d3decf2ac}
+
+
+Custom constructor for building prefab filament. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & hierarchy pointer to grid hierarchy \\
+\hline
+{\em body\+ID} & ID of body in array of bodies \\
+\hline
+{\em start\+\_\+position} & start position of base of filament \\
+\hline
+{\em length} & length of filament \\
+\hline
+{\em angles} & angle of filament \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Member Function Documentation}
+\index{Body@{Body}!add\+Marker@{add\+Marker}}
+\index{add\+Marker@{add\+Marker}!Body@{Body}}
+\subsubsection[{\texorpdfstring{add\+Marker(double x, double y, double z, int marker\+I\+D)}{addMarker(double x, double y, double z, int markerID)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ void {\bf Body}$<$ Marker\+Type $>$\+::add\+Marker (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z, }
+\item[{int}]{marker\+ID}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}}\hypertarget{class_body_adbafaca7e37780a3dd6f5179282233ad}{}\label{class_body_adbafaca7e37780a3dd6f5179282233ad}
+
+
+Add marker to the body. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & global X-\/position of marker \\
+\hline
+{\em y} & global Y-\/position of marker \\
+\hline
+{\em z} & global Z-\/position of marker \\
+\hline
+{\em marker\+ID} & rank independent ID of marker within body \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!build\+From\+Cloud@{build\+From\+Cloud}}
+\index{build\+From\+Cloud@{build\+From\+Cloud}!Body@{Body}}
+\subsubsection[{\texorpdfstring{build\+From\+Cloud(\+P\+Cpts $\ast$\+\_\+\+P\+Cpts)}{buildFromCloud(PCpts *_PCpts)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ void {\bf Body}$<$ Marker\+Type $>$\+::build\+From\+Cloud (
+\begin{DoxyParamCaption}
+\item[{{\bf P\+Cpts} $\ast$}]{\+\_\+\+P\+Cpts}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a55d0e9759bcf50fdea300b2fe4520baf}{}\label{class_body_a55d0e9759bcf50fdea300b2fe4520baf}
+
+
+Method to build a body from point cloud data. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em \+\_\+\+P\+Cpts} & point cloud data from which to build body \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!delete\+Off\+Rank\+Markers@{delete\+Off\+Rank\+Markers}}
+\index{delete\+Off\+Rank\+Markers@{delete\+Off\+Rank\+Markers}!Body@{Body}}
+\subsubsection[{\texorpdfstring{delete\+Off\+Rank\+Markers()}{deleteOffRankMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ void {\bf Body}$<$ Marker\+Type $>$\+::delete\+Off\+Rank\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a23b4b8ba8a90a71322d48c2524cf1152}{}\label{class_body_a23b4b8ba8a90a71322d48c2524cf1152}
+
+
+Delete markers which have been built but exist off rank. 
+
+\index{Body@{Body}!delete\+Recv\+Layer\+Markers@{delete\+Recv\+Layer\+Markers}}
+\index{delete\+Recv\+Layer\+Markers@{delete\+Recv\+Layer\+Markers}!Body@{Body}}
+\subsubsection[{\texorpdfstring{delete\+Recv\+Layer\+Markers()}{deleteRecvLayerMarkers()}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ void {\bf Body}$<$ Marker\+Type $>$\+::delete\+Recv\+Layer\+Markers (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a031e52b8e3416bc495eb87438a8ce34c}{}\label{class_body_a031e52b8e3416bc495eb87438a8ce34c}
+
+
+Delete markers which have been built but exist off rank. 
+
+\index{Body@{Body}!get\+Marker\+Data@{get\+Marker\+Data}}
+\index{get\+Marker\+Data@{get\+Marker\+Data}!Body@{Body}}
+\subsubsection[{\texorpdfstring{get\+Marker\+Data(double x, double y, double z)}{getMarkerData(double x, double y, double z)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ {\bf Marker\+Data} $\ast$ {\bf Body}$<$ Marker\+Type $>$\+::get\+Marker\+Data (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a530c704d7737af163c9ed06d42a373f0}{}\label{class_body_a530c704d7737af163c9ed06d42a373f0}
+
+
+Retrieve marker data. 
+
+Return marker whose primary support data is nearest the supplied global position.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & X-\/position nearest to marker to be retrieved \\
+\hline
+{\em y} & Y-\/position nearest to marker to be retrieved \\
+\hline
+{\em z} & Z-\/position nearest to marker to be retrieved \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+marker data structure returned -\/ if no marker found structure is marked as invalid by assigning an ID of -\/1 
+\end{DoxyReturn}
+\index{Body@{Body}!pass\+To\+Voxel\+Filter@{pass\+To\+Voxel\+Filter}}
+\index{pass\+To\+Voxel\+Filter@{pass\+To\+Voxel\+Filter}!Body@{Body}}
+\subsubsection[{\texorpdfstring{pass\+To\+Voxel\+Filter(double x, double y, double z, int marker\+I\+D, int \&curr\+\_\+mark, std\+::vector$<$ int $>$ \&counter)}{passToVoxelFilter(double x, double y, double z, int markerID, int &curr_mark, std::vector< int > &counter)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ void {\bf Body}$<$ Marker\+Type $>$\+::pass\+To\+Voxel\+Filter (
+\begin{DoxyParamCaption}
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z, }
+\item[{int}]{marker\+ID, }
+\item[{int \&}]{curr\+\_\+mark, }
+\item[{std\+::vector$<$ int $>$ \&}]{counter}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a77994f7634605ba3fea1bc7661e3ad56}{}\label{class_body_a77994f7634605ba3fea1bc7661e3ad56}
+
+
+Downsampling voxel-\/grid filter to take a point and add it to current body. 
+
+This method attempts to add a marker to body at the global location but obeys the rules of a 1 marker per cell voxel-\/grid filter to ensure markers are distributed such that their spacing roughly matches the background lattice. It is usually called inside a loop and requires a few extra pieces of information to be tracked throughout.
+
+
+\begin{DoxyParams}{Parameters}
+{\em x} & desired global X-\/position of new marker \\
+\hline
+{\em y} & desired global Y-\/position of new marker \\
+\hline
+{\em z} & desired global Z-\/position of new marker \\
+\hline
+{\em marker\+ID} & requested rank independent ID of marker within body \\
+\hline
+{\em curr\+\_\+mark} & is a reference to the index of last marker added \\
+\hline
+{\em counter} & is a reference to the total number of markers in the body \\
+\hline
+\end{DoxyParams}
+\index{Body@{Body}!write\+Vtk\+Position@{write\+Vtk\+Position}}
+\index{write\+Vtk\+Position@{write\+Vtk\+Position}!Body@{Body}}
+\subsubsection[{\texorpdfstring{write\+Vtk\+Position(int tval)}{writeVtkPosition(int tval)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type $>$ void {\bf Body}$<$ Marker\+Type $>$\+::write\+Vtk\+Position (
+\begin{DoxyParamCaption}
+\item[{int}]{tval}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}}\hypertarget{class_body_acf064819a56af429c4bc9d2d3f1959fd}{}\label{class_body_acf064819a56af429c4bc9d2d3f1959fd}
+
+
+V\+TK body writer. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tval} & time value at which the write out is being performed. \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{Body@{Body}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!Body@{Body}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager}{MpiManager}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ friend class {\bf Mpi\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_body_a831466b4226dde3791b04756e4cfa6fc}{}\label{class_body_a831466b4226dde3791b04756e4cfa6fc}
+
+
+\subsection{Member Data Documentation}
+\index{Body@{Body}!\+\_\+\+Owner@{\+\_\+\+Owner}}
+\index{\+\_\+\+Owner@{\+\_\+\+Owner}!Body@{Body}}
+\subsubsection[{\texorpdfstring{\+\_\+\+Owner}{_Owner}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ {\bf Grid\+Obj}$\ast$ {\bf Body}$<$ Marker\+Type $>$\+::\+\_\+\+Owner\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a5197f31e50222c32adefb795a93d7156}{}\label{class_body_a5197f31e50222c32adefb795a93d7156}
+
+
+Pointer to owning grid. 
+
+\index{Body@{Body}!closed\+\_\+surface@{closed\+\_\+surface}}
+\index{closed\+\_\+surface@{closed\+\_\+surface}!Body@{Body}}
+\subsubsection[{\texorpdfstring{closed\+\_\+surface}{closed_surface}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ bool {\bf Body}$<$ Marker\+Type $>$\+::closed\+\_\+surface\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a2701bdb00789d26ed72d6138d2e21bcb}{}\label{class_body_a2701bdb00789d26ed72d6138d2e21bcb}
+
+
+Flag to specify whether or not it is a closed surface (i.\+e. last marker should link to first) 
+
+\index{Body@{Body}!id@{id}}
+\index{id@{id}!Body@{Body}}
+\subsubsection[{\texorpdfstring{id}{id}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ int {\bf Body}$<$ Marker\+Type $>$\+::id\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a14ab646f9aad2b00bad4fc7a2a6e55fe}{}\label{class_body_a14ab646f9aad2b00bad4fc7a2a6e55fe}
+
+
+Unique ID of the body. 
+
+\index{Body@{Body}!level@{level}}
+\index{level@{level}!Body@{Body}}
+\subsubsection[{\texorpdfstring{level}{level}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ int {\bf Body}$<$ Marker\+Type $>$\+::level\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a6418ffd7c8c53f8b4bfcb5c7e3613c85}{}\label{class_body_a6418ffd7c8c53f8b4bfcb5c7e3613c85}
+
+
+Level on which body exists. 
+
+\index{Body@{Body}!markers@{markers}}
+\index{markers@{markers}!Body@{Body}}
+\subsubsection[{\texorpdfstring{markers}{markers}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ std\+::vector$<$Marker\+Type$>$ {\bf Body}$<$ Marker\+Type $>$\+::markers\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a4e0ac821f2331ec67793a44e36c855e3}{}\label{class_body_a4e0ac821f2331ec67793a44e36c855e3}
+
+
+Array of markers which make up the body. 
+
+\index{Body@{Body}!owning\+Rank@{owning\+Rank}}
+\index{owning\+Rank@{owning\+Rank}!Body@{Body}}
+\subsubsection[{\texorpdfstring{owning\+Rank}{owningRank}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ int {\bf Body}$<$ Marker\+Type $>$\+::owning\+Rank\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a3236958b5d43377f434a69a6b2ea0b9b}{}\label{class_body_a3236958b5d43377f434a69a6b2ea0b9b}
+
+
+ID of the rank that owns this body (for epsilon and structural calculation) 
+
+\index{Body@{Body}!valid\+Markers@{valid\+Markers}}
+\index{valid\+Markers@{valid\+Markers}!Body@{Body}}
+\subsubsection[{\texorpdfstring{valid\+Markers}{validMarkers}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename Marker\+Type$>$ std\+::vector$<$int$>$ {\bf Body}$<$ Marker\+Type $>$\+::valid\+Markers\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_body_a34d26d3f6e72888757bd35665da19c9c}{}\label{class_body_a34d26d3f6e72888757bd35665da19c9c}
+
+
+Vector of indices to valid markers within this body which actually exist on this rank. 
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{_body_8h}{Body.\+h}\end{DoxyCompactItemize}

@@ -1,0 +1,109 @@
+\hypertarget{a00023}{}\section{Marker\+Comm\+Marker\+Side\+Class Class Reference}
+\label{a00023}\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+
+
+Marker-\/side comm class for marker-\/owner communications.  
+
+
+
+
+{\ttfamily \#include $<$I\+B\+Info.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00023_a7f167716f5feb71c3d18fdb710fbf249}{Marker\+Comm\+Marker\+Side\+Class} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for marker-\/side marker-\/owner comm class. \end{DoxyCompactList}\item 
+\hyperlink{a00023_a8d0f1690a7d48d1df2de2c3cf931e2d0}{Marker\+Comm\+Marker\+Side\+Class} (int rank, int body, int idx)
+\begin{DoxyCompactList}\small\item\em Custom constructor for marker-\/side marker-\/owner comm class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \hyperlink{a00023_a077e52ac9f0af0ed981cd94a18bef0e9}{rank\+Comm}
+\begin{DoxyCompactList}\small\item\em Rank to be communicating with. \end{DoxyCompactList}\item 
+int \hyperlink{a00023_a3660b141a7e36dcb0449778492ff9ccb}{body\+ID}
+\begin{DoxyCompactList}\small\item\em Global body ID for communicating. \end{DoxyCompactList}\item 
+int \hyperlink{a00023_a5579c5a02cd55984a10603bf63f57eb6}{marker\+Idx}
+\begin{DoxyCompactList}\small\item\em Local (rank) index of marker for communicating. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00023_a831466b4226dde3791b04756e4cfa6fc}{Mpi\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Marker-\/side comm class for marker-\/owner communications. 
+
+Class for arranging marker-\/owner M\+PI communication. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Marker\+Comm\+Marker\+Side\+Class()}{MarkerCommMarkerSideClass()}}]{\setlength{\rightskip}{0pt plus 5cm}Marker\+Comm\+Marker\+Side\+Class\+::\+Marker\+Comm\+Marker\+Side\+Class (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00023_a7f167716f5feb71c3d18fdb710fbf249}{}\label{a00023_a7f167716f5feb71c3d18fdb710fbf249}
+
+
+Default constructor for marker-\/side marker-\/owner comm class. 
+
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Marker\+Comm\+Marker\+Side\+Class(int rank, int body, int idx)}{MarkerCommMarkerSideClass(int rank, int body, int idx)}}]{\setlength{\rightskip}{0pt plus 5cm}Marker\+Comm\+Marker\+Side\+Class\+::\+Marker\+Comm\+Marker\+Side\+Class (
+\begin{DoxyParamCaption}
+\item[{int}]{rank, }
+\item[{int}]{body, }
+\item[{int}]{idx}
+\end{DoxyParamCaption}
+)}\hypertarget{a00023_a8d0f1690a7d48d1df2de2c3cf931e2d0}{}\label{a00023_a8d0f1690a7d48d1df2de2c3cf931e2d0}
+
+
+Custom constructor for marker-\/side marker-\/owner comm class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rank} & rank to communicate with \\
+\hline
+{\em body} & global body ID \\
+\hline
+{\em idx} & marker local index within body \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager}{MpiManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Mpi\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00023_a831466b4226dde3791b04756e4cfa6fc}{}\label{a00023_a831466b4226dde3791b04756e4cfa6fc}
+
+
+\subsection{Field Documentation}
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!body\+ID@{body\+ID}}
+\index{body\+ID@{body\+ID}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\subsubsection[{\texorpdfstring{body\+ID}{bodyID}}]{\setlength{\rightskip}{0pt plus 5cm}int Marker\+Comm\+Marker\+Side\+Class\+::body\+ID\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00023_a3660b141a7e36dcb0449778492ff9ccb}{}\label{a00023_a3660b141a7e36dcb0449778492ff9ccb}
+
+
+Global body ID for communicating. 
+
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!marker\+Idx@{marker\+Idx}}
+\index{marker\+Idx@{marker\+Idx}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\subsubsection[{\texorpdfstring{marker\+Idx}{markerIdx}}]{\setlength{\rightskip}{0pt plus 5cm}int Marker\+Comm\+Marker\+Side\+Class\+::marker\+Idx\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00023_a5579c5a02cd55984a10603bf63f57eb6}{}\label{a00023_a5579c5a02cd55984a10603bf63f57eb6}
+
+
+Local (rank) index of marker for communicating. 
+
+\index{Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}!rank\+Comm@{rank\+Comm}}
+\index{rank\+Comm@{rank\+Comm}!Marker\+Comm\+Marker\+Side\+Class@{Marker\+Comm\+Marker\+Side\+Class}}
+\subsubsection[{\texorpdfstring{rank\+Comm}{rankComm}}]{\setlength{\rightskip}{0pt plus 5cm}int Marker\+Comm\+Marker\+Side\+Class\+::rank\+Comm\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00023_a077e52ac9f0af0ed981cd94a18bef0e9}{}\label{a00023_a077e52ac9f0af0ed981cd94a18bef0e9}
+
+
+Rank to be communicating with. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00062}{I\+B\+Info.\+h}\item 
+\hyperlink{a00061}{I\+B\+Info.\+cpp}\end{DoxyCompactItemize}

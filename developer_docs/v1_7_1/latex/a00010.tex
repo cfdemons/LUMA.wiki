@@ -1,0 +1,177 @@
+\hypertarget{a00010}{}\section{Object\+Manager\+:\+:Geom\+Packed Class Reference}
+\label{a00010}\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+
+
+Nested Geometry data structure class.  
+
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00010_a26653064be6a91eb4739a0cf6781a993}{Geom\+Packed} ()
+\begin{DoxyCompactList}\small\item\em Geometry data structure container constructor. \end{DoxyCompactList}\item 
+\hyperlink{a00010_a275df2e936ac1d03282e8b0a294b052d}{Geom\+Packed} (\hyperlink{a00039_a7b78fa3db30dfb9c1efc82bf886fe184}{e\+Object\+Type} \hyperlink{a00010_a237e2af9549a7f03f340b33010d42785}{objtype}, int \hyperlink{a00010_a8090945b06d834b64d8193e923e6f34b}{body\+ID}, std\+::string \hyperlink{a00010_ab0e7e2c012e54e01e738eca03c0bd721}{file\+Name}, int \hyperlink{a00010_a8c538a4ca2fd74a3a4f4dd80d8b8b077}{on\+Grid\+Lev}, int \hyperlink{a00010_a809463f3a4fde6984eb2207cc9fa7442}{on\+Grid\+Reg}, bool is\+CentreX, double refX, bool is\+CentreY, double refY, bool is\+CentreZ, double refZ, double \hyperlink{a00010_a9b8f951e0d38a1e5adcb9a8b75ac168c}{body\+Length}, \hyperlink{a00039_afbad8e4a2f1e9903755b1bd2fe8273cf}{e\+Cartesian\+Direction} \hyperlink{a00010_a5a20f1475e1c1f1daf0193d9eb3e2367}{scale\+Direction}, \hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} \hyperlink{a00010_abe04cc445dd40a1bbc169f08e978ec9d}{move\+Property}, bool \hyperlink{a00010_a414213ebddec3055301717d1af7124b4}{is\+Clamped})
+\begin{DoxyCompactList}\small\item\em Geometry data structure container custom constructor. \end{DoxyCompactList}\item 
+\hyperlink{a00010_ab4bd671df3b1632e08dcaa6d2c67a359}{$\sim$\+Geom\+Packed} ()
+\begin{DoxyCompactList}\small\item\em Geometry data structure container destructor. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \hyperlink{a00010_a62c99a059f790289d5e389c31bd49ad7}{interpret\+Ref} (std\+::string ref\+Type)
+\begin{DoxyCompactList}\small\item\em Method to interpret the reference type read in from the gerometry file. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00039_a7b78fa3db30dfb9c1efc82bf886fe184}{e\+Object\+Type} \hyperlink{a00010_a237e2af9549a7f03f340b33010d42785}{objtype}
+\item 
+int \hyperlink{a00010_a8090945b06d834b64d8193e923e6f34b}{body\+ID}
+\item 
+std\+::string \hyperlink{a00010_ab0e7e2c012e54e01e738eca03c0bd721}{file\+Name}
+\item 
+int \hyperlink{a00010_a8c538a4ca2fd74a3a4f4dd80d8b8b077}{on\+Grid\+Lev}
+\item 
+int \hyperlink{a00010_a809463f3a4fde6984eb2207cc9fa7442}{on\+Grid\+Reg}
+\item 
+bool \hyperlink{a00010_a4fe01314f9990cc82c20a220c04a99ee}{is\+Ref\+X\+Centre}
+\item 
+bool \hyperlink{a00010_abdde34917bbddaebac9cc6f98c92b426}{is\+Ref\+Y\+Centre}
+\item 
+bool \hyperlink{a00010_ab9263c40d22a62507e435a9c3768b67c}{is\+Ref\+Z\+Centre}
+\item 
+double \hyperlink{a00010_a10a38416a0bf85168c68604ec354f5de}{body\+RefX}
+\item 
+double \hyperlink{a00010_ad22f541d2bb876a15009807870a3253e}{body\+RefY}
+\item 
+double \hyperlink{a00010_ab86bf6ee0125bd3b7ab1caa7489fc7cc}{body\+RefZ}
+\item 
+double \hyperlink{a00010_a9b8f951e0d38a1e5adcb9a8b75ac168c}{body\+Length}
+\item 
+\hyperlink{a00039_afbad8e4a2f1e9903755b1bd2fe8273cf}{e\+Cartesian\+Direction} \hyperlink{a00010_a5a20f1475e1c1f1daf0193d9eb3e2367}{scale\+Direction}
+\item 
+\hyperlink{a00039_a90215797ba850e199f3ef63d7c56f132}{e\+Moveable\+Type} \hyperlink{a00010_abe04cc445dd40a1bbc169f08e978ec9d}{move\+Property}
+\item 
+bool \hyperlink{a00010_a414213ebddec3055301717d1af7124b4}{is\+Clamped}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Nested Geometry data structure class. 
+
+Stores information about a body in a coherent manner but not intended to be instantiated outside the Object Manager. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!Geom\+Packed@{Geom\+Packed}}
+\index{Geom\+Packed@{Geom\+Packed}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{Geom\+Packed()}{GeomPacked()}}]{\setlength{\rightskip}{0pt plus 5cm}Object\+Manager\+::\+Geom\+Packed\+::\+Geom\+Packed (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00010_a26653064be6a91eb4739a0cf6781a993}{}\label{a00010_a26653064be6a91eb4739a0cf6781a993}
+
+
+Geometry data structure container constructor. 
+
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!Geom\+Packed@{Geom\+Packed}}
+\index{Geom\+Packed@{Geom\+Packed}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{Geom\+Packed(e\+Object\+Type objtype, int body\+I\+D, std\+::string file\+Name, int on\+Grid\+Lev, int on\+Grid\+Reg, bool is\+Centre\+X, double ref\+X, bool is\+Centre\+Y, double ref\+Y, bool is\+Centre\+Z, double ref\+Z, double body\+Length, e\+Cartesian\+Direction scale\+Direction, e\+Moveable\+Type move\+Property, bool is\+Clamped)}{GeomPacked(eObjectType objtype, int bodyID, std::string fileName, int onGridLev, int onGridReg, bool isCentreX, double refX, bool isCentreY, double refY, bool isCentreZ, double refZ, double bodyLength, eCartesianDirection scaleDirection, eMoveableType moveProperty, bool isClamped)}}]{\setlength{\rightskip}{0pt plus 5cm}Object\+Manager\+::\+Geom\+Packed\+::\+Geom\+Packed (
+\begin{DoxyParamCaption}
+\item[{{\bf e\+Object\+Type}}]{objtype, }
+\item[{int}]{body\+ID, }
+\item[{std\+::string}]{file\+Name, }
+\item[{int}]{on\+Grid\+Lev, }
+\item[{int}]{on\+Grid\+Reg, }
+\item[{bool}]{is\+CentreX, }
+\item[{double}]{refX, }
+\item[{bool}]{is\+CentreY, }
+\item[{double}]{refY, }
+\item[{bool}]{is\+CentreZ, }
+\item[{double}]{refZ, }
+\item[{double}]{body\+Length, }
+\item[{{\bf e\+Cartesian\+Direction}}]{scale\+Direction, }
+\item[{{\bf e\+Moveable\+Type}}]{move\+Property, }
+\item[{bool}]{is\+Clamped}
+\end{DoxyParamCaption}
+)}\hypertarget{a00010_a275df2e936ac1d03282e8b0a294b052d}{}\label{a00010_a275df2e936ac1d03282e8b0a294b052d}
+
+
+Geometry data structure container custom constructor. 
+
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!````~Geom\+Packed@{$\sim$\+Geom\+Packed}}
+\index{````~Geom\+Packed@{$\sim$\+Geom\+Packed}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{$\sim$\+Geom\+Packed()}{~GeomPacked()}}]{\setlength{\rightskip}{0pt plus 5cm}Object\+Manager\+::\+Geom\+Packed\+::$\sim$\+Geom\+Packed (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00010_ab4bd671df3b1632e08dcaa6d2c67a359}{}\label{a00010_ab4bd671df3b1632e08dcaa6d2c67a359}
+
+
+Geometry data structure container destructor. 
+
+
+
+\subsection{Member Function Documentation}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!interpret\+Ref@{interpret\+Ref}}
+\index{interpret\+Ref@{interpret\+Ref}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{interpret\+Ref(std\+::string ref\+Type)}{interpretRef(std::string refType)}}]{\setlength{\rightskip}{0pt plus 5cm}bool Object\+Manager\+::\+Geom\+Packed\+::interpret\+Ref (
+\begin{DoxyParamCaption}
+\item[{std\+::string}]{ref\+Type}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00010_a62c99a059f790289d5e389c31bd49ad7}{}\label{a00010_a62c99a059f790289d5e389c31bd49ad7}
+
+
+Method to interpret the reference type read in from the gerometry file. 
+
+
+
+\subsection{Field Documentation}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!body\+ID@{body\+ID}}
+\index{body\+ID@{body\+ID}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{body\+ID}{bodyID}}]{\setlength{\rightskip}{0pt plus 5cm}int Object\+Manager\+::\+Geom\+Packed\+::body\+ID}\hypertarget{a00010_a8090945b06d834b64d8193e923e6f34b}{}\label{a00010_a8090945b06d834b64d8193e923e6f34b}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!body\+Length@{body\+Length}}
+\index{body\+Length@{body\+Length}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{body\+Length}{bodyLength}}]{\setlength{\rightskip}{0pt plus 5cm}double Object\+Manager\+::\+Geom\+Packed\+::body\+Length}\hypertarget{a00010_a9b8f951e0d38a1e5adcb9a8b75ac168c}{}\label{a00010_a9b8f951e0d38a1e5adcb9a8b75ac168c}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!body\+RefX@{body\+RefX}}
+\index{body\+RefX@{body\+RefX}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{body\+RefX}{bodyRefX}}]{\setlength{\rightskip}{0pt plus 5cm}double Object\+Manager\+::\+Geom\+Packed\+::body\+RefX}\hypertarget{a00010_a10a38416a0bf85168c68604ec354f5de}{}\label{a00010_a10a38416a0bf85168c68604ec354f5de}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!body\+RefY@{body\+RefY}}
+\index{body\+RefY@{body\+RefY}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{body\+RefY}{bodyRefY}}]{\setlength{\rightskip}{0pt plus 5cm}double Object\+Manager\+::\+Geom\+Packed\+::body\+RefY}\hypertarget{a00010_ad22f541d2bb876a15009807870a3253e}{}\label{a00010_ad22f541d2bb876a15009807870a3253e}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!body\+RefZ@{body\+RefZ}}
+\index{body\+RefZ@{body\+RefZ}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{body\+RefZ}{bodyRefZ}}]{\setlength{\rightskip}{0pt plus 5cm}double Object\+Manager\+::\+Geom\+Packed\+::body\+RefZ}\hypertarget{a00010_ab86bf6ee0125bd3b7ab1caa7489fc7cc}{}\label{a00010_ab86bf6ee0125bd3b7ab1caa7489fc7cc}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!file\+Name@{file\+Name}}
+\index{file\+Name@{file\+Name}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{file\+Name}{fileName}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::string Object\+Manager\+::\+Geom\+Packed\+::file\+Name}\hypertarget{a00010_ab0e7e2c012e54e01e738eca03c0bd721}{}\label{a00010_ab0e7e2c012e54e01e738eca03c0bd721}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!is\+Clamped@{is\+Clamped}}
+\index{is\+Clamped@{is\+Clamped}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{is\+Clamped}{isClamped}}]{\setlength{\rightskip}{0pt plus 5cm}bool Object\+Manager\+::\+Geom\+Packed\+::is\+Clamped}\hypertarget{a00010_a414213ebddec3055301717d1af7124b4}{}\label{a00010_a414213ebddec3055301717d1af7124b4}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!is\+Ref\+X\+Centre@{is\+Ref\+X\+Centre}}
+\index{is\+Ref\+X\+Centre@{is\+Ref\+X\+Centre}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{is\+Ref\+X\+Centre}{isRefXCentre}}]{\setlength{\rightskip}{0pt plus 5cm}bool Object\+Manager\+::\+Geom\+Packed\+::is\+Ref\+X\+Centre}\hypertarget{a00010_a4fe01314f9990cc82c20a220c04a99ee}{}\label{a00010_a4fe01314f9990cc82c20a220c04a99ee}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!is\+Ref\+Y\+Centre@{is\+Ref\+Y\+Centre}}
+\index{is\+Ref\+Y\+Centre@{is\+Ref\+Y\+Centre}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{is\+Ref\+Y\+Centre}{isRefYCentre}}]{\setlength{\rightskip}{0pt plus 5cm}bool Object\+Manager\+::\+Geom\+Packed\+::is\+Ref\+Y\+Centre}\hypertarget{a00010_abdde34917bbddaebac9cc6f98c92b426}{}\label{a00010_abdde34917bbddaebac9cc6f98c92b426}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!is\+Ref\+Z\+Centre@{is\+Ref\+Z\+Centre}}
+\index{is\+Ref\+Z\+Centre@{is\+Ref\+Z\+Centre}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{is\+Ref\+Z\+Centre}{isRefZCentre}}]{\setlength{\rightskip}{0pt plus 5cm}bool Object\+Manager\+::\+Geom\+Packed\+::is\+Ref\+Z\+Centre}\hypertarget{a00010_ab9263c40d22a62507e435a9c3768b67c}{}\label{a00010_ab9263c40d22a62507e435a9c3768b67c}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!move\+Property@{move\+Property}}
+\index{move\+Property@{move\+Property}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{move\+Property}{moveProperty}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf e\+Moveable\+Type} Object\+Manager\+::\+Geom\+Packed\+::move\+Property}\hypertarget{a00010_abe04cc445dd40a1bbc169f08e978ec9d}{}\label{a00010_abe04cc445dd40a1bbc169f08e978ec9d}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!objtype@{objtype}}
+\index{objtype@{objtype}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{objtype}{objtype}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf e\+Object\+Type} Object\+Manager\+::\+Geom\+Packed\+::objtype}\hypertarget{a00010_a237e2af9549a7f03f340b33010d42785}{}\label{a00010_a237e2af9549a7f03f340b33010d42785}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!on\+Grid\+Lev@{on\+Grid\+Lev}}
+\index{on\+Grid\+Lev@{on\+Grid\+Lev}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{on\+Grid\+Lev}{onGridLev}}]{\setlength{\rightskip}{0pt plus 5cm}int Object\+Manager\+::\+Geom\+Packed\+::on\+Grid\+Lev}\hypertarget{a00010_a8c538a4ca2fd74a3a4f4dd80d8b8b077}{}\label{a00010_a8c538a4ca2fd74a3a4f4dd80d8b8b077}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!on\+Grid\+Reg@{on\+Grid\+Reg}}
+\index{on\+Grid\+Reg@{on\+Grid\+Reg}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{on\+Grid\+Reg}{onGridReg}}]{\setlength{\rightskip}{0pt plus 5cm}int Object\+Manager\+::\+Geom\+Packed\+::on\+Grid\+Reg}\hypertarget{a00010_a809463f3a4fde6984eb2207cc9fa7442}{}\label{a00010_a809463f3a4fde6984eb2207cc9fa7442}
+\index{Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}!scale\+Direction@{scale\+Direction}}
+\index{scale\+Direction@{scale\+Direction}!Object\+Manager\+::\+Geom\+Packed@{Object\+Manager\+::\+Geom\+Packed}}
+\subsubsection[{\texorpdfstring{scale\+Direction}{scaleDirection}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf e\+Cartesian\+Direction} Object\+Manager\+::\+Geom\+Packed\+::scale\+Direction}\hypertarget{a00010_a5a20f1475e1c1f1daf0193d9eb3e2367}{}\label{a00010_a5a20f1475e1c1f1daf0193d9eb3e2367}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00079}{Object\+Manager.\+h}\item 
+\hyperlink{a00078}{Object\+Manager.\+cpp}\end{DoxyCompactItemize}

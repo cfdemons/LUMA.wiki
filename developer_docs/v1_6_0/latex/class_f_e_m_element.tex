@@ -1,0 +1,109 @@
+\hypertarget{class_f_e_m_element}{}\section{F\+E\+M\+Element Class Reference}
+\label{class_f_e_m_element}\index{F\+E\+M\+Element@{F\+E\+M\+Element}}
+
+
+Finite element class.  
+
+
+
+
+{\ttfamily \#include $<$F\+E\+M\+Element.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{class_f_e_m_element_a54848aecb5a385a7e4370fead6eb1ea6}{F\+E\+M\+Element} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for finite element class. \end{DoxyCompactList}\item 
+\hyperlink{class_f_e_m_element_a2eae71c0a98ffe47e7c04f3fc8758ae0}{$\sim$\+F\+E\+M\+Element} ()
+\begin{DoxyCompactList}\small\item\em Default destructor for finite element class. \end{DoxyCompactList}\item 
+\hyperlink{class_f_e_m_element_aefddec9b2f31275d391488c402985606}{F\+E\+M\+Element} (int i, int D\+O\+Fs, double spacing, double height, double depth, std\+::vector$<$ double $>$ \&angles, double density, double E)
+\begin{DoxyCompactList}\small\item\em Custom constructor to build F\+EM element from inputs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{class_f_e_m_element_abd4f7135adbd4886717260a87a68d398}{F\+E\+M\+Body}
+\item 
+class \hyperlink{class_f_e_m_element_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Finite element class. 
+
+Class for the finite elements which are contained within the \hyperlink{class_f_e_m_body}{F\+E\+M\+Body}. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Element()}{FEMElement()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Element\+::\+F\+E\+M\+Element (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_f_e_m_element_a54848aecb5a385a7e4370fead6eb1ea6}{}\label{class_f_e_m_element_a54848aecb5a385a7e4370fead6eb1ea6}
+
+
+Default constructor for finite element class. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!````~F\+E\+M\+Element@{$\sim$\+F\+E\+M\+Element}}
+\index{````~F\+E\+M\+Element@{$\sim$\+F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{$\sim$\+F\+E\+M\+Element()}{~FEMElement()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Element\+::$\sim$\+F\+E\+M\+Element (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_f_e_m_element_a2eae71c0a98ffe47e7c04f3fc8758ae0}{}\label{class_f_e_m_element_a2eae71c0a98ffe47e7c04f3fc8758ae0}
+
+
+Default destructor for finite element class. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Element(int i, int D\+O\+Fs, double spacing, double height, double depth, std\+::vector$<$ double $>$ \&angles, double density, double E)}{FEMElement(int i, int DOFs, double spacing, double height, double depth, std::vector< double > &angles, double density, double E)}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Element\+::\+F\+E\+M\+Element (
+\begin{DoxyParamCaption}
+\item[{int}]{i, }
+\item[{int}]{D\+O\+Fs, }
+\item[{double}]{spacing, }
+\item[{double}]{height, }
+\item[{double}]{depth, }
+\item[{std\+::vector$<$ double $>$ \&}]{input\+Angles, }
+\item[{double}]{input\+Density, }
+\item[{double}]{inputE}
+\end{DoxyParamCaption}
+)}\hypertarget{class_f_e_m_element_aefddec9b2f31275d391488c402985606}{}\label{class_f_e_m_element_aefddec9b2f31275d391488c402985606}
+
+
+Custom constructor to build F\+EM element from inputs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i} & element ID \\
+\hline
+{\em D\+O\+Fs} & number of degrees of freedom per element \\
+\hline
+{\em spacing} & element length \\
+\hline
+{\em height} & element height \\
+\hline
+{\em depth} & element depth (set to dh for 2D cases) \\
+\hline
+{\em input\+Angles} & angle of element \\
+\hline
+{\em input\+Density} & material density \\
+\hline
+{\em inputE} & Young\textquotesingle{}s modulus \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body}{FEMBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf F\+E\+M\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_f_e_m_element_abd4f7135adbd4886717260a87a68d398}{}\label{class_f_e_m_element_abd4f7135adbd4886717260a87a68d398}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_f_e_m_element_a8b86bdcdb7c54a536293d8632363e114}{}\label{class_f_e_m_element_a8b86bdcdb7c54a536293d8632363e114}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{_f_e_m_element_8h}{F\+E\+M\+Element.\+h}\item 
+\hyperlink{_f_e_m_element_8cpp}{F\+E\+M\+Element.\+cpp}\end{DoxyCompactItemize}

@@ -1,0 +1,98 @@
+\hypertarget{a00032}{}\section{Support\+Comm\+Support\+Side\+Class Class Reference}
+\label{a00032}\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+
+
+Support-\/side comm class for marker-\/support communications.  
+
+
+
+
+{\ttfamily \#include $<$I\+B\+Info.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00032_a1c928b67db56badff8345775d80cb720}{Support\+Comm\+Support\+Side\+Class} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for support-\/side marker-\/support comm class. \end{DoxyCompactList}\item 
+\hyperlink{a00032_a74fc934ed9b2944ca183953738be2856}{Support\+Comm\+Support\+Side\+Class} (int rank\+ID, int \hyperlink{a00032_a3dc519ef1bde2189f0b345fcfd3b3864}{body\+ID}, std\+::vector$<$ int $>$ \&idx)
+\begin{DoxyCompactList}\small\item\em Custom constructor for support-\/side marker-\/support comm class. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Data Fields}
+\begin{DoxyCompactItemize}
+\item 
+int \hyperlink{a00032_a3ec42a11e31467111dcaee85d991aed3}{rank\+Comm}
+\begin{DoxyCompactList}\small\item\em Rank to be communicating with. \end{DoxyCompactList}\item 
+int \hyperlink{a00032_a3dc519ef1bde2189f0b345fcfd3b3864}{body\+ID}
+\begin{DoxyCompactList}\small\item\em Global body ID for communicating. \end{DoxyCompactList}\item 
+std\+::vector$<$ int $>$ \hyperlink{a00032_af3fa78dc80247c69e0c519fe653346ed}{support\+Idx}
+\begin{DoxyCompactList}\small\item\em Local (rank) grid indices of support point. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Support-\/side comm class for marker-\/support communications. 
+
+Class for arranging marker-\/support M\+PI communication. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Support\+Comm\+Support\+Side\+Class()}{SupportCommSupportSideClass()}}]{\setlength{\rightskip}{0pt plus 5cm}Support\+Comm\+Support\+Side\+Class\+::\+Support\+Comm\+Support\+Side\+Class (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00032_a1c928b67db56badff8345775d80cb720}{}\label{a00032_a1c928b67db56badff8345775d80cb720}
+
+
+Default constructor for support-\/side marker-\/support comm class. 
+
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\subsubsection[{\texorpdfstring{Support\+Comm\+Support\+Side\+Class(int rank\+I\+D, int body\+I\+D, std\+::vector$<$ int $>$ \&idx)}{SupportCommSupportSideClass(int rankID, int bodyID, std::vector< int > &idx)}}]{\setlength{\rightskip}{0pt plus 5cm}Support\+Comm\+Support\+Side\+Class\+::\+Support\+Comm\+Support\+Side\+Class (
+\begin{DoxyParamCaption}
+\item[{int}]{rank\+ID, }
+\item[{int}]{body, }
+\item[{std\+::vector$<$ int $>$ \&}]{position}
+\end{DoxyParamCaption}
+)}\hypertarget{a00032_a74fc934ed9b2944ca183953738be2856}{}\label{a00032_a74fc934ed9b2944ca183953738be2856}
+
+
+Custom constructor for support-\/side marker-\/support comm class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em rank\+ID} & rank to communicate with \\
+\hline
+{\em body} & global body ID \\
+\hline
+{\em position} & position indices of support point \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Field Documentation}
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!body\+ID@{body\+ID}}
+\index{body\+ID@{body\+ID}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\subsubsection[{\texorpdfstring{body\+ID}{bodyID}}]{\setlength{\rightskip}{0pt plus 5cm}int Support\+Comm\+Support\+Side\+Class\+::body\+ID}\hypertarget{a00032_a3dc519ef1bde2189f0b345fcfd3b3864}{}\label{a00032_a3dc519ef1bde2189f0b345fcfd3b3864}
+
+
+Global body ID for communicating. 
+
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!rank\+Comm@{rank\+Comm}}
+\index{rank\+Comm@{rank\+Comm}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\subsubsection[{\texorpdfstring{rank\+Comm}{rankComm}}]{\setlength{\rightskip}{0pt plus 5cm}int Support\+Comm\+Support\+Side\+Class\+::rank\+Comm}\hypertarget{a00032_a3ec42a11e31467111dcaee85d991aed3}{}\label{a00032_a3ec42a11e31467111dcaee85d991aed3}
+
+
+Rank to be communicating with. 
+
+\index{Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}!support\+Idx@{support\+Idx}}
+\index{support\+Idx@{support\+Idx}!Support\+Comm\+Support\+Side\+Class@{Support\+Comm\+Support\+Side\+Class}}
+\subsubsection[{\texorpdfstring{support\+Idx}{supportIdx}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$int$>$ Support\+Comm\+Support\+Side\+Class\+::support\+Idx}\hypertarget{a00032_af3fa78dc80247c69e0c519fe653346ed}{}\label{a00032_af3fa78dc80247c69e0c519fe653346ed}
+
+
+Local (rank) grid indices of support point. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00062}{I\+B\+Info.\+h}\item 
+\hyperlink{a00061}{I\+B\+Info.\+cpp}\end{DoxyCompactItemize}

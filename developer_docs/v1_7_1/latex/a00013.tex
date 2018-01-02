@@ -1,0 +1,303 @@
+\hypertarget{a00013}{}\section{Grid\+Units Class Reference}
+\label{a00013}\index{Grid\+Units@{Grid\+Units}}
+
+
+\hyperlink{a00013}{Grid\+Units}.  
+
+
+
+
+{\ttfamily \#include $<$Grid\+Units.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00013_a5f9360a53252d5420a6a785e42feca21}{Grid\+Units} ()
+\item 
+\hyperlink{a00013_a082a527c0b79a09eed048527fe283f9e}{$\sim$\+Grid\+Units} ()
+\end{DoxyCompactItemize}
+\subsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T $>$ }\\static T \hyperlink{a00013_abddfadd5165980c7f6f9ba3d086a79c7}{m2cm} (const T meters)
+\begin{DoxyCompactList}\small\item\em Convert from m to cm. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_a812874b94b258d6b0c538dca0a2ca1dd}{ulat2uphys} (T u\+\_\+lattice, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Velocity in lattice units to velocity in physical units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_a65ccc63fe4ddbc58b8a79350e8c200bd}{ud2ulbm} (T u\+\_\+dimensionless, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts velocity in dimensionless units to L\+BM units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_ae64b6d43091576e635ec56c5e2ce3498}{ulbm2ud} (T u\+\_\+lbm, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts velocity in L\+BM units to dimensionless units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_ad5486cb696b0be55107ff4f0fc3da820}{filbm2fid} (T fi\+\_\+lbm, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts particle distribution in L\+BM units to dimensionless units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_a949aaa04590ad058ab3098d1215d9c34}{fid2filbm} (T fi\+\_\+dimensionless, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts particle distribution in dimensionless units to L\+BM units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_a8cb4f10fb01a4c1260ca014d799a7e7b}{ld2llbm} (T l\+\_\+dimensionless, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts length in dimensionless units to L\+BM units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_a2947b665bbcf484b8456998bac994674}{nud2nulbm} (T nu\+\_\+dimensionless, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts kinematic viscosity in dimensionless units to L\+BM units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_ab0a827e0c0b295cbf7a48912dc704d2e}{fd2flbm} (T a\+\_\+dimensionless, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts acceleration in dimensionless units to L\+BM units. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static void \hyperlink{a00013_af27ea7bd9d1c9f30efcf9be249104b95}{secs2hms} (T total\+\_\+seconds, int $\ast$hms)
+\begin{DoxyCompactList}\small\item\em Converts seconds into hours, minutes and seconds. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\static double \hyperlink{a00013_a3d1575d7b351ee41f0f88f532145dc75}{pd2dlbm} (T p\+\_\+dimensionless, \hyperlink{a00012}{Grid\+Obj} $\ast$current\+Grid)
+\begin{DoxyCompactList}\small\item\em Converts pressure in dimensionless units to density in L\+BM units. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+\hyperlink{a00013}{Grid\+Units}. 
+
+This class contains static methods for unit conversion. Partial implementation only. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Grid\+Units@{Grid\+Units}!Grid\+Units@{Grid\+Units}}
+\index{Grid\+Units@{Grid\+Units}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{Grid\+Units()}{GridUnits()}}]{\setlength{\rightskip}{0pt plus 5cm}Grid\+Units\+::\+Grid\+Units (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{a00013_a5f9360a53252d5420a6a785e42feca21}{}\label{a00013_a5f9360a53252d5420a6a785e42feca21}
+\index{Grid\+Units@{Grid\+Units}!````~Grid\+Units@{$\sim$\+Grid\+Units}}
+\index{````~Grid\+Units@{$\sim$\+Grid\+Units}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{$\sim$\+Grid\+Units()}{~GridUnits()}}]{\setlength{\rightskip}{0pt plus 5cm}Grid\+Units\+::$\sim$\+Grid\+Units (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{a00013_a082a527c0b79a09eed048527fe283f9e}{}\label{a00013_a082a527c0b79a09eed048527fe283f9e}
+
+
+\subsection{Member Function Documentation}
+\index{Grid\+Units@{Grid\+Units}!fd2flbm@{fd2flbm}}
+\index{fd2flbm@{fd2flbm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{fd2flbm(\+T a\+\_\+dimensionless, Grid\+Obj $\ast$current\+Grid)}{fd2flbm(T a_dimensionless, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::fd2flbm (
+\begin{DoxyParamCaption}
+\item[{T}]{a\+\_\+dimensionless, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_ab0a827e0c0b295cbf7a48912dc704d2e}{}\label{a00013_ab0a827e0c0b295cbf7a48912dc704d2e}
+
+
+Converts acceleration in dimensionless units to L\+BM units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a\+\_\+dimensionless} & Dimensionless acceleration. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+acceleration in L\+BM units. 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!fid2filbm@{fid2filbm}}
+\index{fid2filbm@{fid2filbm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{fid2filbm(\+T fi\+\_\+dimensionless, Grid\+Obj $\ast$current\+Grid)}{fid2filbm(T fi_dimensionless, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::fid2filbm (
+\begin{DoxyParamCaption}
+\item[{T}]{fi\+\_\+dimensionless, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_a949aaa04590ad058ab3098d1215d9c34}{}\label{a00013_a949aaa04590ad058ab3098d1215d9c34}
+
+
+Converts particle distribution in dimensionless units to L\+BM units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fi\+\_\+dimensionless} & Dimensionless distribution function. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Lattice particle distribution. 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!filbm2fid@{filbm2fid}}
+\index{filbm2fid@{filbm2fid}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{filbm2fid(\+T fi\+\_\+lbm, Grid\+Obj $\ast$current\+Grid)}{filbm2fid(T fi_lbm, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::filbm2fid (
+\begin{DoxyParamCaption}
+\item[{T}]{fi\+\_\+lbm, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_ad5486cb696b0be55107ff4f0fc3da820}{}\label{a00013_ad5486cb696b0be55107ff4f0fc3da820}
+
+
+Converts particle distribution in L\+BM units to dimensionless units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em fi\+\_\+lbm} & Lattice distribution function. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+particle distribution in dimensionless units. 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!ld2llbm@{ld2llbm}}
+\index{ld2llbm@{ld2llbm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{ld2llbm(\+T l\+\_\+dimensionless, Grid\+Obj $\ast$current\+Grid)}{ld2llbm(T l_dimensionless, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::ld2llbm (
+\begin{DoxyParamCaption}
+\item[{T}]{l\+\_\+dimensionless, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_a8cb4f10fb01a4c1260ca014d799a7e7b}{}\label{a00013_a8cb4f10fb01a4c1260ca014d799a7e7b}
+
+
+Converts length in dimensionless units to L\+BM units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em l\+\_\+dimensionless} & Dimensionless length. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+L\+BM length 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!m2cm@{m2cm}}
+\index{m2cm@{m2cm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{m2cm(const T meters)}{m2cm(const T meters)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static T Grid\+Units\+::m2cm (
+\begin{DoxyParamCaption}
+\item[{const T}]{meters}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_abddfadd5165980c7f6f9ba3d086a79c7}{}\label{a00013_abddfadd5165980c7f6f9ba3d086a79c7}
+
+
+Convert from m to cm. 
+
+\index{Grid\+Units@{Grid\+Units}!nud2nulbm@{nud2nulbm}}
+\index{nud2nulbm@{nud2nulbm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{nud2nulbm(\+T nu\+\_\+dimensionless, Grid\+Obj $\ast$current\+Grid)}{nud2nulbm(T nu_dimensionless, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::nud2nulbm (
+\begin{DoxyParamCaption}
+\item[{T}]{nu\+\_\+dimensionless, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_a2947b665bbcf484b8456998bac994674}{}\label{a00013_a2947b665bbcf484b8456998bac994674}
+
+
+Converts kinematic viscosity in dimensionless units to L\+BM units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nu\+\_\+dimensionless} & Dimensionless kinematic viscosity. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+kinematic viscosity in L\+BM units. 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!pd2dlbm@{pd2dlbm}}
+\index{pd2dlbm@{pd2dlbm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{pd2dlbm(\+T p\+\_\+dimensionless, Grid\+Obj $\ast$current\+Grid)}{pd2dlbm(T p_dimensionless, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::pd2dlbm (
+\begin{DoxyParamCaption}
+\item[{T}]{p\+\_\+dimensionless, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_a3d1575d7b351ee41f0f88f532145dc75}{}\label{a00013_a3d1575d7b351ee41f0f88f532145dc75}
+
+
+Converts pressure in dimensionless units to density in L\+BM units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em p\+\_\+dimensionless} & Dimensionless pressure. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+density in L\+BM units. 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!secs2hms@{secs2hms}}
+\index{secs2hms@{secs2hms}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{secs2hms(\+T total\+\_\+seconds, int $\ast$hms)}{secs2hms(T total_seconds, int *hms)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static void Grid\+Units\+::secs2hms (
+\begin{DoxyParamCaption}
+\item[{T}]{total\+\_\+seconds, }
+\item[{int $\ast$}]{hms}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_af27ea7bd9d1c9f30efcf9be249104b95}{}\label{a00013_af27ea7bd9d1c9f30efcf9be249104b95}
+
+
+Converts seconds into hours, minutes and seconds. 
+
+
+\begin{DoxyParams}[1]{Parameters}
+ & {\em total\+\_\+seconds} & number of seconds to be converted. \\
+\hline
+\mbox{\tt out}  & {\em hms} & pointer to an integer array of size 3 contianing hours minutes and seconds. \\
+\hline
+\end{DoxyParams}
+\index{Grid\+Units@{Grid\+Units}!ud2ulbm@{ud2ulbm}}
+\index{ud2ulbm@{ud2ulbm}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{ud2ulbm(\+T u\+\_\+dimensionless, Grid\+Obj $\ast$current\+Grid)}{ud2ulbm(T u_dimensionless, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::ud2ulbm (
+\begin{DoxyParamCaption}
+\item[{T}]{u\+\_\+dimensionless, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_a65ccc63fe4ddbc58b8a79350e8c200bd}{}\label{a00013_a65ccc63fe4ddbc58b8a79350e8c200bd}
+
+
+Converts velocity in dimensionless units to L\+BM units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em u\+\_\+dimensionless} & Dimensionless velocity. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+velocity in L\+BM units. 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!ulat2uphys@{ulat2uphys}}
+\index{ulat2uphys@{ulat2uphys}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{ulat2uphys(\+T u\+\_\+lattice, Grid\+Obj $\ast$current\+Grid)}{ulat2uphys(T u_lattice, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::ulat2uphys (
+\begin{DoxyParamCaption}
+\item[{T}]{u\+\_\+lattice, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_a812874b94b258d6b0c538dca0a2ca1dd}{}\label{a00013_a812874b94b258d6b0c538dca0a2ca1dd}
+
+
+Velocity in lattice units to velocity in physical units. 
+
+Converts velocity component from lattice units to m/s. It uses the L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U introduced by the user, dh and dt. You can introduce any L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U you want, but the reference length (usually the width of the domain), the Re number and the L\+BM parameters will remain the same. So you will be implicitly changing the physical viscosity of your fluid when you change L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U.
+
+
+\begin{DoxyParams}{Parameters}
+{\em u\+\_\+lattice} & Lattice velocity. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+physical velocity 
+\end{DoxyReturn}
+\index{Grid\+Units@{Grid\+Units}!ulbm2ud@{ulbm2ud}}
+\index{ulbm2ud@{ulbm2ud}!Grid\+Units@{Grid\+Units}}
+\subsubsection[{\texorpdfstring{ulbm2ud(\+T u\+\_\+lbm, Grid\+Obj $\ast$current\+Grid)}{ulbm2ud(T u_lbm, GridObj *currentGrid)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ static double Grid\+Units\+::ulbm2ud (
+\begin{DoxyParamCaption}
+\item[{T}]{u\+\_\+lbm, }
+\item[{{\bf Grid\+Obj} $\ast$}]{current\+Grid}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}\hypertarget{a00013_ae64b6d43091576e635ec56c5e2ce3498}{}\label{a00013_ae64b6d43091576e635ec56c5e2ce3498}
+
+
+Converts velocity in L\+BM units to dimensionless units. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em u\+\_\+lbm} & Lattice velocity. \\
+\hline
+{\em current\+Grid} & Pointer to the current grid. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+velocity in dimensionless units. 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00054}{Grid\+Units.\+h}\end{DoxyCompactItemize}

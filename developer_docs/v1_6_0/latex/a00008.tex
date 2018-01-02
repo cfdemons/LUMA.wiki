@@ -1,0 +1,246 @@
+\hypertarget{a00008}{}\section{F\+E\+M\+Element Class Reference}
+\label{a00008}\index{F\+E\+M\+Element@{F\+E\+M\+Element}}
+
+
+Finite element class.  
+
+
+
+
+{\ttfamily \#include $<$F\+E\+M\+Element.\+h$>$}
+
+\subsection*{Data Structures}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00007}{F\+E\+M\+Child\+Nodes}
+\begin{DoxyCompactList}\small\item\em Nested child I\+BM node class for F\+EM elements. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00008_a54848aecb5a385a7e4370fead6eb1ea6}{F\+E\+M\+Element} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for finite element class. \end{DoxyCompactList}\item 
+\hyperlink{a00008_a2eae71c0a98ffe47e7c04f3fc8758ae0}{$\sim$\+F\+E\+M\+Element} ()
+\begin{DoxyCompactList}\small\item\em Default destructor for finite element class. \end{DoxyCompactList}\item 
+\hyperlink{a00008_aefddec9b2f31275d391488c402985606}{F\+E\+M\+Element} (int i, int D\+O\+Fs, double spacing, double height, double depth, std\+::vector$<$ double $>$ \&\hyperlink{a00008_a56e1f6c164cc0ed359214c4c1c56ddcd}{angles}, double \hyperlink{a00008_a538a140acca09d0e41c1472c7be56300}{density}, double \hyperlink{a00008_aa20037bdeea83f03f81384016f2733c9}{E})
+\begin{DoxyCompactList}\small\item\em Custom constructor to build F\+EM element from inputs. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \hyperlink{a00008_ad11e869f63d97e280b0c4a92d210eb97}{ID}
+\begin{DoxyCompactList}\small\item\em Element ID in F\+EM body. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_af3134e0c80c456d3fa29b11887e0daff}{length0}
+\begin{DoxyCompactList}\small\item\em Initial length of element. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_aff13e1da5ec7220715bc2dcfa12d61d6}{length}
+\begin{DoxyCompactList}\small\item\em Current length of element. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_a2f49a61fd2d61e17d9344099b2252a53}{length\+\_\+n}
+\begin{DoxyCompactList}\small\item\em Length of element at start of timestep. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_a56e1f6c164cc0ed359214c4c1c56ddcd}{angles}
+\begin{DoxyCompactList}\small\item\em Current orientation of element. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_afeba9e2b91d46682d55a359b62dd2e98}{angles\+\_\+n}
+\begin{DoxyCompactList}\small\item\em Orientation of element at start of timestep. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_a80a86072534f30233f846e63be8911a2}{area}
+\begin{DoxyCompactList}\small\item\em Cross-\/sectional area of element. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_a6c25fbb3eecce078380221ba2cb3268d}{I}
+\begin{DoxyCompactList}\small\item\em Second moment areas. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_aa20037bdeea83f03f81384016f2733c9}{E}
+\begin{DoxyCompactList}\small\item\em Youngs modulus. \end{DoxyCompactList}\item 
+double \hyperlink{a00008_a538a140acca09d0e41c1472c7be56300}{density}
+\begin{DoxyCompactList}\small\item\em Material density. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00008_a0e36829a71f9c8d39d5de57a1f9322d7}{T}
+\begin{DoxyCompactList}\small\item\em Local transformation matrix. \end{DoxyCompactList}\item 
+std\+::vector$<$ std\+::vector$<$ double $>$ $>$ \hyperlink{a00008_a8072e8de8dacadbd9c754b4c3a7e0d89}{T\+\_\+n}
+\begin{DoxyCompactList}\small\item\em Local transformation matrix. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00008_ae1626d1b475b27bb36162b4b5cc5b5bb}{F}
+\begin{DoxyCompactList}\small\item\em Vector of internal forces. \end{DoxyCompactList}\item 
+std\+::vector$<$ \hyperlink{a00007}{F\+E\+M\+Child\+Nodes} $>$ \hyperlink{a00008_a655c3acee0b9ab2b969a5b9ea8465988}{I\+B\+Child\+Nodes}
+\begin{DoxyCompactList}\small\item\em Vector of child I\+BM nodes which exist along this element. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00008_abd4f7135adbd4886717260a87a68d398}{F\+E\+M\+Body}
+\item 
+class \hyperlink{a00008_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Finite element class. 
+
+Class for the finite elements which are contained within the \hyperlink{a00006}{F\+E\+M\+Body}. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Element()}{FEMElement()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Element\+::\+F\+E\+M\+Element (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00008_a54848aecb5a385a7e4370fead6eb1ea6}{}\label{a00008_a54848aecb5a385a7e4370fead6eb1ea6}
+
+
+Default constructor for finite element class. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!````~F\+E\+M\+Element@{$\sim$\+F\+E\+M\+Element}}
+\index{````~F\+E\+M\+Element@{$\sim$\+F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{$\sim$\+F\+E\+M\+Element()}{~FEMElement()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Element\+::$\sim$\+F\+E\+M\+Element (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00008_a2eae71c0a98ffe47e7c04f3fc8758ae0}{}\label{a00008_a2eae71c0a98ffe47e7c04f3fc8758ae0}
+
+
+Default destructor for finite element class. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Element(int i, int D\+O\+Fs, double spacing, double height, double depth, std\+::vector$<$ double $>$ \&angles, double density, double E)}{FEMElement(int i, int DOFs, double spacing, double height, double depth, std::vector< double > &angles, double density, double E)}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Element\+::\+F\+E\+M\+Element (
+\begin{DoxyParamCaption}
+\item[{int}]{i, }
+\item[{int}]{D\+O\+Fs, }
+\item[{double}]{spacing, }
+\item[{double}]{height, }
+\item[{double}]{depth, }
+\item[{std\+::vector$<$ double $>$ \&}]{input\+Angles, }
+\item[{double}]{input\+Density, }
+\item[{double}]{inputE}
+\end{DoxyParamCaption}
+)}\hypertarget{a00008_aefddec9b2f31275d391488c402985606}{}\label{a00008_aefddec9b2f31275d391488c402985606}
+
+
+Custom constructor to build F\+EM element from inputs. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i} & element ID \\
+\hline
+{\em D\+O\+Fs} & number of degrees of freedom per element \\
+\hline
+{\em spacing} & element length \\
+\hline
+{\em height} & element height \\
+\hline
+{\em depth} & element depth (set to dh for 2D cases) \\
+\hline
+{\em input\+Angles} & angle of element \\
+\hline
+{\em input\+Density} & material density \\
+\hline
+{\em inputE} & Young\textquotesingle{}s modulus \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body}{FEMBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf F\+E\+M\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00008_abd4f7135adbd4886717260a87a68d398}{}\label{a00008_abd4f7135adbd4886717260a87a68d398}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00008_a8b86bdcdb7c54a536293d8632363e114}{}\label{a00008_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Field Documentation}
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!angles@{angles}}
+\index{angles@{angles}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{angles}{angles}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::angles\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a56e1f6c164cc0ed359214c4c1c56ddcd}{}\label{a00008_a56e1f6c164cc0ed359214c4c1c56ddcd}
+
+
+Current orientation of element. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!angles\+\_\+n@{angles\+\_\+n}}
+\index{angles\+\_\+n@{angles\+\_\+n}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{angles\+\_\+n}{angles_n}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::angles\+\_\+n\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_afeba9e2b91d46682d55a359b62dd2e98}{}\label{a00008_afeba9e2b91d46682d55a359b62dd2e98}
+
+
+Orientation of element at start of timestep. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!area@{area}}
+\index{area@{area}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{area}{area}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::area\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a80a86072534f30233f846e63be8911a2}{}\label{a00008_a80a86072534f30233f846e63be8911a2}
+
+
+Cross-\/sectional area of element. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!density@{density}}
+\index{density@{density}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{density}{density}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::density\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a538a140acca09d0e41c1472c7be56300}{}\label{a00008_a538a140acca09d0e41c1472c7be56300}
+
+
+Material density. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!E@{E}}
+\index{E@{E}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{E}{E}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::E\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_aa20037bdeea83f03f81384016f2733c9}{}\label{a00008_aa20037bdeea83f03f81384016f2733c9}
+
+
+Youngs modulus. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!F@{F}}
+\index{F@{F}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{F}{F}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Element\+::F\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_ae1626d1b475b27bb36162b4b5cc5b5bb}{}\label{a00008_ae1626d1b475b27bb36162b4b5cc5b5bb}
+
+
+Vector of internal forces. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!I@{I}}
+\index{I@{I}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{I}{I}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::I\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a6c25fbb3eecce078380221ba2cb3268d}{}\label{a00008_a6c25fbb3eecce078380221ba2cb3268d}
+
+
+Second moment areas. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!I\+B\+Child\+Nodes@{I\+B\+Child\+Nodes}}
+\index{I\+B\+Child\+Nodes@{I\+B\+Child\+Nodes}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{I\+B\+Child\+Nodes}{IBChildNodes}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<${\bf F\+E\+M\+Child\+Nodes}$>$ F\+E\+M\+Element\+::\+I\+B\+Child\+Nodes\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a655c3acee0b9ab2b969a5b9ea8465988}{}\label{a00008_a655c3acee0b9ab2b969a5b9ea8465988}
+
+
+Vector of child I\+BM nodes which exist along this element. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!ID@{ID}}
+\index{ID@{ID}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{ID}{ID}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Element\+::\+ID\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_ad11e869f63d97e280b0c4a92d210eb97}{}\label{a00008_ad11e869f63d97e280b0c4a92d210eb97}
+
+
+Element ID in F\+EM body. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!length@{length}}
+\index{length@{length}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{length}{length}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::length\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_aff13e1da5ec7220715bc2dcfa12d61d6}{}\label{a00008_aff13e1da5ec7220715bc2dcfa12d61d6}
+
+
+Current length of element. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!length0@{length0}}
+\index{length0@{length0}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{length0}{length0}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::length0\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_af3134e0c80c456d3fa29b11887e0daff}{}\label{a00008_af3134e0c80c456d3fa29b11887e0daff}
+
+
+Initial length of element. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!length\+\_\+n@{length\+\_\+n}}
+\index{length\+\_\+n@{length\+\_\+n}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{length\+\_\+n}{length_n}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Element\+::length\+\_\+n\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a2f49a61fd2d61e17d9344099b2252a53}{}\label{a00008_a2f49a61fd2d61e17d9344099b2252a53}
+
+
+Length of element at start of timestep. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!T@{T}}
+\index{T@{T}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{T}{T}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<$double$>$ $>$ F\+E\+M\+Element\+::T\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a0e36829a71f9c8d39d5de57a1f9322d7}{}\label{a00008_a0e36829a71f9c8d39d5de57a1f9322d7}
+
+
+Local transformation matrix. 
+
+\index{F\+E\+M\+Element@{F\+E\+M\+Element}!T\+\_\+n@{T\+\_\+n}}
+\index{T\+\_\+n@{T\+\_\+n}!F\+E\+M\+Element@{F\+E\+M\+Element}}
+\subsubsection[{\texorpdfstring{T\+\_\+n}{T_n}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$std\+::vector$<$double$>$ $>$ F\+E\+M\+Element\+::\+T\+\_\+n\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00008_a8072e8de8dacadbd9c754b4c3a7e0d89}{}\label{a00008_a8072e8de8dacadbd9c754b4c3a7e0d89}
+
+
+Local transformation matrix. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00043}{F\+E\+M\+Element.\+h}\item 
+\hyperlink{a00042}{F\+E\+M\+Element.\+cpp}\end{DoxyCompactItemize}

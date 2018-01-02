@@ -1,0 +1,151 @@
+\hypertarget{a00009}{}\section{F\+E\+M\+Node Class Reference}
+\label{a00009}\index{F\+E\+M\+Node@{F\+E\+M\+Node}}
+
+
+Finite element node class.  
+
+
+
+
+{\ttfamily \#include $<$F\+E\+M\+Node.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00009_abc70a777caa12f10e96d884dd9501e9a}{F\+E\+M\+Node} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for finite element node class. \end{DoxyCompactList}\item 
+\hyperlink{a00009_ab57b15eb797144227ccb907974ab349f}{$\sim$\+F\+E\+M\+Node} ()
+\begin{DoxyCompactList}\small\item\em Default destructor for finite element node class. \end{DoxyCompactList}\item 
+\hyperlink{a00009_a7ed2bebb3c78c3de43c295fa4095e6ff}{F\+E\+M\+Node} (int idx, double x, double y, double z, std\+::vector$<$ double $>$ \&\hyperlink{a00009_a7f9c663e12ecad2c586c15dc3d455d7f}{angles})
+\begin{DoxyCompactList}\small\item\em Custom constructor for building F\+EM node from input parameters. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \hyperlink{a00009_a3a5713638e8090968f7bd1cc0b6e83f1}{ID}
+\begin{DoxyCompactList}\small\item\em Node ID in F\+EM body. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00009_a1a18c81da44f173d8b2058b8936fac23}{position0}
+\begin{DoxyCompactList}\small\item\em Initial position of F\+EM node. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{a00009_aea94b4a3fafea90f24ae76d641f8b94f}{position}
+\begin{DoxyCompactList}\small\item\em Current position of F\+EM node. \end{DoxyCompactList}\item 
+double \hyperlink{a00009_a69a1d04d314febc9eaf7e832878d5ff4}{angles0}
+\begin{DoxyCompactList}\small\item\em Initial angles of F\+EM node. \end{DoxyCompactList}\item 
+double \hyperlink{a00009_a7f9c663e12ecad2c586c15dc3d455d7f}{angles}
+\begin{DoxyCompactList}\small\item\em Current angles of F\+EM node. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{a00009_abd4f7135adbd4886717260a87a68d398}{F\+E\+M\+Body}
+\item 
+class \hyperlink{a00009_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Finite element node class. 
+
+Class for the finite element nodes which are contained within the \hyperlink{a00006}{F\+E\+M\+Body}. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Node()}{FEMNode()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Node\+::\+F\+E\+M\+Node (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00009_abc70a777caa12f10e96d884dd9501e9a}{}\label{a00009_abc70a777caa12f10e96d884dd9501e9a}
+
+
+Default constructor for finite element node class. 
+
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!````~F\+E\+M\+Node@{$\sim$\+F\+E\+M\+Node}}
+\index{````~F\+E\+M\+Node@{$\sim$\+F\+E\+M\+Node}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{$\sim$\+F\+E\+M\+Node()}{~FEMNode()}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Node\+::$\sim$\+F\+E\+M\+Node (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{a00009_ab57b15eb797144227ccb907974ab349f}{}\label{a00009_ab57b15eb797144227ccb907974ab349f}
+
+
+Default destructor for finite element node class. 
+
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Node(int idx, double x, double y, double z, std\+::vector$<$ double $>$ \&angles)}{FEMNode(int idx, double x, double y, double z, std::vector< double > &angles)}}]{\setlength{\rightskip}{0pt plus 5cm}F\+E\+M\+Node\+::\+F\+E\+M\+Node (
+\begin{DoxyParamCaption}
+\item[{int}]{idx, }
+\item[{double}]{x, }
+\item[{double}]{y, }
+\item[{double}]{z, }
+\item[{std\+::vector$<$ double $>$ \&}]{input\+Angles}
+\end{DoxyParamCaption}
+)}\hypertarget{a00009_a7ed2bebb3c78c3de43c295fa4095e6ff}{}\label{a00009_a7ed2bebb3c78c3de43c295fa4095e6ff}
+
+
+Custom constructor for building F\+EM node from input parameters. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em idx} & marker ID \\
+\hline
+{\em x} & x-\/position \\
+\hline
+{\em y} & y-\/position \\
+\hline
+{\em z} & z-\/position \\
+\hline
+{\em input\+Angles} & node angle \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body}{FEMBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf F\+E\+M\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00009_abd4f7135adbd4886717260a87a68d398}{}\label{a00009_abd4f7135adbd4886717260a87a68d398}
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{a00009_a8b86bdcdb7c54a536293d8632363e114}{}\label{a00009_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Field Documentation}
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!angles@{angles}}
+\index{angles@{angles}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{angles}{angles}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Node\+::angles\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00009_a7f9c663e12ecad2c586c15dc3d455d7f}{}\label{a00009_a7f9c663e12ecad2c586c15dc3d455d7f}
+
+
+Current angles of F\+EM node. 
+
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!angles0@{angles0}}
+\index{angles0@{angles0}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{angles0}{angles0}}]{\setlength{\rightskip}{0pt plus 5cm}double F\+E\+M\+Node\+::angles0\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00009_a69a1d04d314febc9eaf7e832878d5ff4}{}\label{a00009_a69a1d04d314febc9eaf7e832878d5ff4}
+
+
+Initial angles of F\+EM node. 
+
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!ID@{ID}}
+\index{ID@{ID}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{ID}{ID}}]{\setlength{\rightskip}{0pt plus 5cm}int F\+E\+M\+Node\+::\+ID\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00009_a3a5713638e8090968f7bd1cc0b6e83f1}{}\label{a00009_a3a5713638e8090968f7bd1cc0b6e83f1}
+
+
+Node ID in F\+EM body. 
+
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!position@{position}}
+\index{position@{position}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{position}{position}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Node\+::position\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00009_aea94b4a3fafea90f24ae76d641f8b94f}{}\label{a00009_aea94b4a3fafea90f24ae76d641f8b94f}
+
+
+Current position of F\+EM node. 
+
+\index{F\+E\+M\+Node@{F\+E\+M\+Node}!position0@{position0}}
+\index{position0@{position0}!F\+E\+M\+Node@{F\+E\+M\+Node}}
+\subsubsection[{\texorpdfstring{position0}{position0}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ F\+E\+M\+Node\+::position0\hspace{0.3cm}{\ttfamily [private]}}\hypertarget{a00009_a1a18c81da44f173d8b2058b8936fac23}{}\label{a00009_a1a18c81da44f173d8b2058b8936fac23}
+
+
+Initial position of F\+EM node. 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{a00045}{F\+E\+M\+Node.\+h}\item 
+\hyperlink{a00044}{F\+E\+M\+Node.\+cpp}\end{DoxyCompactItemize}

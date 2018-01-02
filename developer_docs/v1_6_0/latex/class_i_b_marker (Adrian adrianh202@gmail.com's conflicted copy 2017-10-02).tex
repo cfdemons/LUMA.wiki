@@ -1,0 +1,236 @@
+\hypertarget{class_i_b_marker}{}\section{I\+B\+Marker Class Reference}
+\label{class_i_b_marker}\index{I\+B\+Marker@{I\+B\+Marker}}
+
+
+Immersed boundary marker.  
+
+
+
+
+{\ttfamily \#include $<$I\+B\+Marker.\+h$>$}
+
+Inheritance diagram for I\+B\+Marker\+:\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_i_b_marker}
+\end{center}
+\end{figure}
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{class_i_b_marker_aee0e4602881ab171e58e0681bb94486a}{I\+B\+Marker} ()
+\begin{DoxyCompactList}\small\item\em Default constructor for immersed boundary marker. \end{DoxyCompactList}\item 
+\hyperlink{class_i_b_marker_a31334e0c96a8cc5485bb7547185226e8}{$\sim$\+I\+B\+Marker} ()
+\begin{DoxyCompactList}\small\item\em Default destructor for immersed boundary marker. \end{DoxyCompactList}\item 
+\hyperlink{class_i_b_marker_aaedd1f904efc000754e3eb6e2628765c}{I\+B\+Marker} (double x\+Pos, double y\+Pos, double z\+Pos, int marker\+ID, \hyperlink{class_grid_obj}{Grid\+Obj} const $\ast$const body\+\_\+owner)
+\begin{DoxyCompactList}\small\item\em Custom constructor for immersed boundary marker. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+std\+::vector$<$ double $>$ \hyperlink{class_i_b_marker_a8967074ae25836f1d4cce31ee55bdd7f}{interp\+Mom}
+\begin{DoxyCompactList}\small\item\em Fluid velocity interpolated from lattice nodes. \end{DoxyCompactList}\item 
+double \hyperlink{class_i_b_marker_a5e327cb72d3eea83344d425c35db1e21}{interp\+Rho}
+\begin{DoxyCompactList}\small\item\em Fluid density interpolated from lattice nodes. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{class_i_b_marker_a7ceb1dbe85af393e6670cd5d64903100}{marker\+Vel}
+\begin{DoxyCompactList}\small\item\em Desired velocity at marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{class_i_b_marker_acfc165e25d5045d05feb8c230b9b8374}{marker\+Vel\+\_\+km1}
+\begin{DoxyCompactList}\small\item\em \hyperlink{class_marker}{Marker} velocity at last F\+SI sub-\/iteration. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{class_i_b_marker_aa8b8b23e64a8bfc4051b95ebf9ccb767}{force\+\_\+xyz}
+\begin{DoxyCompactList}\small\item\em Restorative force vector on marker. \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{class_i_b_marker_ae9e006631b93909eebd9a4a0548f04b5}{position0}
+\begin{DoxyCompactList}\small\item\em Vector containing the initial physical coordinates (x,y,z) \end{DoxyCompactList}\item 
+std\+::vector$<$ double $>$ \hyperlink{class_i_b_marker_a82296e15048c55bd121245d85b076168}{deltaval}
+\begin{DoxyCompactList}\small\item\em Value of delta function for a given support node. \end{DoxyCompactList}\item 
+double \hyperlink{class_i_b_marker_a8127c61f723299ba0bf04439c1fb1c1e}{epsilon}
+\begin{DoxyCompactList}\small\item\em Scaling parameter. \end{DoxyCompactList}\item 
+double \hyperlink{class_i_b_marker_aa332dcba1676eae4fbb6d0fa6caca809}{local\+\_\+area}
+\begin{DoxyCompactList}\small\item\em Area associated with support node in lattice units (same for all points if from same grid and regularly spaced like L\+BM) \end{DoxyCompactList}\item 
+double \hyperlink{class_i_b_marker_a5c908a7e52fc0b2dccbaa277f37b7c22}{dilation}
+\begin{DoxyCompactList}\small\item\em Dilation parameter in lattice units (same in all directions for uniform Eulerian grid) \end{DoxyCompactList}\item 
+double \hyperlink{class_i_b_marker_a8fd31a100b751038a2e5e46bd63949c2}{ds}
+\begin{DoxyCompactList}\small\item\em Spacing of I\+BM marker in lattice units. \end{DoxyCompactList}\item 
+int \hyperlink{class_i_b_marker_afdd0c62d17f4ea3c34b297e3a1b9db6f}{owning\+Rank}
+\begin{DoxyCompactList}\small\item\em Rank which owns the region where this marker exists. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{class_i_b_marker_a8b86bdcdb7c54a536293d8632363e114}{Object\+Manager}
+\item 
+class \hyperlink{class_i_b_marker_a831466b4226dde3791b04756e4cfa6fc}{Mpi\+Manager}
+\item 
+class \hyperlink{class_i_b_marker_a5d93aa5aec680a2b395a71266fe4ac92}{I\+B\+Body}
+\item 
+class \hyperlink{class_i_b_marker_a54980b051e93ff6b0f02df2ff7fee3a8}{I\+B\+Info}
+\item 
+class \hyperlink{class_i_b_marker_abd4f7135adbd4886717260a87a68d398}{F\+E\+M\+Body}
+\end{DoxyCompactItemize}
+\subsection*{Additional Inherited Members}
+
+
+\subsection{Detailed Description}
+Immersed boundary marker. 
+
+This class declaration is for an immersed boundary Lagrange point. A collection of these points form an immersed boundary body. 
+
+\subsection{Constructor \& Destructor Documentation}
+\index{I\+B\+Marker@{I\+B\+Marker}!I\+B\+Marker@{I\+B\+Marker}}
+\index{I\+B\+Marker@{I\+B\+Marker}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{I\+B\+Marker()}{IBMarker()}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Marker\+::\+I\+B\+Marker (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_i_b_marker_aee0e4602881ab171e58e0681bb94486a}{}\label{class_i_b_marker_aee0e4602881ab171e58e0681bb94486a}
+
+
+Default constructor for immersed boundary marker. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!````~I\+B\+Marker@{$\sim$\+I\+B\+Marker}}
+\index{````~I\+B\+Marker@{$\sim$\+I\+B\+Marker}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{$\sim$\+I\+B\+Marker()}{~IBMarker()}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Marker\+::$\sim$\+I\+B\+Marker (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_i_b_marker_a31334e0c96a8cc5485bb7547185226e8}{}\label{class_i_b_marker_a31334e0c96a8cc5485bb7547185226e8}
+
+
+Default destructor for immersed boundary marker. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!I\+B\+Marker@{I\+B\+Marker}}
+\index{I\+B\+Marker@{I\+B\+Marker}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{I\+B\+Marker(double x\+Pos, double y\+Pos, double z\+Pos, int marker\+I\+D, Grid\+Obj const $\ast$const body\+\_\+owner)}{IBMarker(double xPos, double yPos, double zPos, int markerID, GridObj const *const body_owner)}}]{\setlength{\rightskip}{0pt plus 5cm}I\+B\+Marker\+::\+I\+B\+Marker (
+\begin{DoxyParamCaption}
+\item[{double}]{x\+Pos, }
+\item[{double}]{y\+Pos, }
+\item[{double}]{z\+Pos, }
+\item[{int}]{marker\+ID, }
+\item[{{\bf Grid\+Obj} const $\ast$const}]{body\+\_\+owner}
+\end{DoxyParamCaption}
+)}\hypertarget{class_i_b_marker_aaedd1f904efc000754e3eb6e2628765c}{}\label{class_i_b_marker_aaedd1f904efc000754e3eb6e2628765c}
+
+
+Custom constructor for immersed boundary marker. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em x\+Pos} & x-\/position of marker \\
+\hline
+{\em y\+Pos} & y-\/position of marker \\
+\hline
+{\em z\+Pos} & z-\/position of marker \\
+\hline
+{\em marker\+ID} & ID of marker within body \\
+\hline
+{\em body\+\_\+owner} & owning grid of body \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{I\+B\+Marker@{I\+B\+Marker}!F\+E\+M\+Body@{F\+E\+M\+Body}}
+\index{F\+E\+M\+Body@{F\+E\+M\+Body}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{F\+E\+M\+Body}{FEMBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf F\+E\+M\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_i_b_marker_abd4f7135adbd4886717260a87a68d398}{}\label{class_i_b_marker_abd4f7135adbd4886717260a87a68d398}
+\index{I\+B\+Marker@{I\+B\+Marker}!I\+B\+Body@{I\+B\+Body}}
+\index{I\+B\+Body@{I\+B\+Body}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{I\+B\+Body}{IBBody}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf I\+B\+Body}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_i_b_marker_a5d93aa5aec680a2b395a71266fe4ac92}{}\label{class_i_b_marker_a5d93aa5aec680a2b395a71266fe4ac92}
+\index{I\+B\+Marker@{I\+B\+Marker}!I\+B\+Info@{I\+B\+Info}}
+\index{I\+B\+Info@{I\+B\+Info}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{I\+B\+Info}{IBInfo}}]{\setlength{\rightskip}{0pt plus 5cm}friend class I\+B\+Info\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_i_b_marker_a54980b051e93ff6b0f02df2ff7fee3a8}{}\label{class_i_b_marker_a54980b051e93ff6b0f02df2ff7fee3a8}
+\index{I\+B\+Marker@{I\+B\+Marker}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager}{MpiManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Mpi\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_i_b_marker_a831466b4226dde3791b04756e4cfa6fc}{}\label{class_i_b_marker_a831466b4226dde3791b04756e4cfa6fc}
+\index{I\+B\+Marker@{I\+B\+Marker}!Object\+Manager@{Object\+Manager}}
+\index{Object\+Manager@{Object\+Manager}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{Object\+Manager}{ObjectManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Object\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_i_b_marker_a8b86bdcdb7c54a536293d8632363e114}{}\label{class_i_b_marker_a8b86bdcdb7c54a536293d8632363e114}
+
+
+\subsection{Member Data Documentation}
+\index{I\+B\+Marker@{I\+B\+Marker}!deltaval@{deltaval}}
+\index{deltaval@{deltaval}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{deltaval}{deltaval}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ I\+B\+Marker\+::deltaval\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a82296e15048c55bd121245d85b076168}{}\label{class_i_b_marker_a82296e15048c55bd121245d85b076168}
+
+
+Value of delta function for a given support node. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!dilation@{dilation}}
+\index{dilation@{dilation}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{dilation}{dilation}}]{\setlength{\rightskip}{0pt plus 5cm}double I\+B\+Marker\+::dilation\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a5c908a7e52fc0b2dccbaa277f37b7c22}{}\label{class_i_b_marker_a5c908a7e52fc0b2dccbaa277f37b7c22}
+
+
+Dilation parameter in lattice units (same in all directions for uniform Eulerian grid) 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!ds@{ds}}
+\index{ds@{ds}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{ds}{ds}}]{\setlength{\rightskip}{0pt plus 5cm}double I\+B\+Marker\+::ds\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a8fd31a100b751038a2e5e46bd63949c2}{}\label{class_i_b_marker_a8fd31a100b751038a2e5e46bd63949c2}
+
+
+Spacing of I\+BM marker in lattice units. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!epsilon@{epsilon}}
+\index{epsilon@{epsilon}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{epsilon}{epsilon}}]{\setlength{\rightskip}{0pt plus 5cm}double I\+B\+Marker\+::epsilon\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a8127c61f723299ba0bf04439c1fb1c1e}{}\label{class_i_b_marker_a8127c61f723299ba0bf04439c1fb1c1e}
+
+
+Scaling parameter. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!force\+\_\+xyz@{force\+\_\+xyz}}
+\index{force\+\_\+xyz@{force\+\_\+xyz}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{force\+\_\+xyz}{force_xyz}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ I\+B\+Marker\+::force\+\_\+xyz\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_aa8b8b23e64a8bfc4051b95ebf9ccb767}{}\label{class_i_b_marker_aa8b8b23e64a8bfc4051b95ebf9ccb767}
+
+
+Restorative force vector on marker. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!interp\+Mom@{interp\+Mom}}
+\index{interp\+Mom@{interp\+Mom}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{interp\+Mom}{interpMom}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ I\+B\+Marker\+::interp\+Mom\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a8967074ae25836f1d4cce31ee55bdd7f}{}\label{class_i_b_marker_a8967074ae25836f1d4cce31ee55bdd7f}
+
+
+Fluid velocity interpolated from lattice nodes. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!interp\+Rho@{interp\+Rho}}
+\index{interp\+Rho@{interp\+Rho}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{interp\+Rho}{interpRho}}]{\setlength{\rightskip}{0pt plus 5cm}double I\+B\+Marker\+::interp\+Rho\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a5e327cb72d3eea83344d425c35db1e21}{}\label{class_i_b_marker_a5e327cb72d3eea83344d425c35db1e21}
+
+
+Fluid density interpolated from lattice nodes. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!local\+\_\+area@{local\+\_\+area}}
+\index{local\+\_\+area@{local\+\_\+area}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{local\+\_\+area}{local_area}}]{\setlength{\rightskip}{0pt plus 5cm}double I\+B\+Marker\+::local\+\_\+area\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_aa332dcba1676eae4fbb6d0fa6caca809}{}\label{class_i_b_marker_aa332dcba1676eae4fbb6d0fa6caca809}
+
+
+Area associated with support node in lattice units (same for all points if from same grid and regularly spaced like L\+BM) 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!marker\+Vel@{marker\+Vel}}
+\index{marker\+Vel@{marker\+Vel}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{marker\+Vel}{markerVel}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ I\+B\+Marker\+::marker\+Vel\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_a7ceb1dbe85af393e6670cd5d64903100}{}\label{class_i_b_marker_a7ceb1dbe85af393e6670cd5d64903100}
+
+
+Desired velocity at marker. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!marker\+Vel\+\_\+km1@{marker\+Vel\+\_\+km1}}
+\index{marker\+Vel\+\_\+km1@{marker\+Vel\+\_\+km1}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{marker\+Vel\+\_\+km1}{markerVel_km1}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ I\+B\+Marker\+::marker\+Vel\+\_\+km1\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_acfc165e25d5045d05feb8c230b9b8374}{}\label{class_i_b_marker_acfc165e25d5045d05feb8c230b9b8374}
+
+
+\hyperlink{class_marker}{Marker} velocity at last F\+SI sub-\/iteration. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!owning\+Rank@{owning\+Rank}}
+\index{owning\+Rank@{owning\+Rank}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{owning\+Rank}{owningRank}}]{\setlength{\rightskip}{0pt plus 5cm}int I\+B\+Marker\+::owning\+Rank\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_afdd0c62d17f4ea3c34b297e3a1b9db6f}{}\label{class_i_b_marker_afdd0c62d17f4ea3c34b297e3a1b9db6f}
+
+
+Rank which owns the region where this marker exists. 
+
+\index{I\+B\+Marker@{I\+B\+Marker}!position0@{position0}}
+\index{position0@{position0}!I\+B\+Marker@{I\+B\+Marker}}
+\subsubsection[{\texorpdfstring{position0}{position0}}]{\setlength{\rightskip}{0pt plus 5cm}std\+::vector$<$double$>$ I\+B\+Marker\+::position0\hspace{0.3cm}{\ttfamily [protected]}}\hypertarget{class_i_b_marker_ae9e006631b93909eebd9a4a0548f04b5}{}\label{class_i_b_marker_ae9e006631b93909eebd9a4a0548f04b5}
+
+
+Vector containing the initial physical coordinates (x,y,z) 
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{_i_b_marker_8h}{I\+B\+Marker.\+h}\item 
+\hyperlink{_i_b_marker_8cpp}{I\+B\+Marker.\+cpp}\end{DoxyCompactItemize}

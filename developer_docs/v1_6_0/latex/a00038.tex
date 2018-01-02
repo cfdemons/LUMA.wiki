@@ -1,0 +1,817 @@
+\hypertarget{a00038}{}\section{definitions.\+h File Reference}
+\label{a00038}\index{definitions.\+h@{definitions.\+h}}
+{\ttfamily \#include $<$time.\+h$>$}\\*
+{\ttfamily \#include $<$iostream$>$}\\*
+{\ttfamily \#include $<$fstream$>$}\\*
+{\ttfamily \#include $<$vector$>$}\\*
+{\ttfamily \#include $<$iomanip$>$}\\*
+{\ttfamily \#include $<$math.\+h$>$}\\*
+{\ttfamily \#include $<$string$>$}\\*
+{\ttfamily \#include $<$mpi.\+h$>$}\\*
+\subsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \hyperlink{a00038_aad986a4e7a930719eb54951337fdf420}{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}~\char`\"{}1.\+6.\+0\char`\"{}
+\begin{DoxyCompactList}\small\item\em L\+U\+MA version. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a41b210a6c3ab25d2c0e72d031b1ba191}{L\+\_\+N}~static\+\_\+cast$<$int$>$(\hyperlink{a00038_a6926734c774a221ba8c8aa9f28e04e7a}{L\+\_\+\+BX} $\ast$ \hyperlink{a00038_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\begin{DoxyCompactList}\small\item\em Number of coarse cells in X-\/direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a9299d91330ef6046619e4785d69b62c6}{L\+\_\+M}~static\+\_\+cast$<$int$>$(\hyperlink{a00038_a299244e9d03053fd7d80509bd0a2361a}{L\+\_\+\+BY} $\ast$ \hyperlink{a00038_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\begin{DoxyCompactList}\small\item\em Number of coarse cells in Y-\/direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a8cb9b2dc6d7c3d9c63df66ac74bbf6cc}{L\+\_\+K}~static\+\_\+cast$<$int$>$(\hyperlink{a00038_a34b3ed95c179139e7815d23f16a53428}{L\+\_\+\+BZ} $\ast$ \hyperlink{a00038_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})
+\begin{DoxyCompactList}\small\item\em Number of coarse cells in Z-\/direction Width of a coarse cell in dimensionless units. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH}~(1.\+0 / static\+\_\+cast$<$double$>$(\hyperlink{a00038_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))
+\item 
+\#define \hyperlink{a00038_a91a8c6e5f3f3c99d28d9d47353573998}{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}
+\begin{DoxyCompactList}\small\item\em Write the estimated time to completion to the terminal. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a8d3ae8088334a2477471d505546b51ee}{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}
+\begin{DoxyCompactList}\small\item\em Enable M\+PI features in build. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ada886114d207f89d22d045d45a9d7939}{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}~1
+\begin{DoxyCompactList}\small\item\em How many timesteps before whole grid output. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ae8678291288cf3a20f0e8faf71d3bc0a}{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}~1
+\begin{DoxyCompactList}\small\item\em Specific output frequency of body forces. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a33b004cc971d67d0683bb5c634613340}{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}~6
+\begin{DoxyCompactList}\small\item\em Precision of output (for text writers) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a9c5c5b7194973689b624d63c08d34d29}{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}~\hyperlink{a00038_ada886114d207f89d22d045d45a9d7939}{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}
+\begin{DoxyCompactList}\small\item\em Frequency of write out of restart file. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a3c98e14efc786c44b2bd7e7bb029baad}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}~1000
+\begin{DoxyCompactList}\small\item\em Write out frequency of probe output. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ad1af4e8e23e70d05d6c600358a956bf0}{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}
+\begin{DoxyCompactList}\small\item\em H\+D\+F5 dump on output. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_af12c525be62ea64dd78f4e73b45df4d7}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X}~2
+\begin{DoxyCompactList}\small\item\em Number of probes in X direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_aa4206bd8c2a864f14e0e00aa8e78c43a}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y}~5
+\begin{DoxyCompactList}\small\item\em Number of probes in Y direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ae3be510c7ed8d5394f4207f710c06232}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z}~1
+\begin{DoxyCompactList}\small\item\em Number of probes in Z direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a81d695bfc85eb9050ec990ef4a773edf}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X}~0.\+5
+\begin{DoxyCompactList}\small\item\em Start position of probe array in X direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a7faa67133edb1dbaffb920384336c1cd}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y}~(0.\+4 + \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM})
+\begin{DoxyCompactList}\small\item\em Start position of probe array in Y direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ab8528ff701014ac0cd45815a00d4c663}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z}~0.\+0
+\begin{DoxyCompactList}\small\item\em Start position of probe array in Z direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ae028a023a189a5c2fe4b4b145225898d}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X}~1.\+5
+\begin{DoxyCompactList}\small\item\em End position of probe array in X direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ad4d1949147f02f7d1c18cd697f412941}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y}~(1.\+6 + \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM})
+\begin{DoxyCompactList}\small\item\em End position of probe array in Y direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a8b91911a78fe3d88397f3beae0d246fb}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z}~0.\+0
+\begin{DoxyCompactList}\small\item\em End position of probe array in Z direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_aecfc105da02f464e255da9e1e709c9ef}{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}~2.\+986e-\/4
+\begin{DoxyCompactList}\small\item\em Expression for the gravity force in dimensionless units. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a60d63ef5a0253c0b7fcaba7a2e6eaaa0}{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}~\hyperlink{a00039_afbad8e4a2f1e9903755b1bd2fe8273cfad4dd14faf6e5bc9c5715c4d862460dd1}{e\+X\+Direction}
+\begin{DoxyCompactList}\small\item\em Gravity direction (specify using enumeration) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a912c608ee692f5d7b0f36defb8a537f5}{L\+\_\+\+N\+O\+\_\+\+F\+L\+OW}
+\begin{DoxyCompactList}\small\item\em Initialise the domain with no flow. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a68f53015f50d5dcfe778756dc11d6523}{L\+\_\+\+C\+S\+M\+AG}~0.\+1
+\item 
+\#define \hyperlink{a00038_adc7906693a4e3fb6c46b454cd1a991db}{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}~100
+\begin{DoxyCompactList}\small\item\em Compute the time-\/averaged values of velocity, density and the velocity products. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a20e4edca4234b187213d9861ed47cfee}{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}~3
+\begin{DoxyCompactList}\small\item\em Number of M\+PI ranks to divide domain into in X direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a3bc7643665fee45ddb52abb874c05b86}{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}~2
+\begin{DoxyCompactList}\small\item\em Number of M\+PI ranks to divide domain into in Y direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a2056c962eb2da8601e8a60258f12df09}{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}~2
+\begin{DoxyCompactList}\small\item\em Number of M\+PI ranks to divide domain into in Z direction. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ad1fc9bf1889fdc511bb0cd4ecd2966cd}{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}
+\begin{DoxyCompactList}\small\item\em Use smart decomposition to improve load balancing. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a868450752c91c043c4d9926950a10ac2}{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}~1000
+\begin{DoxyCompactList}\small\item\em Max number of iterations to be used for smart decomposition algorithm. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a6da327f3ae1c126cbda3ecc2b0b3d01f}{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES}~12
+\begin{DoxyCompactList}\small\item\em Max number of X M\+PI ranks to use for the topology report. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ad46cc44ed49cf362daa5e9a1e4443961}{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES}~12
+\begin{DoxyCompactList}\small\item\em Max number of Y M\+PI ranks to use for the topology report. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_aba178d91a0546e2ca41e4b00f4d10563}{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES}~12
+\begin{DoxyCompactList}\small\item\em Max number of Z M\+PI ranks to use for the topology report. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a31d5945080ee5c34edc32e6f74c724c8}{L\+\_\+\+D\+I\+MS}~3
+\begin{DoxyCompactList}\small\item\em Number of dimensions to the problem. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_aaa9fb28b40065706416e12b1a5d8e56c}{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}~12
+\begin{DoxyCompactList}\small\item\em Number of coarse lattice sites per unit length. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a72b1340357c4e27518246ef756b6b575}{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}~5.\+25e-\/3
+\begin{DoxyCompactList}\small\item\em The timestep in non-\/dimensional units. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a6926734c774a221ba8c8aa9f28e04e7a}{L\+\_\+\+BX}~6.\+28
+\begin{DoxyCompactList}\small\item\em End of domain in X (non-\/dimensional units) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a299244e9d03053fd7d80509bd0a2361a}{L\+\_\+\+BY}~(2.\+0 + (\hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM} + \hyperlink{a00038_a817c4ba75364e5ac21d657db7e96f921}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}))
+\begin{DoxyCompactList}\small\item\em End of domain in Y (non-\/dimensional units) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a34b3ed95c179139e7815d23f16a53428}{L\+\_\+\+BZ}~3.\+14
+\begin{DoxyCompactList}\small\item\em End of domain in Z (non-\/dimensional units) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ae97573d5355d075068079c0aaabfe9da}{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}~1.\+0
+\begin{DoxyCompactList}\small\item\em Reference velocity of the real fluid to model \mbox{[}m/s\mbox{]}. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_adc2ee4c0984850700dfbcc886df23c40}{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO}~1000.\+0
+\begin{DoxyCompactList}\small\item\em Reference density in physical units. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a0ed2f334abf8500f4588258eb9882038}{L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET}
+\begin{DoxyCompactList}\small\item\em Use analytical parabolic inlet profile. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a7cb557aade012fa1ad020a2c509eda04}{L\+\_\+\+U\+X0}~1.\+0
+\begin{DoxyCompactList}\small\item\em Initial/inlet x-\/velocity. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_af5448285914ac9c1c0582cb6dcfed685}{L\+\_\+\+U\+Y0}~0.\+0
+\begin{DoxyCompactList}\small\item\em Initial/inlet y-\/velocity. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_af308cd5770a5a12dd879bdc73ba26956}{L\+\_\+\+U\+Z0}~0.\+0
+\begin{DoxyCompactList}\small\item\em Initial/inlet z-\/velocity. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a2ecae09f6f9220788b9eae996e0363df}{L\+\_\+\+R\+H\+O\+IN}~1
+\begin{DoxyCompactList}\small\item\em Initial density. In lattice units. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a222843d3009b45b3fdad4990c6860a7a}{L\+\_\+\+RE}~3294
+\begin{DoxyCompactList}\small\item\em Desired Reynolds number. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a1fff30f79f8b003896c96a1386cd942d}{L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC}
+\begin{DoxyCompactList}\small\item\em Do universal epsilon calculation (should be used if supports from different bodies overlap) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_aa7a2992c81d421f146c11d7d2e219f2d}{L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA}~0.\+25
+\begin{DoxyCompactList}\small\item\em Parameter for Newmark-\/\+Beta time integration (0.\+25 for 2nd order) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_adc5556509f3754925a306e025256faf0}{L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA}~0.\+5
+\begin{DoxyCompactList}\small\item\em Parameter for Newmark-\/\+Beta time integration (0.\+5 for 2nd order) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a64d4484d641b8230d613ef1e207c0a58}{L\+\_\+\+R\+E\+L\+AX}~0.\+5
+\begin{DoxyCompactList}\small\item\em Under-\/relaxation for F\+SI coupling. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a27ac2201e5ea53f32fd854cc6473e162}{L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS}
+\begin{DoxyCompactList}\small\item\em Turn on writing out filament tip positions (only works on flexible filaments) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a7bd2bc60965ae8fac78749a18dc4dc10}{L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT}~\hyperlink{a00039_a12f8ec8f0e7a4584b9fe481bb53fa60ea6e00543f96c72680ac501ac6e636f2cd}{e\+Fluid}
+\begin{DoxyCompactList}\small\item\em BC used on the left of the domain. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_aa82b894c39df342b7f16348ee2597885}{L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT}~\hyperlink{a00039_a12f8ec8f0e7a4584b9fe481bb53fa60ea6e00543f96c72680ac501ac6e636f2cd}{e\+Fluid}
+\begin{DoxyCompactList}\small\item\em BC used on the right of the domain. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a93d3c024df90249d9ac42545f6260c31}{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM}~\hyperlink{a00039_a12f8ec8f0e7a4584b9fe481bb53fa60eafd92f3348822d4af8e98ab34e83c3fd9}{e\+Solid}
+\begin{DoxyCompactList}\small\item\em BC used on the bottom of the domain. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ae8f331e832b870cb3241f6d8d23009a0}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP}~\hyperlink{a00039_a12f8ec8f0e7a4584b9fe481bb53fa60eafd92f3348822d4af8e98ab34e83c3fd9}{e\+Solid}
+\begin{DoxyCompactList}\small\item\em BC used on the top of the domain. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a9d2199339db969e4fb19db1c1764263e}{L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT}~\hyperlink{a00039_a12f8ec8f0e7a4584b9fe481bb53fa60ea6e00543f96c72680ac501ac6e636f2cd}{e\+Fluid}
+\begin{DoxyCompactList}\small\item\em BC used on the front of the domain. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a64b75afedc9a1874ddcbd57ebd63e39c}{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK}~\hyperlink{a00039_a12f8ec8f0e7a4584b9fe481bb53fa60ea6e00543f96c72680ac501ac6e636f2cd}{e\+Fluid}
+\begin{DoxyCompactList}\small\item\em BC used on the bottom of the domain. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a83485ddb6868f764bdd280124817af6d}{L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA}~0.\+1
+\begin{DoxyCompactList}\small\item\em Sets a desired pressure fluctuation away from L\+\_\+\+R\+H\+O\+IN for a pressure boundary. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}~(2.\+0 $\ast$ \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})
+\begin{DoxyCompactList}\small\item\em Thickness of wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a817c4ba75364e5ac21d657db7e96f921}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}~(2.\+0 $\ast$ \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})
+\begin{DoxyCompactList}\small\item\em Thickness of top wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a0562ae4e4524adcd63fbd4139b095999}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT}~(1.\+0 $\ast$ \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})
+\begin{DoxyCompactList}\small\item\em Thickness of left wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a970a1062853d27098de415fb04d7ca3d}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT}~(1.\+0 $\ast$ \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})
+\begin{DoxyCompactList}\small\item\em Thickness of right wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a29896d629d37501dd3c0dd6b9a5d3f2e}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}~(1.\+0 $\ast$ \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})
+\begin{DoxyCompactList}\small\item\em Thickness of front (3D) wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a435d44fedd08e00d437ba3002bb6fa0e}{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}~(1.\+0 $\ast$ \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})
+\begin{DoxyCompactList}\small\item\em Thickness of back (3D) wall. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}~2
+\begin{DoxyCompactList}\small\item\em Levels of refinement (0 = coarse grid only) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}~2
+\begin{DoxyCompactList}\small\item\em Number of refined regions (can be arbitrary if L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS = 0) \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_ab2be338a86686a7c9e67681e65fc5e9c}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}~(-\/2.\+0 $\ast$ dh)
+\begin{DoxyCompactList}\small\item\em Padding between X start of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a6c476a6dddf4c4ac895b73dda415c68f}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}~(2.\+0 $\ast$ dh)
+\begin{DoxyCompactList}\small\item\em Padding between X end of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a6426d26d05fbf18ec3c791b824fd9c4e}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}~(\hyperlink{a00038_a299244e9d03053fd7d80509bd0a2361a}{L\+\_\+\+BY} -\/ 0.\+1)
+\begin{DoxyCompactList}\small\item\em Padding between Y start of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a31925b63729b2a0fe19646952cd5f150}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}~(0.\+0 + 0.\+1)
+\begin{DoxyCompactList}\small\item\em Padding between Y end of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a8f73d2be293f7ec442f3ef0d1c1d405e}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}~(-\/2.\+0 $\ast$ dh)
+\begin{DoxyCompactList}\small\item\em Padding between Z start of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_adb7e1b7879991b8bc904b21205de9f2d}{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}~(2.\+0 $\ast$ dh)
+\begin{DoxyCompactList}\small\item\em Padding between Z end of each sub-\/grid and its child edge. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a947c7e248feb63ae57fb828c03c4c001}{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}~19
+\begin{DoxyCompactList}\small\item\em Number of lattice velocities. \end{DoxyCompactList}\item 
+\#define \hyperlink{a00038_a144328eed4e90ebcf8a9f66aa7337266}{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}~26
+\begin{DoxyCompactList}\small\item\em Number of M\+PI directions. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static double \hyperlink{a00038_aa6629ac6edbe823cf4822969dfc62de5}{c\+Ref\+StartX} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\item 
+static double \hyperlink{a00038_a61aa5ca3588321a09b1aa72bae933eea}{c\+Ref\+EndX} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\item 
+static double \hyperlink{a00038_af4e0fe4bb704eada2e7ad08b3745a6e0}{c\+Ref\+StartY} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\item 
+static double \hyperlink{a00038_a4bb5438d954456d284125efddc29d355}{c\+Ref\+EndY} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\item 
+static double \hyperlink{a00038_aa01acdcdc932cdfe4784dd2ade07cfca}{c\+Ref\+StartZ} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\item 
+static double \hyperlink{a00038_afdc56d7f3bb98f44e36d6c6f411b7b30}{c\+Ref\+EndZ} \mbox{[}\hyperlink{a00038_a2ce7c3facc5f789b0e201757516539a5}{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}\hyperlink{a00038_a3efeae83589481193d81da498e7f746a}{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}
+\item 
+static const int \hyperlink{a00038_a32d6d2405dcbd016eedd04dd8073af5a}{c\+Num\+Probes} \mbox{[}3\mbox{]} = \{ \hyperlink{a00038_af12c525be62ea64dd78f4e73b45df4d7}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X}, \hyperlink{a00038_aa4206bd8c2a864f14e0e00aa8e78c43a}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y}, \hyperlink{a00038_ae3be510c7ed8d5394f4207f710c06232}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z} \}
+\item 
+static const double \hyperlink{a00038_a87fb7c7ad2b0e61e88fb91cf1bf5939f}{c\+Probe\+LimsX} \mbox{[}2\mbox{]} = \{ \hyperlink{a00038_a81d695bfc85eb9050ec990ef4a773edf}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X}, \hyperlink{a00038_ae028a023a189a5c2fe4b4b145225898d}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X} \}
+\begin{DoxyCompactList}\small\item\em Limits of X plane for array of probes. \end{DoxyCompactList}\item 
+static const double \hyperlink{a00038_a9665b16c40cc9e912851619450978c6f}{c\+Probe\+LimsY} \mbox{[}2\mbox{]} = \{ \hyperlink{a00038_a7faa67133edb1dbaffb920384336c1cd}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y}, \hyperlink{a00038_ad4d1949147f02f7d1c18cd697f412941}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y} \}
+\begin{DoxyCompactList}\small\item\em Limits of Y plane for array of probes. \end{DoxyCompactList}\item 
+static const double \hyperlink{a00038_a9aef911b5094b209889d8cbd9001d77e}{c\+Probe\+LimsZ} \mbox{[}2\mbox{]} = \{ \hyperlink{a00038_ab8528ff701014ac0cd45815a00d4c663}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z}, \hyperlink{a00038_a8b91911a78fe3d88397f3beae0d246fb}{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z} \}
+\begin{DoxyCompactList}\small\item\em Limits of Z plane for array of probes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Macro Definition Documentation}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI@{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}}
+\index{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI@{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}{L_BUILD_FOR_MPI}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+B\+U\+I\+L\+D\+\_\+\+F\+O\+R\+\_\+\+M\+PI}\hypertarget{a00038_a8d3ae8088334a2477471d505546b51ee}{}\label{a00038_a8d3ae8088334a2477471d505546b51ee}
+
+
+Enable M\+PI features in build. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+BX@{L\+\_\+\+BX}}
+\index{L\+\_\+\+BX@{L\+\_\+\+BX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+BX}{L_BX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+BX~6.\+28}\hypertarget{a00038_a6926734c774a221ba8c8aa9f28e04e7a}{}\label{a00038_a6926734c774a221ba8c8aa9f28e04e7a}
+
+
+End of domain in X (non-\/dimensional units) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+BY@{L\+\_\+\+BY}}
+\index{L\+\_\+\+BY@{L\+\_\+\+BY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+BY}{L_BY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+BY~(2.\+0 + ({\bf L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM} + {\bf L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}))}\hypertarget{a00038_a299244e9d03053fd7d80509bd0a2361a}{}\label{a00038_a299244e9d03053fd7d80509bd0a2361a}
+
+
+End of domain in Y (non-\/dimensional units) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+BZ@{L\+\_\+\+BZ}}
+\index{L\+\_\+\+BZ@{L\+\_\+\+BZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+BZ}{L_BZ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+BZ~3.\+14}\hypertarget{a00038_a34b3ed95c179139e7815d23f16a53428}{}\label{a00038_a34b3ed95c179139e7815d23f16a53428}
+
+
+End of domain in Z (non-\/dimensional units) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH@{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH}}
+\index{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH@{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH}{L_COARSE_SITE_WIDTH}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH~(1.\+0 / static\+\_\+cast$<$double$>$({\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}))}\hypertarget{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{}\label{a00038_a0950ec7eba65c7d3a2d312403653b1f4}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+C\+S\+M\+AG@{L\+\_\+\+C\+S\+M\+AG}}
+\index{L\+\_\+\+C\+S\+M\+AG@{L\+\_\+\+C\+S\+M\+AG}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+C\+S\+M\+AG}{L_CSMAG}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+C\+S\+M\+AG~0.\+1}\hypertarget{a00038_a68f53015f50d5dcfe778756dc11d6523}{}\label{a00038_a68f53015f50d5dcfe778756dc11d6523}
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+D\+I\+MS@{L\+\_\+\+D\+I\+MS}}
+\index{L\+\_\+\+D\+I\+MS@{L\+\_\+\+D\+I\+MS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+D\+I\+MS}{L_DIMS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+D\+I\+MS~3}\hypertarget{a00038_a31d5945080ee5c34edc32e6f74c724c8}{}\label{a00038_a31d5945080ee5c34edc32e6f74c724c8}
+
+
+Number of dimensions to the problem. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}}
+\index{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON}{L_GRAVITY_DIRECTION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+D\+I\+R\+E\+C\+T\+I\+ON~{\bf e\+X\+Direction}}\hypertarget{a00038_a60d63ef5a0253c0b7fcaba7a2e6eaaa0}{}\label{a00038_a60d63ef5a0253c0b7fcaba7a2e6eaaa0}
+
+
+Gravity direction (specify using enumeration) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}}
+\index{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE@{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE}{L_GRAVITY_FORCE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+G\+R\+A\+V\+I\+T\+Y\+\_\+\+F\+O\+R\+CE~2.\+986e-\/4}\hypertarget{a00038_aecfc105da02f464e255da9e1e709c9ef}{}\label{a00038_aecfc105da02f464e255da9e1e709c9ef}
+
+
+Expression for the gravity force in dimensionless units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT@{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}}
+\index{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT@{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}{L_HDF5_OUTPUT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+H\+D\+F5\+\_\+\+O\+U\+T\+P\+UT}\hypertarget{a00038_ad1af4e8e23e70d05d6c600358a956bf0}{}\label{a00038_ad1af4e8e23e70d05d6c600358a956bf0}
+
+
+H\+D\+F5 dump on output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+K@{L\+\_\+K}}
+\index{L\+\_\+K@{L\+\_\+K}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+K}{L_K}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+K~static\+\_\+cast$<$int$>$({\bf L\+\_\+\+BZ} $\ast$ {\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{a00038_a8cb9b2dc6d7c3d9c63df66ac74bbf6cc}{}\label{a00038_a8cb9b2dc6d7c3d9c63df66ac74bbf6cc}
+
+
+Number of coarse cells in Z-\/direction Width of a coarse cell in dimensionless units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+M@{L\+\_\+M}}
+\index{L\+\_\+M@{L\+\_\+M}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+M}{L_M}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+M~static\+\_\+cast$<$int$>$({\bf L\+\_\+\+BY} $\ast$ {\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{a00038_a9299d91330ef6046619e4785d69b62c6}{}\label{a00038_a9299d91330ef6046619e4785d69b62c6}
+
+
+Number of coarse cells in Y-\/direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS@{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS@{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS}{L_MPI_DIRS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+D\+I\+RS~26}\hypertarget{a00038_a144328eed4e90ebcf8a9f66aa7337266}{}\label{a00038_a144328eed4e90ebcf8a9f66aa7337266}
+
+
+Number of M\+PI directions. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER@{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER@{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER}{L_MPI_SD_MAX_ITER}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+S\+D\+\_\+\+M\+A\+X\+\_\+\+I\+T\+ER~1000}\hypertarget{a00038_a868450752c91c043c4d9926950a10ac2}{}\label{a00038_a868450752c91c043c4d9926950a10ac2}
+
+
+Max number of iterations to be used for smart decomposition algorithm. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE@{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE@{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}{L_MPI_SMART_DECOMPOSE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+S\+M\+A\+R\+T\+\_\+\+D\+E\+C\+O\+M\+P\+O\+SE}\hypertarget{a00038_ad1fc9bf1889fdc511bb0cd4ecd2966cd}{}\label{a00038_ad1fc9bf1889fdc511bb0cd4ecd2966cd}
+
+
+Use smart decomposition to improve load balancing. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES}{L_MPI_TOP_XCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+X\+C\+O\+R\+ES~12}\hypertarget{a00038_a6da327f3ae1c126cbda3ecc2b0b3d01f}{}\label{a00038_a6da327f3ae1c126cbda3ecc2b0b3d01f}
+
+
+Max number of X M\+PI ranks to use for the topology report. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES}{L_MPI_TOP_YCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Y\+C\+O\+R\+ES~12}\hypertarget{a00038_ad46cc44ed49cf362daa5e9a1e4443961}{}\label{a00038_ad46cc44ed49cf362daa5e9a1e4443961}
+
+
+Max number of Y M\+PI ranks to use for the topology report. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES}{L_MPI_TOP_ZCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+T\+O\+P\+\_\+\+Z\+C\+O\+R\+ES~12}\hypertarget{a00038_aba178d91a0546e2ca41e4b00f4d10563}{}\label{a00038_aba178d91a0546e2ca41e4b00f4d10563}
+
+
+Max number of Z M\+PI ranks to use for the topology report. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES}{L_MPI_XCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+X\+C\+O\+R\+ES~3}\hypertarget{a00038_a20e4edca4234b187213d9861ed47cfee}{}\label{a00038_a20e4edca4234b187213d9861ed47cfee}
+
+
+Number of M\+PI ranks to divide domain into in X direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES}{L_MPI_YCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+Y\+C\+O\+R\+ES~2}\hypertarget{a00038_a3bc7643665fee45ddb52abb874c05b86}{}\label{a00038_a3bc7643665fee45ddb52abb874c05b86}
+
+
+Number of M\+PI ranks to divide domain into in Y direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}}
+\index{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES@{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES}{L_MPI_ZCORES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+M\+P\+I\+\_\+\+Z\+C\+O\+R\+ES~2}\hypertarget{a00038_a2056c962eb2da8601e8a60258f12df09}{}\label{a00038_a2056c962eb2da8601e8a60258f12df09}
+
+
+Number of M\+PI ranks to divide domain into in Z direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+N@{L\+\_\+N}}
+\index{L\+\_\+N@{L\+\_\+N}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+N}{L_N}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+N~static\+\_\+cast$<$int$>$({\bf L\+\_\+\+BX} $\ast$ {\bf L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON})}\hypertarget{a00038_a41b210a6c3ab25d2c0e72d031b1ba191}{}\label{a00038_a41b210a6c3ab25d2c0e72d031b1ba191}
+
+
+Number of coarse cells in X-\/direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA@{L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA}}
+\index{L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA@{L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA}{L_NB_ALPHA}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+B\+\_\+\+A\+L\+P\+HA~0.\+25}\hypertarget{a00038_aa7a2992c81d421f146c11d7d2e219f2d}{}\label{a00038_aa7a2992c81d421f146c11d7d2e219f2d}
+
+
+Parameter for Newmark-\/\+Beta time integration (0.\+25 for 2nd order) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA@{L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA}}
+\index{L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA@{L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA}{L_NB_DELTA}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+B\+\_\+\+D\+E\+L\+TA~0.\+5}\hypertarget{a00038_adc5556509f3754925a306e025256faf0}{}\label{a00038_adc5556509f3754925a306e025256faf0}
+
+
+Parameter for Newmark-\/\+Beta time integration (0.\+5 for 2nd order) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+O\+\_\+\+F\+L\+OW@{L\+\_\+\+N\+O\+\_\+\+F\+L\+OW}}
+\index{L\+\_\+\+N\+O\+\_\+\+F\+L\+OW@{L\+\_\+\+N\+O\+\_\+\+F\+L\+OW}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+O\+\_\+\+F\+L\+OW}{L_NO_FLOW}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+O\+\_\+\+F\+L\+OW}\hypertarget{a00038_a912c608ee692f5d7b0f36defb8a537f5}{}\label{a00038_a912c608ee692f5d7b0f36defb8a537f5}
+
+
+Initialise the domain with no flow. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}}
+\index{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}{L_NUM_LEVELS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS~2}\hypertarget{a00038_a2ce7c3facc5f789b0e201757516539a5}{}\label{a00038_a2ce7c3facc5f789b0e201757516539a5}
+
+
+Levels of refinement (0 = coarse grid only) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS@{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}}
+\index{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS@{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}{L_NUM_REGIONS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS~2}\hypertarget{a00038_a3efeae83589481193d81da498e7f746a}{}\label{a00038_a3efeae83589481193d81da498e7f746a}
+
+
+Number of refined regions (can be arbitrary if L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS = 0) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}}
+\index{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS@{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS}{L_NUM_VELS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+N\+U\+M\+\_\+\+V\+E\+LS~19}\hypertarget{a00038_a947c7e248feb63ae57fb828c03c4c001}{}\label{a00038_a947c7e248feb63ae57fb828c03c4c001}
+
+
+Number of lattice velocities. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}}
+\index{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}{L_OUT_EVERY}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY~1}\hypertarget{a00038_ada886114d207f89d22d045d45a9d7939}{}\label{a00038_ada886114d207f89d22d045d45a9d7939}
+
+
+How many timesteps before whole grid output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}}
+\index{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES@{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES}{L_OUT_EVERY_FORCES}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+R\+Y\+\_\+\+F\+O\+R\+C\+ES~1}\hypertarget{a00038_ae8678291288cf3a20f0e8faf71d3bc0a}{}\label{a00038_ae8678291288cf3a20f0e8faf71d3bc0a}
+
+
+Specific output frequency of body forces. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON@{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}}
+\index{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON@{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON}{L_OUTPUT_PRECISION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+O\+U\+T\+P\+U\+T\+\_\+\+P\+R\+E\+C\+I\+S\+I\+ON~6}\hypertarget{a00038_a33b004cc971d67d0683bb5c634613340}{}\label{a00038_a33b004cc971d67d0683bb5c634613340}
+
+
+Precision of output (for text writers) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX}{L_PADDING_X_MAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+AX~(2.\+0 $\ast$ dh)}\hypertarget{a00038_a6c476a6dddf4c4ac895b73dda415c68f}{}\label{a00038_a6c476a6dddf4c4ac895b73dda415c68f}
+
+
+Padding between X end of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN}{L_PADDING_X_MIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+X\+\_\+\+M\+IN~(-\/2.\+0 $\ast$ dh)}\hypertarget{a00038_ab2be338a86686a7c9e67681e65fc5e9c}{}\label{a00038_ab2be338a86686a7c9e67681e65fc5e9c}
+
+
+Padding between X start of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX}{L_PADDING_Y_MAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+AX~(0.\+0 + 0.\+1)}\hypertarget{a00038_a31925b63729b2a0fe19646952cd5f150}{}\label{a00038_a31925b63729b2a0fe19646952cd5f150}
+
+
+Padding between Y end of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN}{L_PADDING_Y_MIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Y\+\_\+\+M\+IN~({\bf L\+\_\+\+BY} -\/ 0.\+1)}\hypertarget{a00038_a6426d26d05fbf18ec3c791b824fd9c4e}{}\label{a00038_a6426d26d05fbf18ec3c791b824fd9c4e}
+
+
+Padding between Y start of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX}{L_PADDING_Z_MAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+AX~(2.\+0 $\ast$ dh)}\hypertarget{a00038_adb7e1b7879991b8bc904b21205de9f2d}{}\label{a00038_adb7e1b7879991b8bc904b21205de9f2d}
+
+
+Padding between Z end of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}}
+\index{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN@{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN}{L_PADDING_Z_MIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+D\+D\+I\+N\+G\+\_\+\+Z\+\_\+\+M\+IN~(-\/2.\+0 $\ast$ dh)}\hypertarget{a00038_a8f73d2be293f7ec442f3ef0d1c1d405e}{}\label{a00038_a8f73d2be293f7ec442f3ef0d1c1d405e}
+
+
+Padding between Z start of each sub-\/grid and its child edge. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET@{L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET}}
+\index{L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET@{L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET}{L_PARABOLIC_INLET}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+A\+R\+A\+B\+O\+L\+I\+C\+\_\+\+I\+N\+L\+ET}\hypertarget{a00038_a0ed2f334abf8500f4588258eb9882038}{}\label{a00038_a0ed2f334abf8500f4588258eb9882038}
+
+
+Use analytical parabolic inlet profile. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO@{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO}}
+\index{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO@{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO}{L_PHYSICAL_RHO}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+\+R\+HO~1000.\+0}\hypertarget{a00038_adc2ee4c0984850700dfbcc886df23c40}{}\label{a00038_adc2ee4c0984850700dfbcc886df23c40}
+
+
+Reference density in physical units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U@{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}}
+\index{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U@{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U}{L_PHYSICAL_U}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+H\+Y\+S\+I\+C\+A\+L\+\_\+U~1.\+0}\hypertarget{a00038_ae97573d5355d075068079c0aaabfe9da}{}\label{a00038_ae97573d5355d075068079c0aaabfe9da}
+
+
+Reference velocity of the real fluid to model \mbox{[}m/s\mbox{]}. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA@{L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA}}
+\index{L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA@{L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA}{L_PRESSURE_DELTA}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+E\+S\+S\+U\+R\+E\+\_\+\+D\+E\+L\+TA~0.\+1}\hypertarget{a00038_a83485ddb6868f764bdd280124817af6d}{}\label{a00038_a83485ddb6868f764bdd280124817af6d}
+
+
+Sets a desired pressure fluctuation away from L\+\_\+\+R\+H\+O\+IN for a pressure boundary. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X}{L_PROBE_MAX_X}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X~1.\+5}\hypertarget{a00038_ae028a023a189a5c2fe4b4b145225898d}{}\label{a00038_ae028a023a189a5c2fe4b4b145225898d}
+
+
+End position of probe array in X direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y}{L_PROBE_MAX_Y}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y~(1.\+6 + {\bf L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM})}\hypertarget{a00038_ad4d1949147f02f7d1c18cd697f412941}{}\label{a00038_ad4d1949147f02f7d1c18cd697f412941}
+
+
+End position of probe array in Y direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z}{L_PROBE_MAX_Z}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z~0.\+0}\hypertarget{a00038_a8b91911a78fe3d88397f3beae0d246fb}{}\label{a00038_a8b91911a78fe3d88397f3beae0d246fb}
+
+
+End position of probe array in Z direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X}{L_PROBE_MIN_X}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X~0.\+5}\hypertarget{a00038_a81d695bfc85eb9050ec990ef4a773edf}{}\label{a00038_a81d695bfc85eb9050ec990ef4a773edf}
+
+
+Start position of probe array in X direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y}{L_PROBE_MIN_Y}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y~(0.\+4 + {\bf L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM})}\hypertarget{a00038_a7faa67133edb1dbaffb920384336c1cd}{}\label{a00038_a7faa67133edb1dbaffb920384336c1cd}
+
+
+Start position of probe array in Y direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z}{L_PROBE_MIN_Z}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z~0.\+0}\hypertarget{a00038_ab8528ff701014ac0cd45815a00d4c663}{}\label{a00038_ab8528ff701014ac0cd45815a00d4c663}
+
+
+Start position of probe array in Z direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X}{L_PROBE_NUM_X}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X~2}\hypertarget{a00038_af12c525be62ea64dd78f4e73b45df4d7}{}\label{a00038_af12c525be62ea64dd78f4e73b45df4d7}
+
+
+Number of probes in X direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y}{L_PROBE_NUM_Y}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y~5}\hypertarget{a00038_aa4206bd8c2a864f14e0e00aa8e78c43a}{}\label{a00038_aa4206bd8c2a864f14e0e00aa8e78c43a}
+
+
+Number of probes in Y direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z}{L_PROBE_NUM_Z}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z~1}\hypertarget{a00038_ae3be510c7ed8d5394f4207f710c06232}{}\label{a00038_ae3be510c7ed8d5394f4207f710c06232}
+
+
+Number of probes in Z direction. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}}
+\index{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}{L_PROBE_OUT_FREQ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ~1000}\hypertarget{a00038_a3c98e14efc786c44b2bd7e7bb029baad}{}\label{a00038_a3c98e14efc786c44b2bd7e7bb029baad}
+
+
+Write out frequency of probe output. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+RE@{L\+\_\+\+RE}}
+\index{L\+\_\+\+RE@{L\+\_\+\+RE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+RE}{L_RE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+RE~3294}\hypertarget{a00038_a222843d3009b45b3fdad4990c6860a7a}{}\label{a00038_a222843d3009b45b3fdad4990c6860a7a}
+
+
+Desired Reynolds number. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+E\+L\+AX@{L\+\_\+\+R\+E\+L\+AX}}
+\index{L\+\_\+\+R\+E\+L\+AX@{L\+\_\+\+R\+E\+L\+AX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+E\+L\+AX}{L_RELAX}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+E\+L\+AX~0.\+5}\hypertarget{a00038_a64d4484d641b8230d613ef1e207c0a58}{}\label{a00038_a64d4484d641b8230d613ef1e207c0a58}
+
+
+Under-\/relaxation for F\+SI coupling. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON@{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}}
+\index{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON@{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON}{L_RESOLUTION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+E\+S\+O\+L\+U\+T\+I\+ON~12}\hypertarget{a00038_aaa9fb28b40065706416e12b1a5d8e56c}{}\label{a00038_aaa9fb28b40065706416e12b1a5d8e56c}
+
+
+Number of coarse lattice sites per unit length. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}}
+\index{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ@{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ}{L_RESTART_OUT_FREQ}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+E\+S\+T\+A\+R\+T\+\_\+\+O\+U\+T\+\_\+\+F\+R\+EQ~{\bf L\+\_\+\+O\+U\+T\+\_\+\+E\+V\+E\+RY}}\hypertarget{a00038_a9c5c5b7194973689b624d63c08d34d29}{}\label{a00038_a9c5c5b7194973689b624d63c08d34d29}
+
+
+Frequency of write out of restart file. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+R\+H\+O\+IN@{L\+\_\+\+R\+H\+O\+IN}}
+\index{L\+\_\+\+R\+H\+O\+IN@{L\+\_\+\+R\+H\+O\+IN}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+R\+H\+O\+IN}{L_RHOIN}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+R\+H\+O\+IN~1}\hypertarget{a00038_a2ecae09f6f9220788b9eae996e0363df}{}\label{a00038_a2ecae09f6f9220788b9eae996e0363df}
+
+
+Initial density. In lattice units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE@{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}}
+\index{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE@{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}{L_SHOW_TIME_TO_COMPLETE}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+S\+H\+O\+W\+\_\+\+T\+I\+M\+E\+\_\+\+T\+O\+\_\+\+C\+O\+M\+P\+L\+E\+TE}\hypertarget{a00038_a91a8c6e5f3f3c99d28d9d47353573998}{}\label{a00038_a91a8c6e5f3f3c99d28d9d47353573998}
+
+
+Write the estimated time to completion to the terminal. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+T\+I\+M\+E\+S\+T\+EP@{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}}
+\index{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP@{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+T\+I\+M\+E\+S\+T\+EP}{L_TIMESTEP}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+T\+I\+M\+E\+S\+T\+EP~5.\+25e-\/3}\hypertarget{a00038_a72b1340357c4e27518246ef756b6b575}{}\label{a00038_a72b1340357c4e27518246ef756b6b575}
+
+
+The timestep in non-\/dimensional units. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS@{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}}
+\index{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS@{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS}{L_TOTAL_TIMESTEPS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+T\+O\+T\+A\+L\+\_\+\+T\+I\+M\+E\+S\+T\+E\+PS~100}\hypertarget{a00038_adc7906693a4e3fb6c46b454cd1a991db}{}\label{a00038_adc7906693a4e3fb6c46b454cd1a991db}
+
+
+Compute the time-\/averaged values of velocity, density and the velocity products. 
+
+Number of time steps to run simulation for \index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC@{L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC}}
+\index{L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC@{L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC}{L_UNIVERSAL_EPSILON_CALC}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+N\+I\+V\+E\+R\+S\+A\+L\+\_\+\+E\+P\+S\+I\+L\+O\+N\+\_\+\+C\+A\+LC}\hypertarget{a00038_a1fff30f79f8b003896c96a1386cd942d}{}\label{a00038_a1fff30f79f8b003896c96a1386cd942d}
+
+
+Do universal epsilon calculation (should be used if supports from different bodies overlap) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+X0@{L\+\_\+\+U\+X0}}
+\index{L\+\_\+\+U\+X0@{L\+\_\+\+U\+X0}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+X0}{L_UX0}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+X0~1.\+0}\hypertarget{a00038_a7cb557aade012fa1ad020a2c509eda04}{}\label{a00038_a7cb557aade012fa1ad020a2c509eda04}
+
+
+Initial/inlet x-\/velocity. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+Y0@{L\+\_\+\+U\+Y0}}
+\index{L\+\_\+\+U\+Y0@{L\+\_\+\+U\+Y0}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+Y0}{L_UY0}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+Y0~0.\+0}\hypertarget{a00038_af5448285914ac9c1c0582cb6dcfed685}{}\label{a00038_af5448285914ac9c1c0582cb6dcfed685}
+
+
+Initial/inlet y-\/velocity. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+U\+Z0@{L\+\_\+\+U\+Z0}}
+\index{L\+\_\+\+U\+Z0@{L\+\_\+\+U\+Z0}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+U\+Z0}{L_UZ0}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+U\+Z0~0.\+0}\hypertarget{a00038_af308cd5770a5a12dd879bdc73ba26956}{}\label{a00038_af308cd5770a5a12dd879bdc73ba26956}
+
+
+Initial/inlet z-\/velocity. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK@{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK@{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK}{L_WALL_BACK}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+A\+CK~{\bf e\+Fluid}}\hypertarget{a00038_a64b75afedc9a1874ddcbd57ebd63e39c}{}\label{a00038_a64b75afedc9a1874ddcbd57ebd63e39c}
+
+
+BC used on the bottom of the domain. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM@{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM@{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM}{L_WALL_BOTTOM}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+B\+O\+T\+T\+OM~{\bf e\+Solid}}\hypertarget{a00038_a93d3c024df90249d9ac42545f6260c31}{}\label{a00038_a93d3c024df90249d9ac42545f6260c31}
+
+
+BC used on the bottom of the domain. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT}{L_WALL_FRONT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+F\+R\+O\+NT~{\bf e\+Fluid}}\hypertarget{a00038_a9d2199339db969e4fb19db1c1764263e}{}\label{a00038_a9d2199339db969e4fb19db1c1764263e}
+
+
+BC used on the front of the domain. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT}{L_WALL_LEFT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+L\+E\+FT~{\bf e\+Fluid}}\hypertarget{a00038_a7bd2bc60965ae8fac78749a18dc4dc10}{}\label{a00038_a7bd2bc60965ae8fac78749a18dc4dc10}
+
+
+BC used on the left of the domain. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT}{L_WALL_RIGHT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+R\+I\+G\+HT~{\bf e\+Fluid}}\hypertarget{a00038_aa82b894c39df342b7f16348ee2597885}{}\label{a00038_aa82b894c39df342b7f16348ee2597885}
+
+
+BC used on the right of the domain. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK}{L_WALL_THICKNESS_BACK}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+A\+CK~(1.\+0 $\ast$ {\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})}\hypertarget{a00038_a435d44fedd08e00d437ba3002bb6fa0e}{}\label{a00038_a435d44fedd08e00d437ba3002bb6fa0e}
+
+
+Thickness of back (3D) wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM}{L_WALL_THICKNESS_BOTTOM}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+B\+O\+T\+T\+OM~(2.\+0 $\ast$ {\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})}\hypertarget{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{}\label{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}
+
+
+Thickness of wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT}{L_WALL_THICKNESS_FRONT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+F\+R\+O\+NT~(1.\+0 $\ast$ {\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})}\hypertarget{a00038_a29896d629d37501dd3c0dd6b9a5d3f2e}{}\label{a00038_a29896d629d37501dd3c0dd6b9a5d3f2e}
+
+
+Thickness of front (3D) wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT}{L_WALL_THICKNESS_LEFT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+L\+E\+FT~(1.\+0 $\ast$ {\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})}\hypertarget{a00038_a0562ae4e4524adcd63fbd4139b095999}{}\label{a00038_a0562ae4e4524adcd63fbd4139b095999}
+
+
+Thickness of left wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT}{L_WALL_THICKNESS_RIGHT}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+R\+I\+G\+HT~(1.\+0 $\ast$ {\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})}\hypertarget{a00038_a970a1062853d27098de415fb04d7ca3d}{}\label{a00038_a970a1062853d27098de415fb04d7ca3d}
+
+
+Thickness of right wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP}{L_WALL_THICKNESS_TOP}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+H\+I\+C\+K\+N\+E\+S\+S\+\_\+\+T\+OP~(2.\+0 $\ast$ {\bf L\+\_\+\+C\+O\+A\+R\+S\+E\+\_\+\+S\+I\+T\+E\+\_\+\+W\+I\+D\+TH})}\hypertarget{a00038_a817c4ba75364e5ac21d657db7e96f921}{}\label{a00038_a817c4ba75364e5ac21d657db7e96f921}
+
+
+Thickness of top wall. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP}}
+\index{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP@{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP}{L_WALL_TOP}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+A\+L\+L\+\_\+\+T\+OP~{\bf e\+Solid}}\hypertarget{a00038_ae8f331e832b870cb3241f6d8d23009a0}{}\label{a00038_ae8f331e832b870cb3241f6d8d23009a0}
+
+
+BC used on the top of the domain. 
+
+\index{definitions.\+h@{definitions.\+h}!L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS@{L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS}}
+\index{L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS@{L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS}{L_WRITE_TIP_POSITIONS}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+\_\+\+W\+R\+I\+T\+E\+\_\+\+T\+I\+P\+\_\+\+P\+O\+S\+I\+T\+I\+O\+NS}\hypertarget{a00038_a27ac2201e5ea53f32fd854cc6473e162}{}\label{a00038_a27ac2201e5ea53f32fd854cc6473e162}
+
+
+Turn on writing out filament tip positions (only works on flexible filaments) 
+
+\index{definitions.\+h@{definitions.\+h}!L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON@{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}}
+\index{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON@{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON}{LUMA_VERSION}}]{\setlength{\rightskip}{0pt plus 5cm}\#define L\+U\+M\+A\+\_\+\+V\+E\+R\+S\+I\+ON~\char`\"{}1.\+6.\+0\char`\"{}}\hypertarget{a00038_aad986a4e7a930719eb54951337fdf420}{}\label{a00038_aad986a4e7a930719eb54951337fdf420}
+
+
+L\+U\+MA version. 
+
+
+
+\subsection{Variable Documentation}
+\index{definitions.\+h@{definitions.\+h}!c\+Num\+Probes@{c\+Num\+Probes}}
+\index{c\+Num\+Probes@{c\+Num\+Probes}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Num\+Probes}{cNumProbes}}]{\setlength{\rightskip}{0pt plus 5cm}const int c\+Num\+Probes\mbox{[}3\mbox{]} = \{ {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+X}, {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Y}, {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+N\+U\+M\+\_\+Z} \}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_a32d6d2405dcbd016eedd04dd8073af5a}{}\label{a00038_a32d6d2405dcbd016eedd04dd8073af5a}
+\index{definitions.\+h@{definitions.\+h}!c\+Probe\+LimsX@{c\+Probe\+LimsX}}
+\index{c\+Probe\+LimsX@{c\+Probe\+LimsX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Probe\+LimsX}{cProbeLimsX}}]{\setlength{\rightskip}{0pt plus 5cm}const double c\+Probe\+LimsX\mbox{[}2\mbox{]} = \{ {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+X}, {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+X} \}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_a87fb7c7ad2b0e61e88fb91cf1bf5939f}{}\label{a00038_a87fb7c7ad2b0e61e88fb91cf1bf5939f}
+
+
+Limits of X plane for array of probes. 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Probe\+LimsY@{c\+Probe\+LimsY}}
+\index{c\+Probe\+LimsY@{c\+Probe\+LimsY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Probe\+LimsY}{cProbeLimsY}}]{\setlength{\rightskip}{0pt plus 5cm}const double c\+Probe\+LimsY\mbox{[}2\mbox{]} = \{ {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Y}, {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Y} \}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_a9665b16c40cc9e912851619450978c6f}{}\label{a00038_a9665b16c40cc9e912851619450978c6f}
+
+
+Limits of Y plane for array of probes. 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Probe\+LimsZ@{c\+Probe\+LimsZ}}
+\index{c\+Probe\+LimsZ@{c\+Probe\+LimsZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Probe\+LimsZ}{cProbeLimsZ}}]{\setlength{\rightskip}{0pt plus 5cm}const double c\+Probe\+LimsZ\mbox{[}2\mbox{]} = \{ {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+I\+N\+\_\+Z}, {\bf L\+\_\+\+P\+R\+O\+B\+E\+\_\+\+M\+A\+X\+\_\+Z} \}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_a9aef911b5094b209889d8cbd9001d77e}{}\label{a00038_a9aef911b5094b209889d8cbd9001d77e}
+
+
+Limits of Z plane for array of probes. 
+
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+EndX@{c\+Ref\+EndX}}
+\index{c\+Ref\+EndX@{c\+Ref\+EndX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+EndX}{cRefEndX}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+EndX\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_a61aa5ca3588321a09b1aa72bae933eea}{}\label{a00038_a61aa5ca3588321a09b1aa72bae933eea}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+=
+\{
+    \{ 0.0, 0.0 \}, \{ 0.0, 0.0 \}
+\}
+\end{DoxyCode}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+EndY@{c\+Ref\+EndY}}
+\index{c\+Ref\+EndY@{c\+Ref\+EndY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+EndY}{cRefEndY}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+EndY\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_a4bb5438d954456d284125efddc29d355}{}\label{a00038_a4bb5438d954456d284125efddc29d355}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+= 
+\{
+    \{ (\hyperlink{a00038_a299244e9d03053fd7d80509bd0a2361a}{L\_BY} - \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\_COARSE\_SITE\_WIDTH}), (0.0 + 
+      \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\_WALL\_THICKNESS\_BOTTOM} + 0.8) \},
+    \{ (\hyperlink{a00038_a299244e9d03053fd7d80509bd0a2361a}{L\_BY} - \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\_COARSE\_SITE\_WIDTH}), (0.0 + 
+      \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\_WALL\_THICKNESS\_BOTTOM} + 0.4) \}
+\}
+\end{DoxyCode}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+EndZ@{c\+Ref\+EndZ}}
+\index{c\+Ref\+EndZ@{c\+Ref\+EndZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+EndZ}{cRefEndZ}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+EndZ\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_afdc56d7f3bb98f44e36d6c6f411b7b30}{}\label{a00038_afdc56d7f3bb98f44e36d6c6f411b7b30}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+= 
+\{
+    \{ 0.0, 0.0 \}, \{ 0.0, 0.0 \}
+\}
+\end{DoxyCode}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+StartX@{c\+Ref\+StartX}}
+\index{c\+Ref\+StartX@{c\+Ref\+StartX}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+StartX}{cRefStartX}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+StartX\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_aa6629ac6edbe823cf4822969dfc62de5}{}\label{a00038_aa6629ac6edbe823cf4822969dfc62de5}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+=
+\{
+    \{ 0.0, 0.0 \}, \{ 0.0, 0.0 \}
+\}
+\end{DoxyCode}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+StartY@{c\+Ref\+StartY}}
+\index{c\+Ref\+StartY@{c\+Ref\+StartY}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+StartY}{cRefStartY}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+StartY\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_af4e0fe4bb704eada2e7ad08b3745a6e0}{}\label{a00038_af4e0fe4bb704eada2e7ad08b3745a6e0}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+= 
+\{
+    \{ (0.0 + \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\_WALL\_THICKNESS\_BOTTOM} + 1.2), 
+      \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\_COARSE\_SITE\_WIDTH} \},
+    \{ (0.0 + \hyperlink{a00038_a0781430c3a694e3c272f8a1a1ec58ae4}{L\_WALL\_THICKNESS\_BOTTOM} + 1.6), 
+      \hyperlink{a00038_a0950ec7eba65c7d3a2d312403653b1f4}{L\_COARSE\_SITE\_WIDTH} \}
+\}
+\end{DoxyCode}
+\index{definitions.\+h@{definitions.\+h}!c\+Ref\+StartZ@{c\+Ref\+StartZ}}
+\index{c\+Ref\+StartZ@{c\+Ref\+StartZ}!definitions.\+h@{definitions.\+h}}
+\subsubsection[{\texorpdfstring{c\+Ref\+StartZ}{cRefStartZ}}]{\setlength{\rightskip}{0pt plus 5cm}double c\+Ref\+StartZ\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+L\+E\+V\+E\+LS}\mbox{]}\mbox{[}{\bf L\+\_\+\+N\+U\+M\+\_\+\+R\+E\+G\+I\+O\+NS}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{a00038_aa01acdcdc932cdfe4784dd2ade07cfca}{}\label{a00038_aa01acdcdc932cdfe4784dd2ade07cfca}
+{\bfseries Initial value\+:}
+\begin{DoxyCode}
+= 
+\{
+    \{ 0.0, 0.0 \}, \{ 0.0, 0.0 \}
+\}
+\end{DoxyCode}

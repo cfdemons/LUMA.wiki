@@ -1,0 +1,916 @@
+\hypertarget{class_object_manager}{}\section{Object\+Manager Class Reference}
+\label{class_object_manager}\index{Object\+Manager@{Object\+Manager}}
+
+
+Object Manager class.  
+
+
+
+
+{\ttfamily \#include $<$Object\+Manager.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \hyperlink{class_object_manager_a7572479a6ce3b71ddfd956cb34d9f2d4}{ibm\+\_\+apply} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, bool do\+Sub\+Iterate)
+\begin{DoxyCompactList}\small\item\em Perform the I\+BM step. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_aa4e5e286a6fe1d9fcaf393ffed329250}{ibm\+\_\+initialise} ()
+\begin{DoxyCompactList}\small\item\em Initialise the array of i\+Bodies. \end{DoxyCompactList}\item 
+double \hyperlink{class_object_manager_aa3445d1c1bbebc148b6ed634c89ded80}{ibm\+\_\+delta\+Kernel} (double rad, double dilation)
+\begin{DoxyCompactList}\small\item\em Method to evaluate delta kernel at supplied location. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a3fa01a503ea4134467ca76f0c9a116a3}{ibm\+\_\+interpolate} (int level)
+\begin{DoxyCompactList}\small\item\em Interpolate velocity field onto markers. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a177f639b2f118d4204568766e55bd079}{ibm\+\_\+spread} (int level)
+\begin{DoxyCompactList}\small\item\em Spread restorative force back onto marker support. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a52c39cfeba1fa47dd3ef29d8774c9856}{ibm\+\_\+update\+Macroscopic} (int level)
+\begin{DoxyCompactList}\small\item\em Update the macroscopic values at the support points. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a446cbe939b109e463fc9125b3bf8d2f8}{ibm\+\_\+find\+Support} (int ib)
+\begin{DoxyCompactList}\small\item\em Finds support points for i\+Body. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a749fe1072178eae6b115229e4d0d1c8c}{ibm\+\_\+initialise\+Support} (int ib, int m, std\+::vector$<$ double $>$ \&estimated\+\_\+position)
+\begin{DoxyCompactList}\small\item\em Initialise data associated with support points found. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a54941994edf9c4a7e48802fd791ea858}{ibm\+\_\+compute\+Force} (int level)
+\begin{DoxyCompactList}\small\item\em Compute restorative force at each marker in a body. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a3de75fe2f472c814ee39e65ac26c3b15}{ibm\+\_\+find\+Epsilon} (int level)
+\begin{DoxyCompactList}\small\item\em Compute epsilon for a given i\+Body. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a18be7b93d55d51075aa00e4c96f4c9b9}{ibm\+\_\+compute\+Ds} (int level)
+\begin{DoxyCompactList}\small\item\em Compute ds for each marker. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a3c7aba99d006a984a4a48663ea88c731}{ibm\+\_\+move\+Bodies} (int level)
+\begin{DoxyCompactList}\small\item\em Moves i\+Bodies after applying I\+BM. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a3a1de49190982c87af4edfedcbfd0471}{ibm\+\_\+finalise\+Read\+In} (int i\+Body\+ID)
+\begin{DoxyCompactList}\small\item\em Some final setup required for I\+BM after geometry read-\/in. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_ad18d553b6dc4eed3131b6774f1253ff6}{ibm\+\_\+universal\+Epsilon\+Gather} (int level, \hyperlink{class_i_b_body}{I\+B\+Body} \&i\+Body\+Tmp)
+\begin{DoxyCompactList}\small\item\em Gather all the markers into the temporary i\+Body vector. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a99d42b1f8faec3ddb2adda6e316e8f96}{ibm\+\_\+universal\+Epsilon\+Scatter} (int level, \hyperlink{class_i_b_body}{I\+B\+Body} \&i\+Body\+Tmp)
+\begin{DoxyCompactList}\small\item\em Spread all the epsilon values to all ranks which own markers. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a1791808bcadc8c6c93f81eeff32b9e9a}{ibm\+\_\+sub\+Iterate} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g)
+\begin{DoxyCompactList}\small\item\em Do sub-\/iteration to enforce correct kinematic condition at interface. \end{DoxyCompactList}\item 
+double \hyperlink{class_object_manager_a5426d0e56cbc308dd12a48f63c625313}{ibm\+\_\+check\+Vel\+Diff} (int level)
+\begin{DoxyCompactList}\small\item\em Compute residual for subiteration step. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a2bd48fa4992308afc188f516be639d46}{ibm\+\_\+debug\+\_\+epsilon} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out epsilon info. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a5b1396acd9c2681c8904a29d6b43e125}{ibm\+\_\+debug\+\_\+interp\+Vel} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out interpolate velocities. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a1d5f305cee9c1f85fbf06f297df35208}{ibm\+\_\+debug\+\_\+marker\+Force} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out marker forces. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a16d6b874765638cd221b9f7a4927425e}{ibm\+\_\+debug\+\_\+marker\+Position} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out marker positions for debugging. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_adeb39aad443a59ef815b3491ee918c5d}{ibm\+\_\+debug\+\_\+support\+Info} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out support point info. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_af9191115e65c7ebf06e8d4e1f0337a1e}{ibm\+\_\+debug\+\_\+support\+Vel} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out support point velocities. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a1296c6efe6834b0112780ca33672ecec}{ibm\+\_\+debug\+\_\+support\+Force} (int ib)
+\begin{DoxyCompactList}\small\item\em Write out support point forces. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a689a3bebdd41b3f3f1f67cb9afabf392}{ibm\+\_\+update\+M\+P\+I\+Comms} (int level)
+\begin{DoxyCompactList}\small\item\em Build M\+P\+I-\/\+I\+BM comm classes. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a2c55dd9a4189b9c04d73a361bbf3d030}{ibm\+\_\+interpolate\+Off\+Rank\+Vels} (int level)
+\begin{DoxyCompactList}\small\item\em Pass velocity values from support site which exist off-\/rank. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_ae994d7df28dac4fb01abfac21d812a0b}{ibm\+\_\+spread\+Off\+Rank\+Forces} (int level)
+\begin{DoxyCompactList}\small\item\em Spread forces to support site which exist off-\/rank. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a2236de1b2d825096397453570a86d49f}{ibm\+\_\+update\+Markers} (int level)
+\begin{DoxyCompactList}\small\item\em Update new markers across all ranks. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a2837cf1ceb5e95b895e1aa67c995260c}{add\+Bounceback\+Object} (Geom\+Packed $\ast$geom, \hyperlink{class_p_cpts}{P\+Cpts} $\ast$\+\_\+\+P\+Cpts)
+\begin{DoxyCompactList}\small\item\em Adds a bounce-\/back body to the grid by labelling sites. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a783b072cd2a71ea80000f0cfde1cd0d0}{add\+Bounceback\+Object} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, Geom\+Packed $\ast$geom, \hyperlink{class_p_cpts}{P\+Cpts} $\ast$\+\_\+\+P\+Cpts)
+\begin{DoxyCompactList}\small\item\em Adds a bounce-\/back body to the grid by labelling sites. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a6a35b34d77e7cd56060a6953d0d0860a}{compute\+Lift\+Drag} (int i, int j, int k, \hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g)
+\begin{DoxyCompactList}\small\item\em Compute forces on a BB rigid object. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_aec4dd0bd201ada16b53da381685ca190}{compute\+Lift\+Drag} (int v, int id, \hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g, int marker\+ID)
+\begin{DoxyCompactList}\small\item\em Compute forces on a B\+FL rigid object. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a01d09ffc272f772913b9c45203b10846}{reset\+Momex\+Body\+Forces} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$grid)
+\begin{DoxyCompactList}\small\item\em Resets the body force members prior to a new force calculation using momentum exchange. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a58efb772abdc0f870b0b5ae19e41abf0}{io\+\_\+vtk\+Body\+Writer} (int tval)
+\begin{DoxyCompactList}\small\item\em Wrapper for writing body position data to V\+TK file. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a3154919ac379f54a6fa528372cc0de86}{io\+\_\+vtk\+F\+E\+M\+Writer} (int tval)
+\begin{DoxyCompactList}\small\item\em Write out F\+EM body to V\+TK. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_aca1fa71a37c8e02ebe40fdc932350c15}{io\+\_\+write\+Body\+Position} (int timestep)
+\begin{DoxyCompactList}\small\item\em Write out position of immersed boundary bodies. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a0bb5cdb6f4df87bcf3ed7797d48611ce}{io\+\_\+write\+Lift\+Drag} ()
+\begin{DoxyCompactList}\small\item\em Write out forces on the markers of immersed boundary bodies. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_aaa4689c73e755a1214356154a76a06fa}{io\+\_\+restart} (\hyperlink{_enumerations_8h_ad1926c22ad82853adff44c4b76b97827}{e\+I\+O\+Flag} I\+O\+\_\+flag, int level)
+\begin{DoxyCompactList}\small\item\em Read/write body information to restart file. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_afbe2bb4a5e9cccb26b813ee7bc637487}{io\+\_\+read\+In\+Cloud} (\hyperlink{class_p_cpts}{P\+Cpts} $\ast$\&\+\_\+\+P\+Cpts, Geom\+Packed $\ast$geom)
+\begin{DoxyCompactList}\small\item\em Read in point cloud data. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a9a83a90f31f0eee6cd5bf7c3b9e27db2}{io\+\_\+write\+Forces\+On\+Objects} (double tval)
+\begin{DoxyCompactList}\small\item\em Write out the forces on a solid object. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_ac1b0ff8a141d158e0161a3ce08bafca6}{io\+\_\+read\+In\+Geom\+Config} ()
+\begin{DoxyCompactList}\small\item\em Read in geometry config file. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_a84425b6301c3f389125d5bfe7cd6f895}{io\+\_\+write\+Tip\+Positions} (int t)
+\begin{DoxyCompactList}\small\item\em Write out tip positions of flexible filaments. \end{DoxyCompactList}\item 
+void \hyperlink{class_object_manager_adf33763d0288c4723439c19ad49d4d76}{toggle\+Debug\+Stream} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g)
+\end{DoxyCompactItemize}
+\subsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \hyperlink{class_object_manager}{Object\+Manager} $\ast$ \hyperlink{class_object_manager_acf7a2f12f034c76d9e3a5aa5837dddb5}{get\+Instance} ()
+\begin{DoxyCompactList}\small\item\em Get instance method. \end{DoxyCompactList}\item 
+static void \hyperlink{class_object_manager_a5945decc43eb5fdeaaad101fa7aa282f}{destroy\+Instance} ()
+\begin{DoxyCompactList}\small\item\em Destroy instance method. \end{DoxyCompactList}\item 
+static \hyperlink{class_object_manager}{Object\+Manager} $\ast$ \hyperlink{class_object_manager_a3c648f3d7388df47db0db9fcb4b8b618}{get\+Instance} (\hyperlink{class_grid_obj}{Grid\+Obj} $\ast$g)
+\begin{DoxyCompactList}\small\item\em Overloaded get instance passing in pointer to grid hierarchy. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\subsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \hyperlink{class_object_manager_a55cfec1721fb1b9d9e7592bd6288c998}{Grid\+Obj}
+\item 
+class \hyperlink{class_object_manager_a831466b4226dde3791b04756e4cfa6fc}{Mpi\+Manager}
+\end{DoxyCompactItemize}
+
+
+\subsection{Detailed Description}
+Object Manager class. 
+
+Class to manage all objects in the domain from creation through manipulation to destruction. 
+
+\subsection{Member Function Documentation}
+\index{Object\+Manager@{Object\+Manager}!add\+Bounceback\+Object@{add\+Bounceback\+Object}}
+\index{add\+Bounceback\+Object@{add\+Bounceback\+Object}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{add\+Bounceback\+Object(\+Geom\+Packed $\ast$geom, P\+Cpts $\ast$\+\_\+\+P\+Cpts)}{addBouncebackObject(GeomPacked *geom, PCpts *_PCpts)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::add\+Bounceback\+Object (
+\begin{DoxyParamCaption}
+\item[{Geom\+Packed $\ast$}]{geom, }
+\item[{{\bf P\+Cpts} $\ast$}]{\+\_\+\+P\+Cpts}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a2837cf1ceb5e95b895e1aa67c995260c}{}\label{class_object_manager_a2837cf1ceb5e95b895e1aa67c995260c}
+
+
+Adds a bounce-\/back body to the grid by labelling sites. 
+
+Override of the usual method which tries to place the object on the finest grid it can rather than a given grid. This will allow objects to span multiple levels.
+
+
+\begin{DoxyParams}{Parameters}
+{\em geom} & pointer to structure containing object information read from config file. \\
+\hline
+{\em \+\_\+\+P\+Cpts} & pointer to point cloud information. \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!add\+Bounceback\+Object@{add\+Bounceback\+Object}}
+\index{add\+Bounceback\+Object@{add\+Bounceback\+Object}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{add\+Bounceback\+Object(\+Grid\+Obj $\ast$g, Geom\+Packed $\ast$geom, P\+Cpts $\ast$\+\_\+\+P\+Cpts)}{addBouncebackObject(GridObj *g, GeomPacked *geom, PCpts *_PCpts)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::add\+Bounceback\+Object (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{Geom\+Packed $\ast$}]{geom, }
+\item[{{\bf P\+Cpts} $\ast$}]{\+\_\+\+P\+Cpts}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a783b072cd2a71ea80000f0cfde1cd0d0}{}\label{class_object_manager_a783b072cd2a71ea80000f0cfde1cd0d0}
+
+
+Adds a bounce-\/back body to the grid by labelling sites. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & pointer to grid on which object resides. \\
+\hline
+{\em geom} & pointer to structure containing object information read from config file. \\
+\hline
+{\em \+\_\+\+P\+Cpts} & pointer to point cloud information. \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!compute\+Lift\+Drag@{compute\+Lift\+Drag}}
+\index{compute\+Lift\+Drag@{compute\+Lift\+Drag}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{compute\+Lift\+Drag(int i, int j, int k, Grid\+Obj $\ast$g)}{computeLiftDrag(int i, int j, int k, GridObj *g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::compute\+Lift\+Drag (
+\begin{DoxyParamCaption}
+\item[{int}]{i, }
+\item[{int}]{j, }
+\item[{int}]{k, }
+\item[{{\bf Grid\+Obj} $\ast$}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a6a35b34d77e7cd56060a6953d0d0860a}{}\label{class_object_manager_a6a35b34d77e7cd56060a6953d0d0860a}
+
+
+Compute forces on a BB rigid object. 
+
+Uses momentum exchange to compute forces on rigid bodies. Currently working with bounce-\/back objects only. There is no bounding box so if we have walls in the domain they will be counted as well.
+
+
+\begin{DoxyParams}{Parameters}
+{\em i} & local i-\/index of solid site. \\
+\hline
+{\em j} & local j-\/index of solid site. \\
+\hline
+{\em k} & local k-\/index of solid site. \\
+\hline
+{\em g} & pointer to grid on which object resides. \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!compute\+Lift\+Drag@{compute\+Lift\+Drag}}
+\index{compute\+Lift\+Drag@{compute\+Lift\+Drag}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{compute\+Lift\+Drag(int v, int id, Grid\+Obj $\ast$g, int marker\+I\+D)}{computeLiftDrag(int v, int id, GridObj *g, int markerID)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::compute\+Lift\+Drag (
+\begin{DoxyParamCaption}
+\item[{int}]{v, }
+\item[{int}]{id, }
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{int}]{marker\+ID}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_aec4dd0bd201ada16b53da381685ca190}{}\label{class_object_manager_aec4dd0bd201ada16b53da381685ca190}
+
+
+Compute forces on a B\+FL rigid object. 
+
+Uses momentum exchange to compute forces on a marker than makes up a B\+FL body. Currently only works with a single B\+FL body but can easily be upgraded.
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & lattice direction of link being considered. \\
+\hline
+{\em id} & collapsed ijk index for site on which B\+FL BC is being applied. \\
+\hline
+{\em g} & pointer to grid on which marker resides. \\
+\hline
+{\em marker\+ID} & id of marker on which force is to be updated. \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!destroy\+Instance@{destroy\+Instance}}
+\index{destroy\+Instance@{destroy\+Instance}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{destroy\+Instance()}{destroyInstance()}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::destroy\+Instance (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{class_object_manager_a5945decc43eb5fdeaaad101fa7aa282f}{}\label{class_object_manager_a5945decc43eb5fdeaaad101fa7aa282f}
+
+
+Destroy instance method. 
+
+Instance destuctor. \index{Object\+Manager@{Object\+Manager}!get\+Instance@{get\+Instance}}
+\index{get\+Instance@{get\+Instance}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{get\+Instance()}{getInstance()}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Object\+Manager} $\ast$ Object\+Manager\+::get\+Instance (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{class_object_manager_acf7a2f12f034c76d9e3a5aa5837dddb5}{}\label{class_object_manager_acf7a2f12f034c76d9e3a5aa5837dddb5}
+
+
+Get instance method. 
+
+Instance creator. \index{Object\+Manager@{Object\+Manager}!get\+Instance@{get\+Instance}}
+\index{get\+Instance@{get\+Instance}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{get\+Instance(\+Grid\+Obj $\ast$g)}{getInstance(GridObj *g)}}]{\setlength{\rightskip}{0pt plus 5cm}{\bf Object\+Manager} $\ast$ Object\+Manager\+::get\+Instance (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [static]}}\hypertarget{class_object_manager_a3c648f3d7388df47db0db9fcb4b8b618}{}\label{class_object_manager_a3c648f3d7388df47db0db9fcb4b8b618}
+
+
+Overloaded get instance passing in pointer to grid hierarchy. 
+
+Instance creator with grid hierarchy assignment.
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & pointer to grid hierarchy. \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+apply@{ibm\+\_\+apply}}
+\index{ibm\+\_\+apply@{ibm\+\_\+apply}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+apply(\+Grid\+Obj $\ast$g, bool do\+Sub\+Iterate)}{ibm_apply(GridObj *g, bool doSubIterate)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+apply (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{bool}]{do\+Sub\+Iterate}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a7572479a6ce3b71ddfd956cb34d9f2d4}{}\label{class_object_manager_a7572479a6ce3b71ddfd956cb34d9f2d4}
+
+
+Perform the I\+BM step. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & pointer to current grid \\
+\hline
+{\em do\+Sub\+Iterate} & flag to switch sub-\/iterations on \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+check\+Vel\+Diff@{ibm\+\_\+check\+Vel\+Diff}}
+\index{ibm\+\_\+check\+Vel\+Diff@{ibm\+\_\+check\+Vel\+Diff}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+check\+Vel\+Diff(int level)}{ibm_checkVelDiff(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}double Object\+Manager\+::ibm\+\_\+check\+Vel\+Diff (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a5426d0e56cbc308dd12a48f63c625313}{}\label{class_object_manager_a5426d0e56cbc308dd12a48f63c625313}
+
+
+Compute residual for subiteration step. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+compute\+Ds@{ibm\+\_\+compute\+Ds}}
+\index{ibm\+\_\+compute\+Ds@{ibm\+\_\+compute\+Ds}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+compute\+Ds(int level)}{ibm_computeDs(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+compute\+Ds (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a18be7b93d55d51075aa00e4c96f4c9b9}{}\label{class_object_manager_a18be7b93d55d51075aa00e4c96f4c9b9}
+
+
+Compute ds for each marker. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+compute\+Force@{ibm\+\_\+compute\+Force}}
+\index{ibm\+\_\+compute\+Force@{ibm\+\_\+compute\+Force}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+compute\+Force(int level)}{ibm_computeForce(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+compute\+Force (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a54941994edf9c4a7e48802fd791ea858}{}\label{class_object_manager_a54941994edf9c4a7e48802fd791ea858}
+
+
+Compute restorative force at each marker in a body. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+epsilon@{ibm\+\_\+debug\+\_\+epsilon}}
+\index{ibm\+\_\+debug\+\_\+epsilon@{ibm\+\_\+debug\+\_\+epsilon}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+epsilon(int ib)}{ibm_debug_epsilon(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+epsilon (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a2bd48fa4992308afc188f516be639d46}{}\label{class_object_manager_a2bd48fa4992308afc188f516be639d46}
+
+
+Write out epsilon info. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+interp\+Vel@{ibm\+\_\+debug\+\_\+interp\+Vel}}
+\index{ibm\+\_\+debug\+\_\+interp\+Vel@{ibm\+\_\+debug\+\_\+interp\+Vel}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+interp\+Vel(int ib)}{ibm_debug_interpVel(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+interp\+Vel (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a5b1396acd9c2681c8904a29d6b43e125}{}\label{class_object_manager_a5b1396acd9c2681c8904a29d6b43e125}
+
+
+Write out interpolate velocities. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+marker\+Force@{ibm\+\_\+debug\+\_\+marker\+Force}}
+\index{ibm\+\_\+debug\+\_\+marker\+Force@{ibm\+\_\+debug\+\_\+marker\+Force}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+marker\+Force(int ib)}{ibm_debug_markerForce(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+marker\+Force (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a1d5f305cee9c1f85fbf06f297df35208}{}\label{class_object_manager_a1d5f305cee9c1f85fbf06f297df35208}
+
+
+Write out marker forces. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+marker\+Position@{ibm\+\_\+debug\+\_\+marker\+Position}}
+\index{ibm\+\_\+debug\+\_\+marker\+Position@{ibm\+\_\+debug\+\_\+marker\+Position}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+marker\+Position(int ib)}{ibm_debug_markerPosition(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+marker\+Position (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a16d6b874765638cd221b9f7a4927425e}{}\label{class_object_manager_a16d6b874765638cd221b9f7a4927425e}
+
+
+Write out marker positions for debugging. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+support\+Force@{ibm\+\_\+debug\+\_\+support\+Force}}
+\index{ibm\+\_\+debug\+\_\+support\+Force@{ibm\+\_\+debug\+\_\+support\+Force}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+support\+Force(int ib)}{ibm_debug_supportForce(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+support\+Force (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a1296c6efe6834b0112780ca33672ecec}{}\label{class_object_manager_a1296c6efe6834b0112780ca33672ecec}
+
+
+Write out support point forces. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+support\+Info@{ibm\+\_\+debug\+\_\+support\+Info}}
+\index{ibm\+\_\+debug\+\_\+support\+Info@{ibm\+\_\+debug\+\_\+support\+Info}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+support\+Info(int ib)}{ibm_debug_supportInfo(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+support\+Info (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_adeb39aad443a59ef815b3491ee918c5d}{}\label{class_object_manager_adeb39aad443a59ef815b3491ee918c5d}
+
+
+Write out support point info. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+debug\+\_\+support\+Vel@{ibm\+\_\+debug\+\_\+support\+Vel}}
+\index{ibm\+\_\+debug\+\_\+support\+Vel@{ibm\+\_\+debug\+\_\+support\+Vel}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+debug\+\_\+support\+Vel(int ib)}{ibm_debug_supportVel(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+debug\+\_\+support\+Vel (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_af9191115e65c7ebf06e8d4e1f0337a1e}{}\label{class_object_manager_af9191115e65c7ebf06e8d4e1f0337a1e}
+
+
+Write out support point velocities. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & index of \hyperlink{class_i_b_body}{I\+B\+Body} \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+delta\+Kernel@{ibm\+\_\+delta\+Kernel}}
+\index{ibm\+\_\+delta\+Kernel@{ibm\+\_\+delta\+Kernel}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+delta\+Kernel(double rad, double dilation)}{ibm_deltaKernel(double rad, double dilation)}}]{\setlength{\rightskip}{0pt plus 5cm}double Object\+Manager\+::ibm\+\_\+delta\+Kernel (
+\begin{DoxyParamCaption}
+\item[{double}]{radius, }
+\item[{double}]{dilation}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_aa3445d1c1bbebc148b6ed634c89ded80}{}\label{class_object_manager_aa3445d1c1bbebc148b6ed634c89ded80}
+
+
+Method to evaluate delta kernel at supplied location. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em radius} & distance \\
+\hline
+{\em dilation} & dilation parameter \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+delta value 
+\end{DoxyReturn}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+finalise\+Read\+In@{ibm\+\_\+finalise\+Read\+In}}
+\index{ibm\+\_\+finalise\+Read\+In@{ibm\+\_\+finalise\+Read\+In}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+finalise\+Read\+In(int i\+Body\+I\+D)}{ibm_finaliseReadIn(int iBodyID)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+finalise\+Read\+In (
+\begin{DoxyParamCaption}
+\item[{int}]{i\+Body\+ID}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a3a1de49190982c87af4edfedcbfd0471}{}\label{class_object_manager_a3a1de49190982c87af4edfedcbfd0471}
+
+
+Some final setup required for I\+BM after geometry read-\/in. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em i\+Body\+ID} & global body ID \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+find\+Epsilon@{ibm\+\_\+find\+Epsilon}}
+\index{ibm\+\_\+find\+Epsilon@{ibm\+\_\+find\+Epsilon}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+find\+Epsilon(int level)}{ibm_findEpsilon(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+find\+Epsilon (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a3de75fe2f472c814ee39e65ac26c3b15}{}\label{class_object_manager_a3de75fe2f472c814ee39e65ac26c3b15}
+
+
+Compute epsilon for a given i\+Body. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+find\+Support@{ibm\+\_\+find\+Support}}
+\index{ibm\+\_\+find\+Support@{ibm\+\_\+find\+Support}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+find\+Support(int ib)}{ibm_findSupport(int ib)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+find\+Support (
+\begin{DoxyParamCaption}
+\item[{int}]{ib}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a446cbe939b109e463fc9125b3bf8d2f8}{}\label{class_object_manager_a446cbe939b109e463fc9125b3bf8d2f8}
+
+
+Finds support points for i\+Body. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & body index \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+initialise@{ibm\+\_\+initialise}}
+\index{ibm\+\_\+initialise@{ibm\+\_\+initialise}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+initialise()}{ibm_initialise()}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+initialise (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_aa4e5e286a6fe1d9fcaf393ffed329250}{}\label{class_object_manager_aa4e5e286a6fe1d9fcaf393ffed329250}
+
+
+Initialise the array of i\+Bodies. 
+
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+initialise\+Support@{ibm\+\_\+initialise\+Support}}
+\index{ibm\+\_\+initialise\+Support@{ibm\+\_\+initialise\+Support}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+initialise\+Support(int ib, int m, std\+::vector$<$ double $>$ \&estimated\+\_\+position)}{ibm_initialiseSupport(int ib, int m, std::vector< double > &estimated_position)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+initialise\+Support (
+\begin{DoxyParamCaption}
+\item[{int}]{ib, }
+\item[{int}]{m, }
+\item[{std\+::vector$<$ double $>$ \&}]{estimated\+\_\+position}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a749fe1072178eae6b115229e4d0d1c8c}{}\label{class_object_manager_a749fe1072178eae6b115229e4d0d1c8c}
+
+
+Initialise data associated with support points found. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em ib} & body index \\
+\hline
+{\em m} & marker index \\
+\hline
+{\em estimated\+\_\+position} & position of support point \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+interpolate@{ibm\+\_\+interpolate}}
+\index{ibm\+\_\+interpolate@{ibm\+\_\+interpolate}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+interpolate(int level)}{ibm_interpolate(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+interpolate (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a3fa01a503ea4134467ca76f0c9a116a3}{}\label{class_object_manager_a3fa01a503ea4134467ca76f0c9a116a3}
+
+
+Interpolate velocity field onto markers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+interpolate\+Off\+Rank\+Vels@{ibm\+\_\+interpolate\+Off\+Rank\+Vels}}
+\index{ibm\+\_\+interpolate\+Off\+Rank\+Vels@{ibm\+\_\+interpolate\+Off\+Rank\+Vels}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+interpolate\+Off\+Rank\+Vels(int level)}{ibm_interpolateOffRankVels(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+interpolate\+Off\+Rank\+Vels (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a2c55dd9a4189b9c04d73a361bbf3d030}{}\label{class_object_manager_a2c55dd9a4189b9c04d73a361bbf3d030}
+
+
+Pass velocity values from support site which exist off-\/rank. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+move\+Bodies@{ibm\+\_\+move\+Bodies}}
+\index{ibm\+\_\+move\+Bodies@{ibm\+\_\+move\+Bodies}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+move\+Bodies(int level)}{ibm_moveBodies(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+move\+Bodies (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a3c7aba99d006a984a4a48663ea88c731}{}\label{class_object_manager_a3c7aba99d006a984a4a48663ea88c731}
+
+
+Moves i\+Bodies after applying I\+BM. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+spread@{ibm\+\_\+spread}}
+\index{ibm\+\_\+spread@{ibm\+\_\+spread}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+spread(int level)}{ibm_spread(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+spread (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a177f639b2f118d4204568766e55bd079}{}\label{class_object_manager_a177f639b2f118d4204568766e55bd079}
+
+
+Spread restorative force back onto marker support. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+spread\+Off\+Rank\+Forces@{ibm\+\_\+spread\+Off\+Rank\+Forces}}
+\index{ibm\+\_\+spread\+Off\+Rank\+Forces@{ibm\+\_\+spread\+Off\+Rank\+Forces}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+spread\+Off\+Rank\+Forces(int level)}{ibm_spreadOffRankForces(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+spread\+Off\+Rank\+Forces (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_ae994d7df28dac4fb01abfac21d812a0b}{}\label{class_object_manager_ae994d7df28dac4fb01abfac21d812a0b}
+
+
+Spread forces to support site which exist off-\/rank. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+sub\+Iterate@{ibm\+\_\+sub\+Iterate}}
+\index{ibm\+\_\+sub\+Iterate@{ibm\+\_\+sub\+Iterate}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+sub\+Iterate(\+Grid\+Obj $\ast$g)}{ibm_subIterate(GridObj *g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+sub\+Iterate (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a1791808bcadc8c6c93f81eeff32b9e9a}{}\label{class_object_manager_a1791808bcadc8c6c93f81eeff32b9e9a}
+
+
+Do sub-\/iteration to enforce correct kinematic condition at interface. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em g} & pointer to current grid \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+universal\+Epsilon\+Gather@{ibm\+\_\+universal\+Epsilon\+Gather}}
+\index{ibm\+\_\+universal\+Epsilon\+Gather@{ibm\+\_\+universal\+Epsilon\+Gather}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+universal\+Epsilon\+Gather(int level, I\+B\+Body \&i\+Body\+Tmp)}{ibm_universalEpsilonGather(int level, IBBody &iBodyTmp)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+universal\+Epsilon\+Gather (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{{\bf I\+B\+Body} \&}]{i\+Body\+Tmp}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_ad18d553b6dc4eed3131b6774f1253ff6}{}\label{class_object_manager_ad18d553b6dc4eed3131b6774f1253ff6}
+
+
+Gather all the markers into the temporary i\+Body vector. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+{\em i\+Body\+Tmp} & container for all markers in entire simulation \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+universal\+Epsilon\+Scatter@{ibm\+\_\+universal\+Epsilon\+Scatter}}
+\index{ibm\+\_\+universal\+Epsilon\+Scatter@{ibm\+\_\+universal\+Epsilon\+Scatter}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+universal\+Epsilon\+Scatter(int level, I\+B\+Body \&i\+Body\+Tmp)}{ibm_universalEpsilonScatter(int level, IBBody &iBodyTmp)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+universal\+Epsilon\+Scatter (
+\begin{DoxyParamCaption}
+\item[{int}]{level, }
+\item[{{\bf I\+B\+Body} \&}]{i\+Body\+Tmp}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a99d42b1f8faec3ddb2adda6e316e8f96}{}\label{class_object_manager_a99d42b1f8faec3ddb2adda6e316e8f96}
+
+
+Spread all the epsilon values to all ranks which own markers. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level. \\
+\hline
+{\em i\+Body\+Tmp} & container for all markers in entire simulation \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+update\+Macroscopic@{ibm\+\_\+update\+Macroscopic}}
+\index{ibm\+\_\+update\+Macroscopic@{ibm\+\_\+update\+Macroscopic}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+update\+Macroscopic(int level)}{ibm_updateMacroscopic(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+update\+Macroscopic (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a52c39cfeba1fa47dd3ef29d8774c9856}{}\label{class_object_manager_a52c39cfeba1fa47dd3ef29d8774c9856}
+
+
+Update the macroscopic values at the support points. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+update\+Markers@{ibm\+\_\+update\+Markers}}
+\index{ibm\+\_\+update\+Markers@{ibm\+\_\+update\+Markers}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+update\+Markers(int level)}{ibm_updateMarkers(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+update\+Markers (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a2236de1b2d825096397453570a86d49f}{}\label{class_object_manager_a2236de1b2d825096397453570a86d49f}
+
+
+Update new markers across all ranks. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!ibm\+\_\+update\+M\+P\+I\+Comms@{ibm\+\_\+update\+M\+P\+I\+Comms}}
+\index{ibm\+\_\+update\+M\+P\+I\+Comms@{ibm\+\_\+update\+M\+P\+I\+Comms}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{ibm\+\_\+update\+M\+P\+I\+Comms(int level)}{ibm_updateMPIComms(int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::ibm\+\_\+update\+M\+P\+I\+Comms (
+\begin{DoxyParamCaption}
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a689a3bebdd41b3f3f1f67cb9afabf392}{}\label{class_object_manager_a689a3bebdd41b3f3f1f67cb9afabf392}
+
+
+Build M\+P\+I-\/\+I\+BM comm classes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+read\+In\+Cloud@{io\+\_\+read\+In\+Cloud}}
+\index{io\+\_\+read\+In\+Cloud@{io\+\_\+read\+In\+Cloud}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+read\+In\+Cloud(\+P\+Cpts $\ast$\&\+\_\+\+P\+Cpts, Geom\+Packed $\ast$geom)}{io_readInCloud(PCpts *&_PCpts, GeomPacked *geom)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+read\+In\+Cloud (
+\begin{DoxyParamCaption}
+\item[{{\bf P\+Cpts} $\ast$\&}]{\+\_\+\+P\+Cpts, }
+\item[{Geom\+Packed $\ast$}]{geom}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_afbe2bb4a5e9cccb26b813ee7bc637487}{}\label{class_object_manager_afbe2bb4a5e9cccb26b813ee7bc637487}
+
+
+Read in point cloud data. 
+
+Input data must be in tab separated, 3-\/column format in the input directory.
+
+
+\begin{DoxyParams}{Parameters}
+{\em \+\_\+\+P\+Cpts} & reference to pointer to empty point cloud data container \\
+\hline
+{\em geom} & structure containing object data as parsed from the config file \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+read\+In\+Geom\+Config@{io\+\_\+read\+In\+Geom\+Config}}
+\index{io\+\_\+read\+In\+Geom\+Config@{io\+\_\+read\+In\+Geom\+Config}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+read\+In\+Geom\+Config()}{io_readInGeomConfig()}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+read\+In\+Geom\+Config (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_ac1b0ff8a141d158e0161a3ce08bafca6}{}\label{class_object_manager_ac1b0ff8a141d158e0161a3ce08bafca6}
+
+
+Read in geometry config file. 
+
+Input data must be in correct format as specified in documentation. \index{Object\+Manager@{Object\+Manager}!io\+\_\+restart@{io\+\_\+restart}}
+\index{io\+\_\+restart@{io\+\_\+restart}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+restart(e\+I\+O\+Flag I\+O\+\_\+flag, int level)}{io_restart(eIOFlag IO_flag, int level)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+restart (
+\begin{DoxyParamCaption}
+\item[{{\bf e\+I\+O\+Flag}}]{I\+O\+\_\+flag, }
+\item[{int}]{level}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_aaa4689c73e755a1214356154a76a06fa}{}\label{class_object_manager_aaa4689c73e755a1214356154a76a06fa}
+
+
+Read/write body information to restart file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em I\+O\+\_\+flag} & flag indicating write (true) or read (false) \\
+\hline
+{\em level} & current grid level \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+vtk\+Body\+Writer@{io\+\_\+vtk\+Body\+Writer}}
+\index{io\+\_\+vtk\+Body\+Writer@{io\+\_\+vtk\+Body\+Writer}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+vtk\+Body\+Writer(int tval)}{io_vtkBodyWriter(int tval)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+vtk\+Body\+Writer (
+\begin{DoxyParamCaption}
+\item[{int}]{tval}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a58efb772abdc0f870b0b5ae19e41abf0}{}\label{class_object_manager_a58efb772abdc0f870b0b5ae19e41abf0}
+
+
+Wrapper for writing body position data to V\+TK file. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tval} & time value at which the write out is being performed \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+vtk\+F\+E\+M\+Writer@{io\+\_\+vtk\+F\+E\+M\+Writer}}
+\index{io\+\_\+vtk\+F\+E\+M\+Writer@{io\+\_\+vtk\+F\+E\+M\+Writer}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+vtk\+F\+E\+M\+Writer(int tval)}{io_vtkFEMWriter(int tval)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+vtk\+F\+E\+M\+Writer (
+\begin{DoxyParamCaption}
+\item[{int}]{tval}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a3154919ac379f54a6fa528372cc0de86}{}\label{class_object_manager_a3154919ac379f54a6fa528372cc0de86}
+
+
+Write out F\+EM body to V\+TK. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tval} & time value at which write out is taking place \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+write\+Body\+Position@{io\+\_\+write\+Body\+Position}}
+\index{io\+\_\+write\+Body\+Position@{io\+\_\+write\+Body\+Position}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+write\+Body\+Position(int timestep)}{io_writeBodyPosition(int timestep)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+write\+Body\+Position (
+\begin{DoxyParamCaption}
+\item[{int}]{timestep}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_aca1fa71a37c8e02ebe40fdc932350c15}{}\label{class_object_manager_aca1fa71a37c8e02ebe40fdc932350c15}
+
+
+Write out position of immersed boundary bodies. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em timestep} & current time step \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+write\+Forces\+On\+Objects@{io\+\_\+write\+Forces\+On\+Objects}}
+\index{io\+\_\+write\+Forces\+On\+Objects@{io\+\_\+write\+Forces\+On\+Objects}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+write\+Forces\+On\+Objects(double tval)}{io_writeForcesOnObjects(double tval)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+write\+Forces\+On\+Objects (
+\begin{DoxyParamCaption}
+\item[{double}]{tval}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a9a83a90f31f0eee6cd5bf7c3b9e27db2}{}\label{class_object_manager_a9a83a90f31f0eee6cd5bf7c3b9e27db2}
+
+
+Write out the forces on a solid object. 
+
+Writes out the forces on solid objects in the domain computed using momentum exchange. Each rank writes its own file. Output is a C\+SV file.
+
+
+\begin{DoxyParams}{Parameters}
+{\em tval} & time value at which write out is taking place \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+write\+Lift\+Drag@{io\+\_\+write\+Lift\+Drag}}
+\index{io\+\_\+write\+Lift\+Drag@{io\+\_\+write\+Lift\+Drag}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+write\+Lift\+Drag()}{io_writeLiftDrag()}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+write\+Lift\+Drag (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a0bb5cdb6f4df87bcf3ed7797d48611ce}{}\label{class_object_manager_a0bb5cdb6f4df87bcf3ed7797d48611ce}
+
+
+Write out forces on the markers of immersed boundary bodies. 
+
+\index{Object\+Manager@{Object\+Manager}!io\+\_\+write\+Tip\+Positions@{io\+\_\+write\+Tip\+Positions}}
+\index{io\+\_\+write\+Tip\+Positions@{io\+\_\+write\+Tip\+Positions}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{io\+\_\+write\+Tip\+Positions(int t)}{io_writeTipPositions(int t)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::io\+\_\+write\+Tip\+Positions (
+\begin{DoxyParamCaption}
+\item[{int}]{tval}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a84425b6301c3f389125d5bfe7cd6f895}{}\label{class_object_manager_a84425b6301c3f389125d5bfe7cd6f895}
+
+
+Write out tip positions of flexible filaments. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em tval} & time value at which write out is taking place \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!reset\+Momex\+Body\+Forces@{reset\+Momex\+Body\+Forces}}
+\index{reset\+Momex\+Body\+Forces@{reset\+Momex\+Body\+Forces}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{reset\+Momex\+Body\+Forces(\+Grid\+Obj $\ast$grid)}{resetMomexBodyForces(GridObj *grid)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::reset\+Momex\+Body\+Forces (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{grid}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_a01d09ffc272f772913b9c45203b10846}{}\label{class_object_manager_a01d09ffc272f772913b9c45203b10846}
+
+
+Resets the body force members prior to a new force calculation using momentum exchange. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em grid} & Grid object on which method was called \\
+\hline
+\end{DoxyParams}
+\index{Object\+Manager@{Object\+Manager}!toggle\+Debug\+Stream@{toggle\+Debug\+Stream}}
+\index{toggle\+Debug\+Stream@{toggle\+Debug\+Stream}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{toggle\+Debug\+Stream(\+Grid\+Obj $\ast$g)}{toggleDebugStream(GridObj *g)}}]{\setlength{\rightskip}{0pt plus 5cm}void Object\+Manager\+::toggle\+Debug\+Stream (
+\begin{DoxyParamCaption}
+\item[{{\bf Grid\+Obj} $\ast$}]{g}
+\end{DoxyParamCaption}
+)}\hypertarget{class_object_manager_adf33763d0288c4723439c19ad49d4d76}{}\label{class_object_manager_adf33763d0288c4723439c19ad49d4d76}
+Private method for opening/closing a debugging file 
+\begin{DoxyParams}{Parameters}
+{\em g} & pointer to grid toggling the stream \\
+\hline
+\end{DoxyParams}
+
+
+\subsection{Friends And Related Function Documentation}
+\index{Object\+Manager@{Object\+Manager}!Grid\+Obj@{Grid\+Obj}}
+\index{Grid\+Obj@{Grid\+Obj}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{Grid\+Obj}{GridObj}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Grid\+Obj}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_object_manager_a55cfec1721fb1b9d9e7592bd6288c998}{}\label{class_object_manager_a55cfec1721fb1b9d9e7592bd6288c998}
+\index{Object\+Manager@{Object\+Manager}!Mpi\+Manager@{Mpi\+Manager}}
+\index{Mpi\+Manager@{Mpi\+Manager}!Object\+Manager@{Object\+Manager}}
+\subsubsection[{\texorpdfstring{Mpi\+Manager}{MpiManager}}]{\setlength{\rightskip}{0pt plus 5cm}friend class {\bf Mpi\+Manager}\hspace{0.3cm}{\ttfamily [friend]}}\hypertarget{class_object_manager_a831466b4226dde3791b04756e4cfa6fc}{}\label{class_object_manager_a831466b4226dde3791b04756e4cfa6fc}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{_object_manager_8h}{Object\+Manager.\+h}\item 
+\hyperlink{_object_manager_8cpp}{Object\+Manager.\+cpp}\item 
+\hyperlink{_object_manager__ops__ibm_8cpp}{Object\+Manager\+\_\+ops\+\_\+ibm.\+cpp}\item 
+\hyperlink{_object_manager__ops__ibm__debug_8cpp}{Object\+Manager\+\_\+ops\+\_\+ibm\+\_\+debug.\+cpp}\item 
+\hyperlink{_object_manager__ops__ibm__mpi_8cpp}{Object\+Manager\+\_\+ops\+\_\+ibm\+\_\+mpi.\+cpp}\item 
+\hyperlink{_object_manager__ops__io_8cpp}{Object\+Manager\+\_\+ops\+\_\+io.\+cpp}\end{DoxyCompactItemize}

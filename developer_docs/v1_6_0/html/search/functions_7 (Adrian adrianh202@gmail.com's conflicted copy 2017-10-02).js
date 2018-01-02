@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['geompacked',['GeomPacked',['../a00010.html#a26653064be6a91eb4739a0cf6781a993',1,'ObjectManager::GeomPacked::GeomPacked()'],['../a00010.html#a275df2e936ac1d03282e8b0a294b052d',1,'ObjectManager::GeomPacked::GeomPacked(eObjectType objtype, int bodyID, std::string fileName, int onGridLev, int onGridReg, bool isCentreX, double refX, bool isCentreY, double refY, bool isCentreZ, double refZ, double bodyLength, eCartesianDirection scaleDirection, eMoveableType moveProperty, bool isClamped)']]],
+  ['getactivecellcount',['getActiveCellCount',['../a00011.html#af3196aac27c1fa9422a99c5610b207da',1,'GridManager']]],
+  ['getcellcount',['getCellCount',['../a00011.html#a0c4f1cf6b811ec1fb157d025e416243c',1,'GridManager']]],
+  ['getcoarseindices',['getCoarseIndices',['../a00014.html#a4d3973d2b60fe6cac6e49e8640307958',1,'GridUtils']]],
+  ['getcols',['GetCols',['../a00026.html#af07ac4d0a04e2d1046f4f5a5ce448894',1,'Matrix2D']]],
+  ['getenclosingvoxel',['getEnclosingVoxel',['../a00014.html#a4eaf386de2bdd96502c595e73302c029',1,'GridUtils::getEnclosingVoxel(double x, double y, double z, GridObj const *const g, std::vector&lt; int &gt; *ijk)'],['../a00014.html#a02c27032afa91f879536237b0373e014',1,'GridUtils::getEnclosingVoxel(double x, GridObj const *const g, eCartesianDirection dir, int *ijk)']]],
+  ['getfineindices',['getFineIndices',['../a00014.html#aee47fe58eccee5fffd67bb489fd1c315',1,'GridUtils']]],
+  ['getfinestgrid',['getFinestGrid',['../a00014.html#a311ce564d187bbc2ff838afd6d4bf5f5',1,'GridUtils']]],
+  ['getgrid',['getGrid',['../a00014.html#aa254e11344c3fef9f8e50fb43f25bca4',1,'GridUtils::getGrid(int level, int region, GridObj *&amp;ptr)'],['../a00014.html#a8af73cff3f009b0cc27c71af4dae0780',1,'GridUtils::getGrid(GridObj *const Grids, int level, int region, GridObj *&amp;ptr)']]],
+  ['getinstance',['getInstance',['../a00011.html#ad0bcf6940cee852f8ee35d9e41e0b26a',1,'GridManager::getInstance()'],['../a00027.html#a486e424ae1b9dfa3218d260b0f9a0a2f',1,'MpiManager::getInstance()'],['../a00028.html#acf7a2f12f034c76d9e3a5aa5837dddb5',1,'ObjectManager::getInstance()'],['../a00028.html#a3c648f3d7388df47db0db9fcb4b8b618',1,'ObjectManager::getInstance(GridObj *g)']]],
+  ['getmarkerdata',['getMarkerData',['../a00004.html#a530c704d7737af163c9ed06d42a373f0',1,'Body']]],
+  ['getmpidirection',['getMpiDirection',['../a00014.html#a1a59da2eb58afd9e785b45b23ad962df',1,'GridUtils']]],
+  ['getopposite',['getOpposite',['../a00014.html#af3c54e468658879756c71b01abd028d5',1,'GridUtils']]],
+  ['getrankfromposition',['getRankfromPosition',['../a00014.html#ae2721d1759a2a6a9963b0c1a83e9175f',1,'GridUtils']]],
+  ['getreflect',['getReflect',['../a00014.html#a16db1e594e94f435cf4d67d9655a44ff',1,'GridUtils']]],
+  ['getreynoldsrampcoefficient',['getReynoldsRampCoefficient',['../a00014.html#af73366a2aaebadce36b510069b6f38cc',1,'GridUtils']]],
+  ['getrows',['GetRows',['../a00026.html#a0b2d1d61da819c62f1ccafff0c2a190c',1,'Matrix2D']]],
+  ['getsubgrid',['getSubGrid',['../a00014.html#afd85ebc439f02cefe732fc8bf540cc3d',1,'GridUtils']]],
+  ['getvalidmarkers',['getValidMarkers',['../a00016.html#af078c017cecb773f5e57b1785a32ea64',1,'IBBody']]],
+  ['getvelocityrampcoefficient',['getVelocityRampCoefficient',['../a00014.html#a5401573b2665b26b9aee303091c90bad',1,'GridUtils']]],
+  ['gridmanager',['GridManager',['../a00011.html#a883d4af3c81be5f43f52a7bc89a1c6c1',1,'GridManager']]],
+  ['gridobj',['GridObj',['../a00012.html#acc3416599b59236e87b6b60a07e678af',1,'GridObj::GridObj()'],['../a00012.html#aaadde3417da5f31e1b8b33635487b56e',1,'GridObj::GridObj(int level)'],['../a00012.html#a40600a8b8a286b8299bca8265b62f51b',1,'GridObj::GridObj(int RegionNumber, GridObj &amp;pGrid)']]],
+  ['gridunits',['GridUnits',['../a00013.html#a5f9360a53252d5420a6a785e42feca21',1,'GridUnits']]],
+  ['gridutils',['GridUtils',['../a00014.html#ac15eba0dd3c5953f6ed0645f95479c76',1,'GridUtils']]]
+];

@@ -1,0 +1,112 @@
+\hypertarget{class_matrix2_d}{}\section{Matrix2D$<$ T $>$ Class Template Reference}
+\label{class_matrix2_d}\index{Matrix2\+D$<$ T $>$@{Matrix2\+D$<$ T $>$}}
+
+
+{\ttfamily \#include $<$Matrix.\+h$>$}
+
+\subsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\hyperlink{class_matrix2_d_a950bb2aa76c86e057d91f430d5a27b57}{Matrix2D} ()
+\item 
+\hyperlink{class_matrix2_d_a7653993a5e5caf6c96cdd612535d5cd4}{Matrix2D} (int rows, int cols)
+\item 
+\hyperlink{class_matrix2_d_a6b86d001220161af2136ba49fd8b26b9}{$\sim$\+Matrix2D} ()
+\item 
+size\+\_\+t \hyperlink{class_matrix2_d_af07ac4d0a04e2d1046f4f5a5ce448894}{Get\+Cols} ()
+\item 
+size\+\_\+t \hyperlink{class_matrix2_d_a0b2d1d61da819c62f1ccafff0c2a190c}{Get\+Rows} ()
+\item 
+std\+::valarray$<$ T $>$ \& \hyperlink{class_matrix2_d_a87d9352a3981e0e477c63c1080f6f7c8}{operator\mbox{[}$\,$\mbox{]}} (int i)
+\item 
+std\+::valarray$<$ T $>$ \hyperlink{class_matrix2_d_a40416f44a8deb4902054ec673876b8af}{operator\mbox{[}$\,$\mbox{]}} (int i) const 
+\item 
+void \hyperlink{class_matrix2_d_a494749b34dcc703e27301455f20e122c}{Matrix\+Resize} (int rows, int cols)
+\item 
+\hyperlink{class_matrix2_d}{Matrix2D}$<$ T $>$ \& \hyperlink{class_matrix2_d_afd2e8ffdaed760a5aaa3dcb3c872e676}{operator=} (const \hyperlink{class_matrix2_d}{Matrix2D}$<$ T $>$ \&other)
+\item 
+T \hyperlink{class_matrix2_d_ab74bf3c04bb53d10ff016ebc84004b33}{operator\%} (const \hyperlink{class_matrix2_d}{Matrix2D}$<$ T $>$ \&other) const 
+\end{DoxyCompactItemize}
+
+
+\subsection{Constructor \& Destructor Documentation}
+\index{Matrix2D@{Matrix2D}!Matrix2D@{Matrix2D}}
+\index{Matrix2D@{Matrix2D}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{Matrix2\+D()}{Matrix2D()}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ {\bf Matrix2D}$<$ T $>$\+::{\bf Matrix2D} (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a950bb2aa76c86e057d91f430d5a27b57}{}\label{class_matrix2_d_a950bb2aa76c86e057d91f430d5a27b57}
+\index{Matrix2D@{Matrix2D}!Matrix2D@{Matrix2D}}
+\index{Matrix2D@{Matrix2D}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{Matrix2\+D(int rows, int cols)}{Matrix2D(int rows, int cols)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ {\bf Matrix2D}$<$ T $>$\+::{\bf Matrix2D} (
+\begin{DoxyParamCaption}
+\item[{int}]{rows, }
+\item[{int}]{cols}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a7653993a5e5caf6c96cdd612535d5cd4}{}\label{class_matrix2_d_a7653993a5e5caf6c96cdd612535d5cd4}
+\index{Matrix2D@{Matrix2D}!````~Matrix2D@{$\sim$\+Matrix2D}}
+\index{````~Matrix2D@{$\sim$\+Matrix2D}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{$\sim$\+Matrix2\+D()}{~Matrix2D()}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ {\bf Matrix2D}$<$ T $>$\+::$\sim${\bf Matrix2D} (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a6b86d001220161af2136ba49fd8b26b9}{}\label{class_matrix2_d_a6b86d001220161af2136ba49fd8b26b9}
+
+
+\subsection{Member Function Documentation}
+\index{Matrix2D@{Matrix2D}!Get\+Cols@{Get\+Cols}}
+\index{Get\+Cols@{Get\+Cols}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{Get\+Cols()}{GetCols()}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ size\+\_\+t {\bf Matrix2D}$<$ T $>$\+::Get\+Cols (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_af07ac4d0a04e2d1046f4f5a5ce448894}{}\label{class_matrix2_d_af07ac4d0a04e2d1046f4f5a5ce448894}
+\index{Matrix2D@{Matrix2D}!Get\+Rows@{Get\+Rows}}
+\index{Get\+Rows@{Get\+Rows}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{Get\+Rows()}{GetRows()}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ size\+\_\+t {\bf Matrix2D}$<$ T $>$\+::Get\+Rows (
+\begin{DoxyParamCaption}
+{}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a0b2d1d61da819c62f1ccafff0c2a190c}{}\label{class_matrix2_d_a0b2d1d61da819c62f1ccafff0c2a190c}
+\index{Matrix2D@{Matrix2D}!Matrix\+Resize@{Matrix\+Resize}}
+\index{Matrix\+Resize@{Matrix\+Resize}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{Matrix\+Resize(int rows, int cols)}{MatrixResize(int rows, int cols)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ void {\bf Matrix2D}$<$ T $>$\+::Matrix\+Resize (
+\begin{DoxyParamCaption}
+\item[{int}]{rows, }
+\item[{int}]{cols}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a494749b34dcc703e27301455f20e122c}{}\label{class_matrix2_d_a494749b34dcc703e27301455f20e122c}
+\index{Matrix2D@{Matrix2D}!operator\%@{operator\%}}
+\index{operator\%@{operator\%}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{operator\%(const Matrix2\+D$<$ T $>$ \&other) const }{operator%(const Matrix2D< T > &other) const }}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ T {\bf Matrix2D}$<$ T $>$\+::operator\% (
+\begin{DoxyParamCaption}
+\item[{const {\bf Matrix2D}$<$ T $>$ \&}]{other}
+\end{DoxyParamCaption}
+) const\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_ab74bf3c04bb53d10ff016ebc84004b33}{}\label{class_matrix2_d_ab74bf3c04bb53d10ff016ebc84004b33}
+\index{Matrix2D@{Matrix2D}!operator=@{operator=}}
+\index{operator=@{operator=}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{operator=(const Matrix2\+D$<$ T $>$ \&other)}{operator=(const Matrix2D< T > &other)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ {\bf Matrix2D}$<$T$>$\& {\bf Matrix2D}$<$ T $>$\+::operator= (
+\begin{DoxyParamCaption}
+\item[{const {\bf Matrix2D}$<$ T $>$ \&}]{other}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_afd2e8ffdaed760a5aaa3dcb3c872e676}{}\label{class_matrix2_d_afd2e8ffdaed760a5aaa3dcb3c872e676}
+\index{Matrix2D@{Matrix2D}!operator\mbox{[}$\,$\mbox{]}@{operator[]}}
+\index{operator\mbox{[}$\,$\mbox{]}@{operator[]}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{operator[](int i)}{operator[](int i)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ std\+::valarray$<$T$>$\& {\bf Matrix2D}$<$ T $>$\+::operator\mbox{[}$\,$\mbox{]} (
+\begin{DoxyParamCaption}
+\item[{int}]{i}
+\end{DoxyParamCaption}
+)\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a87d9352a3981e0e477c63c1080f6f7c8}{}\label{class_matrix2_d_a87d9352a3981e0e477c63c1080f6f7c8}
+\index{Matrix2D@{Matrix2D}!operator\mbox{[}$\,$\mbox{]}@{operator[]}}
+\index{operator\mbox{[}$\,$\mbox{]}@{operator[]}!Matrix2D@{Matrix2D}}
+\subsubsection[{\texorpdfstring{operator[](int i) const }{operator[](int i) const }}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T$>$ std\+::valarray$<$T$>$ {\bf Matrix2D}$<$ T $>$\+::operator\mbox{[}$\,$\mbox{]} (
+\begin{DoxyParamCaption}
+\item[{int}]{i}
+\end{DoxyParamCaption}
+) const\hspace{0.3cm}{\ttfamily [inline]}}\hypertarget{class_matrix2_d_a40416f44a8deb4902054ec673876b8af}{}\label{class_matrix2_d_a40416f44a8deb4902054ec673876b8af}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\hyperlink{_matrix_8h}{Matrix.\+h}\end{DoxyCompactItemize}

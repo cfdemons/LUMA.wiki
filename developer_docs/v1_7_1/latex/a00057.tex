@@ -1,0 +1,102 @@
+\hypertarget{a00057}{}\section{hdf5luma.\+h File Reference}
+\label{a00057}\index{hdf5luma.\+h@{hdf5luma.\+h}}
+{\ttfamily \#include \char`\"{}stdafx.\+h\char`\"{}}\\*
+{\ttfamily \#include \char`\"{}hdf5.\+h\char`\"{}}\\*
+\subsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \hyperlink{a00057_a9516074c5111dcc0d6369f1d862fd9ec}{H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB}
+\item 
+\#define \hyperlink{a00057_aa78c9255d4412290b3b43c42a36daec1}{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB}
+\item 
+\#define \hyperlink{a00057_a49f501ccad08decdc9ed412c0a54f198}{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP}
+\end{DoxyCompactItemize}
+\subsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$typename T $>$ }\\void \hyperlink{a00057_a90bf0ef239112af1263532956075e738}{hdf5\+\_\+write\+Data\+Set} (hid\+\_\+t \&memspace, hid\+\_\+t \&filespace, hid\+\_\+t \&dataset\+\_\+id, \hyperlink{a00039_aeb801087dd3059ef3a744ba98ed90827}{e\+Hdf5\+Slab\+Type} slab\+\_\+type, \hyperlink{a00012}{Grid\+Obj} $\ast$g, T $\ast$data, hid\+\_\+t hdf\+\_\+datatype, bool $\ast$T\+L\+\_\+present, int T\+L\+\_\+thickness, double $\ast$min\+Edges, \hyperlink{a00016}{H\+D\+Fstruct} hdf\+\_\+data)
+\begin{DoxyCompactList}\small\item\em Helper method to write out using H\+D\+F5. \end{DoxyCompactList}\item 
+void \hyperlink{a00057_a8854aa42e17011f9c70b5148969482a4}{hdf\+\_\+check\+File\+Space} (hsize\+\_\+t $\ast$dimsf, M\+P\+I\+\_\+\+Comm \&comm)
+\begin{DoxyCompactList}\small\item\em Checks for consistent file space calculations before creating H\+D\+F5 datasets. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\subsection{Macro Definition Documentation}
+\index{hdf5luma.\+h@{hdf5luma.\+h}!H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB@{H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB}}
+\index{H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB@{H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB}!hdf5luma.\+h@{hdf5luma.\+h}}
+\subsubsection[{\texorpdfstring{H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB}{H5_BUILT_AS_DYNAMIC_LIB}}]{\setlength{\rightskip}{0pt plus 5cm}\#define H5\+\_\+\+B\+U\+I\+L\+T\+\_\+\+A\+S\+\_\+\+D\+Y\+N\+A\+M\+I\+C\+\_\+\+L\+IB}\hypertarget{a00057_a9516074c5111dcc0d6369f1d862fd9ec}{}\label{a00057_a9516074c5111dcc0d6369f1d862fd9ec}
+\index{hdf5luma.\+h@{hdf5luma.\+h}!H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP@{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP}}
+\index{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP@{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP}!hdf5luma.\+h@{hdf5luma.\+h}}
+\subsubsection[{\texorpdfstring{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP}{HDF5_EXT_SZIP}}]{\setlength{\rightskip}{0pt plus 5cm}\#define H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+S\+Z\+IP}\hypertarget{a00057_a49f501ccad08decdc9ed412c0a54f198}{}\label{a00057_a49f501ccad08decdc9ed412c0a54f198}
+\index{hdf5luma.\+h@{hdf5luma.\+h}!H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB@{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB}}
+\index{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB@{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB}!hdf5luma.\+h@{hdf5luma.\+h}}
+\subsubsection[{\texorpdfstring{H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB}{HDF5_EXT_ZLIB}}]{\setlength{\rightskip}{0pt plus 5cm}\#define H\+D\+F5\+\_\+\+E\+X\+T\+\_\+\+Z\+L\+IB}\hypertarget{a00057_aa78c9255d4412290b3b43c42a36daec1}{}\label{a00057_aa78c9255d4412290b3b43c42a36daec1}
+
+
+\subsection{Function Documentation}
+\index{hdf5luma.\+h@{hdf5luma.\+h}!hdf5\+\_\+write\+Data\+Set@{hdf5\+\_\+write\+Data\+Set}}
+\index{hdf5\+\_\+write\+Data\+Set@{hdf5\+\_\+write\+Data\+Set}!hdf5luma.\+h@{hdf5luma.\+h}}
+\subsubsection[{\texorpdfstring{hdf5\+\_\+write\+Data\+Set(hid\+\_\+t \&memspace, hid\+\_\+t \&filespace, hid\+\_\+t \&dataset\+\_\+id, e\+Hdf5\+Slab\+Type slab\+\_\+type, Grid\+Obj $\ast$g, T $\ast$data, hid\+\_\+t hdf\+\_\+datatype, bool $\ast$\+T\+L\+\_\+present, int T\+L\+\_\+thickness, double $\ast$min\+Edges, H\+D\+Fstruct hdf\+\_\+data)}{hdf5_writeDataSet(hid_t &memspace, hid_t &filespace, hid_t &dataset_id, eHdf5SlabType slab_type, GridObj *g, T *data, hid_t hdf_datatype, bool *TL_present, int TL_thickness, double *minEdges, HDFstruct hdf_data)}}]{\setlength{\rightskip}{0pt plus 5cm}template$<$typename T $>$ void hdf5\+\_\+write\+Data\+Set (
+\begin{DoxyParamCaption}
+\item[{hid\+\_\+t \&}]{memspace, }
+\item[{hid\+\_\+t \&}]{filespace, }
+\item[{hid\+\_\+t \&}]{dataset\+\_\+id, }
+\item[{{\bf e\+Hdf5\+Slab\+Type}}]{slab\+\_\+type, }
+\item[{{\bf Grid\+Obj} $\ast$}]{g, }
+\item[{T $\ast$}]{data, }
+\item[{hid\+\_\+t}]{hdf\+\_\+datatype, }
+\item[{bool $\ast$}]{T\+L\+\_\+present, }
+\item[{int}]{T\+L\+\_\+thickness, }
+\item[{double $\ast$}]{min\+Edges, }
+\item[{{\bf H\+D\+Fstruct}}]{hdf\+\_\+data}
+\end{DoxyParamCaption}
+)}\hypertarget{a00057_a90bf0ef239112af1263532956075e738}{}\label{a00057_a90bf0ef239112af1263532956075e738}
+
+
+Helper method to write out using H\+D\+F5. 
+
+Automatically selects the correct slab arrangement and buffers the data accordingly before writing to structured file. 
+\begin{DoxyParams}{Parameters}
+{\em memspace} & memory dataspace id. \\
+\hline
+{\em filespace} & file dataspace id. \\
+\hline
+{\em dataset\+\_\+id} & dataset id. \\
+\hline
+{\em slab\+\_\+type} & slab type enum. \\
+\hline
+{\em g} & pointer to grid which we are writing out. \\
+\hline
+{\em data} & pointer to the start of the array to be written. \\
+\hline
+{\em hdf\+\_\+datatype} & H\+D\+F5 datatype being written. \\
+\hline
+{\em T\+L\+\_\+present} & pointer to array of flags indicating whether a lower TL is present on this grid in given direction so offset in file can be computed. \\
+\hline
+{\em T\+L\+\_\+thickness} & the thickness of the TL on this grid level in local lattice units. \\
+\hline
+{\em min\+Edges} & pointer to double array containing position of grid edge (from GM). \\
+\hline
+{\em hdf\+\_\+data} & the data structure containing information about local halos. \\
+\hline
+\end{DoxyParams}
+\index{hdf5luma.\+h@{hdf5luma.\+h}!hdf\+\_\+check\+File\+Space@{hdf\+\_\+check\+File\+Space}}
+\index{hdf\+\_\+check\+File\+Space@{hdf\+\_\+check\+File\+Space}!hdf5luma.\+h@{hdf5luma.\+h}}
+\subsubsection[{\texorpdfstring{hdf\+\_\+check\+File\+Space(hsize\+\_\+t $\ast$dimsf, M\+P\+I\+\_\+\+Comm \&comm)}{hdf_checkFileSpace(hsize_t *dimsf, MPI_Comm &comm)}}]{\setlength{\rightskip}{0pt plus 5cm}void hdf\+\_\+check\+File\+Space (
+\begin{DoxyParamCaption}
+\item[{hsize\+\_\+t $\ast$}]{dimsf, }
+\item[{M\+P\+I\+\_\+\+Comm \&}]{comm}
+\end{DoxyParamCaption}
+)}\hypertarget{a00057_a8854aa42e17011f9c70b5148969482a4}{}\label{a00057_a8854aa42e17011f9c70b5148969482a4}
+
+
+Checks for consistent file space calculations before creating H\+D\+F5 datasets. 
+
+This was created as the H5\+Fclose() method can hang if a dataset is created in a file where all ranks contributing to the file do not agree on the file size. It was hard to debug.
+
+
+\begin{DoxyParams}{Parameters}
+{\em dimsf} & pointer to the file space dimensions on this rank. \\
+\hline
+{\em comm} & communicator. \\
+\hline
+\end{DoxyParams}
