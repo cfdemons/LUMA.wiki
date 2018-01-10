@@ -1,3 +1,7 @@
+# v1.7.2 #
+- Fix for the issue in 2D where sub-grids had a non-zero size and triggered the initialisation warnings.
+- Fixed issue with point cloud reader not communicating across sub-grids on different processes.    
+
 # v1.7.1 #
 - Added a debug logging function coloured blue in the log file filter.    
 - Added basic OpenMP parallel for loop for future development.    
