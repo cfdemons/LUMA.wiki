@@ -11,7 +11,7 @@ To utilise the power of Visual Studio as an IDE you should create a new solution
 LUMA and its dependencies require the GNU C/C++ compiler to be installed. LUMA has been built successfully using GCC 4.9.0 on Ubuntu 14.04. Makefiles are supplied with LUMA to allow the use of the GNU Make utility for build management.    
  
 # Dependencies #
-Before building LUMA you first need to build the dependencies following [[this guide|Building Dependencies]].    
+Before building LUMA you first need to build the dependencies following [[this guide|Building Dependencies]]. If available you could just install pre-built binaries but to guarantee compatibility we suggest building everything form source.    
 
 # Building LUMA #
 Once you have the dependencies built, you will need to make a note of the location of the relevant header files and library files. These paths will be required to allow LUMA to include relevant headers and link to the dependencies you have just built.
