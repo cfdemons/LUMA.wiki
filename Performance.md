@@ -1,5 +1,5 @@
 # Performance Testing #
-The scalability of LUMA v1.3 has been documented from the result of a series of tests run on the UK super-computer ARCHER. These tests established the strong and weak scaling of the fluid solver part of the software for different problem sizes. A description of the tests as well as the results are presented below. At the time of writing the latest release of LUMA is v1.7.2 which is also being tested in a similar manner. Results will be presented below when they are available.    
+The scalability of LUMA v1.3 has been documented from the result of a series of tests run on the UK super-computer ARCHER. These tests established the strong and weak scaling of the fluid solver part of the software for different problem sizes. A description of the tests as well as the results are presented below. At the time of writing the latest release of LUMA is v1.7 which is also being tested in a similar manner. Results will be presented below when they are available.    
 
 Timing data is recorded by LUMA using the `L_LOG_TIMINGS` flag in the `definitions.h` input file and recompiling the application. A breakdown of the time taken to conduct a time step (i.e. an update of all the cells in the lattice) is recorded and averaged on the fly for each process. The time taken to complete the MPI communication part of the loop is also recorded. The total time taken to perform a loop is then the time step time + the communication time.    
 
@@ -22,7 +22,7 @@ The 67M cells case from the strong scaling tests was also used to assess weak sc
 [[images/performance/ARCHERWeak67M.png]]    
 _Figure 2: WeakScaling Efficiency (relative to single-node case) for LUMA v1.3 fluid solver_
 
-## Performance of LUMA v1.7.2 ##
+## Performance of LUMA v1.7 ##
 At present, new strong and weak scaling tests of the LUMA fluid solver are being performed on the ARCHER super-computer. This new test plan will also include testing the scalability of parallel FSI problems (now these capabilities are available). There are also plans to extend testing to include the scalability of the grid refinement algorithm. However, all these configurations are entirely problem dependent which makes it difficult to present a definitive picture. Tests are being design carefully to demonstrate extremes of performance given knowledge of the implementation.    
 
 **Results will be added here in due course**
