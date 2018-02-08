@@ -2,7 +2,8 @@
 [[Home|Home]]    
 [[About|About]]    
 [[Key People|Key People]]    
-[[Validation|Validation]] 
+[[Validation|Validation]]
+[[Performance|Performance]]    
 
 # Getting Started #
 [[Installation|Installing LUMA]]    
