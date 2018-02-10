@@ -17,12 +17,27 @@ The total number of cells that can be initialised on a single node with 64GB of 
 _Figure 1: Strong Scaling Efficiency (relative to single-node case) for LUMA v1.3 fluid solver_
 
 ### Weak Scaling (2.9M cells per process in 3D) ###
-The 67M cells case from the strong scaling tests was also used to assess weak scalability of the LUMA v1.3 fluid solver. The single node (24 process) baseline case gives approximately 2.9M cells per process. We use the same uniform decomposition strategy as for the strong scaling but this time adjust the total problem size to maintain the number of cells / process within 2% of the baseline case. Figure 2 illustrates the results of the weak scaling tests up to 12,288 cores.
+The 67M cells case from the strong scaling tests was also used to assess weak scalability of the LUMA v1.3 fluid solver. The single node (24 process) baseline case used for the strong scaling gives approximately 2.9M cells per process. We use the same uniform decomposition strategy as for the strong scaling but this time adjust the total problem size to maintain the number of cells / process within 2% of the baseline case. Figure 2 illustrates the results of the weak scaling tests up to 12,288 cores with respect to the baseline.
 
 [[images/performance/ARCHERWeak67M.png]]    
-_Figure 2: WeakScaling Efficiency (relative to single-node case) for LUMA v1.3 fluid solver_
+_Figure 2: Weak Scaling Efficiency (relative to single-node case) for LUMA v1.3 fluid solver_
 
 ## Performance of LUMA v1.7 ##
-At present, new strong and weak scaling tests of the LUMA fluid solver are being performed on the ARCHER super-computer. This new test plan will also include testing the scalability of parallel FSI problems (now these capabilities are available). There are also plans to extend testing to include the scalability of the grid refinement algorithm. However, all these configurations are entirely problem dependent which makes it difficult to present a definitive picture. Tests are being design carefully to demonstrate extremes of performance given knowledge of the implementation.    
+New strong and weak scaling tests of the LUMA fluid solver have been performed on the ARCHER super-computer for the fluid solver. These are presented below. The v1.7 test plan also includes testing the scalability of parallel FSI problems (now these capabilities are available). There are also plans to extend testing to include the scalability of the grid refinement algorithm. However, all these configurations are entirely problem dependent which makes it difficult to present a definitive picture. Tests are being design carefully to demonstrate extremes of performance given knowledge of the implementation.    
 
-**Results will be added here in due course**
+LUMA v1.7 has a number of improvements over LUMA v1.3 including OpenMP support and the ability to run the software in either serial or in an MPI environment but with the topology set to 1 in each direction. This allows a fair comparison of performance data right back to a single process rather than a single node (24 processes) as in the earlier test on v1.3.    
+
+### Strong Scaling (67M cells in 3D) ###
+A resolution of 400 cells / unit length is used for the baseline cases which is close to the memory limits of a single process on ARCHER. This gives a total problem size of 64,000,000 cells. Unlike the above tests on v1.3, we enable the new OpenMP features of v1.7 which gives a performance improvement of **27%** in v1.7 over v1.3. Starting with the single single process case, the software is run on up to 512 nodes (12,288 processes). A uniform decomposition strategy is used to ensure an equal load for each process. Strong scaling of LUMA v1.7 for a 64M cell case up to 12,288 cores is shown in Figure 3. We note that the use of OpenMP when the cells per process is small is always expected to have a detrimental effect on performance hence the plunging efficiency as the core count gets very large.    
+
+[[images/performance/StrongScaling17ARCHER.png]]    
+_Figure 3: Strong Scaling Efficiency (relative to single-process case) for LUMA v1.7 fluid solver with OpenMP threads set to 12._
+
+### Weak Scaling (2.74M cells per process in 3D) ###
+As a single node on ARCHER can hold approximately 67M cells before running out of memory, we compute that a single process can hold approximately 2.74M cells. This is used as the baseline for the weak scaling tests of the LUMA v1.7 fluid solver. We use the same uniform decomposition strategy as for the strong scaling but this time adjust the total problem size to maintain the number of cells / process within 0.1% of the baseline case. Figure 4 illustrates the results of the weak scaling tests up to 12,288 cores with respect to the baseline. Note that the MLUPS is lower than the results of the v1.3 tests because the baseline case is set to a single process rather than 24 processes. In absolute terms, the MLUPS performance of v1.7 at 24 processes is 36.1 MLUPS versus the 28.5 MLUPS of v1.3 (hence v1.7 is actually 27% faster than v1.3). 
+
+[[images/performance/WeakScaling17ARCHER.png]]    
+_Figure 2: Weak Scaling Efficiency (relative to single-process case) for LUMA v1.7 fluid solver with OMP threads set to 12._
+
+
+**Further results will be added here in due course**
