@@ -1,3 +1,10 @@
+# v1.7.4 #
+- Fixed issue with momentum exchange giving negative forces when positive expected.
+
+# v1.7.3 #
+- Updated makefile to enable OMP directives.
+- Reorganised the FEM implementation to make it easier to add new types of elements.
+
 # v1.7.2 #
 - Fix for the issue in 2D where sub-grids had a non-zero size and triggered the initialisation warnings.
 - Fixed issue with point cloud reader not communicating across sub-grids on different processes.    
