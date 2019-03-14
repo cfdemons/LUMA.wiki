@@ -1,3 +1,6 @@
+# v1.7.5 #
+- Fixed build issue due to header conflicts resolving issue #2.
+
 # v1.7.4 #
 - Fixed issue with momentum exchange giving negative forces when positive expected.
 
