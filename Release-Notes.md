@@ -1,3 +1,6 @@
+# v1.7.6 #
+- Updated makefile to resolve issue #3.
+
 # v1.7.5 #
 - Fixed build issue due to header conflicts resolving issue #2.
 
