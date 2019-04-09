@@ -63,17 +63,22 @@ export HDF5_HOME=/usr/lib/x86_64-linux-gnu/hdf5/mpich
 ```
 (this can be added to your bash *.profile* to save you having to do this every time you open a terminal).    
 
-When compiling use the MPICH wrapper script (with the C++11 option) and make sure the HDF5 libraries are included and linked:
-```
-mpicxx -std=c++0x -O3 -I{HDF5_HOME} /include path_to_LUMA/src/* -o LUMA -L{HDF5_HOME}/lib -lhdf5
-```
-(the optimisation flag is optional)    
-
-If everything has gone as planned there will be an executable in your working directory called **LUMA**. To run LUMA enter the command:
+A makfile is provided in the `build` directory. Copy this makefile *up one level* in the directory structure. Use the command `make` to run the makefile. Hopefully it will build LUMA successfully and you should have an executable in the root directory called **LUMA**. To run LUMA enter the command:
 ```
 mpirun -np NPROCS ./LUMA
 ```
 where *NPROCS* is the number of processes you want to run LUMA with (this value must match the number of processes set in the definition file before compiling LUMA). If building in serial, LUMA still needs to link to the HDF5 libraries to compile but LUMA can be run without the need for an MPI environment as ```./LUMA```.
+
+## Troubleshooting ##
+You may get the error:
+```
+Undefined reference to H5pset_dxpl_mpio
+```
+or:
+```
+Undefined reference to H5Pset_fapl_mpio
+```
+This is because your HDF5 installation was not built using the parallel options enabled. Please see building the dependencies for more information. If you cannot find a binary that was built using this flag, you may have to build from source.
 
 # Building the Merge Tool #
 The `h5mgm` merge tool is a post-processor that takes the multi-grid HDF output from LUMA and converts this data into a time-series of VTU mesh files readable into Paraview. A guide to building the merge tool is available [[here|Merge Tool]].
