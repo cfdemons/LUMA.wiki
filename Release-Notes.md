@@ -1,3 +1,6 @@
+# v1.7.7 #
+- Fixed issue resulting in a crash and out of range exception when a single process was used in MPI builds in combination with grid refinement. Issue #4.
+
 # v1.7.6 #
 - Updated makefile to resolve issue #3.
 
