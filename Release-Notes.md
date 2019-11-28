@@ -1,3 +1,10 @@
+# v1.7.9 #    
+- Fixed issue with epsilon calculation code using MPI commands in serial build mode.    
+
+# v1.7.8 #    
+- Reorganisation of some build files and updated copyright.    
+- Addressed issue with an MPI seg fault on some Windows and Linux systems.    
+
 # v1.7.7 #
 - Fixed issue resulting in a crash and out of range exception when a single process was used in MPI builds in combination with grid refinement. Issue #4.
 
