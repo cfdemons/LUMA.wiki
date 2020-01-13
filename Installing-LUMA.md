@@ -78,7 +78,9 @@ or:
 ```
 Undefined reference to H5Pset_fapl_mpio
 ```
-This is because your HDF5 installation was not built using the parallel options enabled. Please see building the dependencies for more information. If you cannot find a binary that was built using this flag, you may have to build from source.
+This is because your HDF5 installation was not built using the parallel options enabled. Please see building the dependencies for more information. If you cannot find a binary that was built using this flag, you may have to build from source.    
+
+You may also find that parallel builds fail at run time with errors due to a conflict between MPICH and Open-MPI. Please see [this issue](https://github.com/aharwood2/LUMA/issues/11) for more details.
 
 # Building the Merge Tool #
 The `h5mgm` merge tool is a post-processor that takes the multi-grid HDF output from LUMA and converts this data into a time-series of VTU mesh files readable into Paraview. A guide to building the merge tool is available [[here|Merge Tool]].
