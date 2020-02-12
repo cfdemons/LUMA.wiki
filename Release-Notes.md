@@ -1,3 +1,6 @@
+# 1.7.10 #    
+- Added runtime check of MPI dimensions to aid debugging.    
+
 # v1.7.9 #    
 - Fixed issue with epsilon calculation code using MPI commands in serial build mode.    
 
