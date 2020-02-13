@@ -1,3 +1,6 @@
+# 1.7.11 #    
+- Fixed mistake in last fix.    
+
 # 1.7.10 #    
 - Added runtime check of MPI dimensions to aid debugging.    
 
